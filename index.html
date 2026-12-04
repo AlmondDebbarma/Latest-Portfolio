@@ -1,1014 +1,1793 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROOF OF WORK by EDMAND</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edmand Debbarma — Product &amp; Design Engineer</title>
 
-    <!-- SEO & SHARE PREVIEW -->
-    <meta name="description" content="Edmand Debbarma — Product & Design Engineer (NIT Agartala '26). Building simple products that solve complex problems: Coursify, Gaffer Arena, Freedtime and more.">
-    <meta name="theme-color" content="#000000">
-    <!-- ⚠ VERIFY: these use the default Vercel domain for this repo. After deploying, confirm your
-         actual production URL in the Vercel dashboard (Project → Domains) and update all 3 below if it differs. -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Edmand Debbarma — Product & Design Engineer">
-    <meta property="og:description" content="Proof of work: Coursify, Gaffer Arena, Freedtime. Building simple products that solve complex problems.">
-    <meta property="og:url" content="https://edmand-portfolio.vercel.app/">
-    <meta property="og:image" content="https://edmand-portfolio.vercel.app/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Edmand Debbarma — Product & Design Engineer">
-    <meta name="twitter:description" content="Proof of work: Coursify, Gaffer Arena, Freedtime. Building simple products that solve complex problems.">
-    <meta name="twitter:image" content="https://edmand-portfolio.vercel.app/og-image.png">
-    <link rel="canonical" href="https://edmand-portfolio.vercel.app/">
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- STRUCTURED DATA -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Edmand Debbarma",
-        "url": "https://edmand-portfolio.vercel.app/",
-        "jobTitle": "Product & Design Engineer",
-        "description": "Product & Design Engineer building simple products that solve complex problems: Coursify, Gaffer Arena, Freedtime and more.",
-        "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "NIT Agartala"
-        },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Agartala",
-            "addressCountry": "IN"
-        },
-        "sameAs": [
-            "https://github.com/AlmondDebbarma"
-        ],
-        "knowsAbout": [
-            "Product Management",
-            "UX Design",
-            "React",
-            "Next.js",
-            "TypeScript",
-            "Supabase",
-            "GSAP"
-        ]
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. BOTANICAL MIST LIGHT MODE & OBSIDIAN DARK MODE DESIGN TOKENS
+    ===================================================================== */
+    :root {
+      /* Botanical Mist Glass (Light Mode Default) */
+      --bg-void: #ECF3F0;
+      --bg-surface: #F6FAF8;
+      --text-primary: #081C17;
+      --text-secondary: rgba(8, 28, 23, 0.72);
+      --text-muted: rgba(8, 28, 23, 0.52);
+      --accent-primary: #059669;
+      --accent-deep: #064E3B;
+      --glow-hero-1: rgba(16, 185, 129, 0.26);
+      --glow-hero-2: rgba(52, 211, 153, 0.15);
+      --glow-beam: rgba(16, 185, 129, 0.18);
+      --btn-grad-start: #10B981;
+      --btn-grad-end: #047857;
+      --grid-line: rgba(6, 78, 59, 0.065);
+      --glass-bg: rgba(246, 250, 248, 0.82);
+      --glass-border: rgba(6, 78, 59, 0.12);
+      --card-surface: rgba(255, 255, 255, 0.85);
+      --card-subtle: rgba(6, 78, 59, 0.035);
+      --eq-bar-color: #081C17;
     }
-    </script>
 
-    <!-- FAVICON -->
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* --- CORE ENGINE --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        ::-webkit-scrollbar { display: none; }
-        html { scrollbar-width: none; }
-        body { font-family: 'Bricolage Grotesque', sans-serif; overflow-x: hidden; }
-        img { max-width: 100%; }
+    html.dark {
+      --bg-void: #030706;
+      --bg-surface: #08120F;
+      --text-primary: #F5F7FA;
+      --text-secondary: rgba(245, 247, 250, 0.72);
+      --text-muted: rgba(245, 247, 250, 0.52);
+      --accent-primary: #34D399;
+      --accent-deep: #065F46;
+      --glow-hero-1: rgba(16, 145, 102, 0.46);
+      --glow-hero-2: rgba(6, 88, 62, 0.24);
+      --glow-beam: rgba(52, 211, 153, 0.20);
+      --btn-grad-start: #10B981;
+      --btn-grad-end: #064E3B;
+      --grid-line: rgba(220, 255, 242, 0.06);
+      --glass-bg: rgba(4, 8, 7, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --card-surface: rgba(6, 14, 12, 0.75);
+      --card-subtle: rgba(255, 255, 255, 0.03);
+      --eq-bar-color: #FFFFFF;
+    }
 
-        /* --- LOADER STYLES --- */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            height: 100svh; /* Mobile browser address bar fix (svh = stable height) */
-            background: #000;
-            z-index: 9999;
-            display: flex;
-            justify-content: flex-end;
-            align-items: flex-end;
-            padding: 4vw;
-            pointer-events: none;
-            /* FAILSAFE: if JS/CDN fails, CSS fades the loader out on its own after 6s */
-            animation: loader-failsafe 6s linear forwards;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        @keyframes loader-failsafe {
-            0%, 90% { opacity: 1; visibility: visible; }
-            100% { opacity: 0; visibility: hidden; }
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
 
-        /* Mobile specific adjustments for loader */
-        @media (max-width: 768px) {
-            .loader {
-                padding: 2rem; /* Safer padding for mobile bezels */
-            }
-        }
+    /* Native Document Flow Wrapper for Lenis */
+    #app-scroller {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+    }
 
-        .loader-content {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            color: #fff;
-            width: 100%;
-        }
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.30);
+      border-radius: 9999px;
+    }
 
-        .counter {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(4rem, 25vw, 25rem);
-            line-height: 0.8;
-            letter-spacing: -0.02em;
-        }
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
 
-        .loader-text {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-size: clamp(0.7rem, 2vw, 0.9rem);
-            opacity: 0.7;
-            margin-right: 0.5vw;
-            text-align: right;
-        }
+    /* Matte Velvet Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    html.dark .film-grain {
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+    }
 
-        /* --- MAIN LAYOUT --- */
-        section {
-            position: relative;
-            width: 100%;
-            /* CRITICAL FIX: Use dvh to account for mobile browser bars */
-            min-height: 100vh;
-            min-height: 100svh; /* svh = small viewport height: stays fixed as the mobile address bar shows/hides, so pinned sections don't jump */
-            overflow: hidden;
-        }
-        .container {
-            position: relative;
-            width: 100%;
-            /* CRITICAL FIX: Ensure container fits within visible area */
-            min-height: 100vh;
-            min-height: 100svh; /* svh = small viewport height: stays fixed as the mobile address bar shows/hides, so pinned sections don't jump */
-            padding: 4vw;
-            padding-top: clamp(2rem, 8vw, 4vw);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.5rem;
-            transform-origin: bottom left;
-            will-change: transform;
-        }
+    /* Architectural 4-Column Hairline Grid Overlay */
+    .architectural-grid {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 1140px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+      z-index: 5;
+      border-left: 1px solid var(--grid-line);
+      border-right: 1px solid var(--grid-line);
+    }
+    .architectural-grid > div {
+      border-right: 1px solid var(--grid-line);
+      height: 100%;
+    }
+    .architectural-grid > div:last-child {
+      border-right: none;
+    }
 
-        /* Mobile Layout Adjustments */
-        @media (max-width: 768px) {
-            .container {
-                /* Add significant bottom padding on mobile to clear nav bars/home indicators */
-                padding-bottom: 120px;
-            }
-            .cols {
-                gap: 2rem;
-            }
-            /* Let stacked columns shrink to the viewport so text wraps instead of being clipped */
-            .cols > div {
-                min-width: 0;
-                flex-basis: 100%;
-            }
-        }
+    /* Atmospheric Lighting Layers */
+    .hero-atmosphere {
+      background:
+        radial-gradient(64% 72% at 10% 42%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, transparent 86%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, var(--bg-void) 100%);
+    }
+    html.dark .hero-atmosphere {
+      background:
+        radial-gradient(62% 72% at 6% 48%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 86%),
+        linear-gradient(180deg, rgba(3, 7, 6, 0.2) 0%, rgba(3, 7, 6, 0.88) 100%);
+    }
 
-        /* --- TYPOGRAPHY --- */
-        .big {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3.5rem, 13vw, 16rem);
-            font-weight: 400;
-            line-height: .8;
-            text-transform: uppercase;
-            letter-spacing: -.02em;
-            margin-left: -0.05em;
-        }
+    .story-beam {
+      background:
+        radial-gradient(28% 52% at 50% 52%, var(--glow-beam) 0%, rgba(16, 185, 129, 0.05) 56%, transparent 100%);
+    }
+    html.dark .story-beam {
+      background:
+        radial-gradient(26% 50% at 50% 52%, var(--glow-beam) 0%, rgba(6, 95, 70, 0.10) 56%, rgba(3, 7, 6, 0) 100%);
+    }
 
-        .sub {
-            font-size: clamp(1.1rem, 2.2vw, 2rem);
-            max-width: 40ch;
-            line-height: 1.1;
-            font-weight: 500;
-            letter-spacing: -0.02em;
-        }
+    .footer-atmosphere {
+      background:
+        radial-gradient(68% 72% at 14% 72%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, transparent 88%),
+        linear-gradient(180deg, var(--bg-void) 0%, transparent 100%);
+    }
+    html.dark .footer-atmosphere {
+      background:
+        radial-gradient(68% 72% at 14% 72%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 88%),
+        linear-gradient(180deg, rgba(3, 7, 6, 0.92) 0%, rgba(3, 7, 6, 0.35) 100%);
+    }
 
-        .tag {
-            font-size: .75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .2em;
-            opacity: 0.8;
-        }
-        .tag span { opacity: 0.6; font-weight: 600; margin-left: 0.6em; }
+    .banner-gradient {
+      background: linear-gradient(90deg, var(--btn-grad-start) 0%, var(--btn-grad-end) 100%);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .banner-gradient:hover {
+      box-shadow: 0 12px 34px -8px var(--glow-hero-1);
+    }
 
-        .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-        .chip {
-            font-size: .7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            padding: .35em .9em;
-            border: 1px solid currentColor;
-            border-radius: 999px;
-            opacity: 0.85;
-        }
+    /* =====================================================================
+       SCULPTURAL ORB STAGE
+    ===================================================================== */
+    #orb-canvas-wrap {
+      position: relative;
+      width: clamp(275px, 36vw, 390px);
+      height: clamp(275px, 36vw, 390px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
 
-        hr { border: none; border-top: 1px solid currentColor; opacity: .4; margin: 2vw 0; }
+    #rippled-orb-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
 
-        .cols { display: flex; gap: 4vw; flex-wrap: wrap; align-items: flex-start; }
-        .cols > div { flex: 1; min-width: 240px; }
+    /* Animated Harmonic Sound Equalizer Bars */
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 1.5px;
+      background: var(--eq-bar-color);
+      transform-origin: bottom;
+      transform: scaleY(0.32);
+      transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    }
+    .eq-bar:nth-child(1) { transform: scaleY(0.85); }
+    .eq-bar:nth-child(2) { transform: scaleY(0.55); }
+    .eq-bar:nth-child(3) { transform: scaleY(0.22); }
+    .sound-active .eq-bar {
+      animation: eqDance 1.05s ease-in-out infinite;
+    }
+    .sound-active .eq-bar:nth-child(1) { animation-delay: 0.00s; }
+    .eq-bar:nth-child(2) { animation-delay: 0.22s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.44s; }
 
-        .label {
-            font-weight: 800;
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .1em;
-            margin-bottom: .4rem;
-            border-bottom: 2px solid currentColor;
-            padding-bottom: 2px;
-            display: inline-block;
-            opacity: 0.8;
-        }
-        .detail {
-            font-size: clamp(.9rem, 1.1vw, 1.1rem);
-            line-height: 1.4;
-            opacity: 1;
-            font-weight: 600;
-        }
-        ul.detail { padding-left: 1.1em; margin-top: 0.3em; }
-        .detail li { margin-bottom: 0.3em; }
+    /* Infinite Seamless Stack Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
 
-        /* --- COLORS (ALTERNATING RHYTHM) --- */
+    /* Storytelling Chapter Smooth Focus Transitions */
+    .story-chapter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      pointer-events: none;
+      will-change: opacity, transform, filter;
+    }
 
-        /* S1: WHITE (Light) */
-        .s1 .container { background: #FFFFFF; color: #000; }
-        .s1 hr { border-color: #000; opacity: 0.2; }
+    /* Project Card Hover Zoom */
+    .work-card-media {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-card:hover .work-card-media {
+      transform: scale(1.035);
+    }
 
-        /* S2: DEEP CHARCOAL (Dark) */
-        .s2 .container { background: #121212; color: #fff; }
-        .s2 hr { border-color: #fff; opacity: 0.2; }
-
-        /* S3: WHITE w/ BRAND-GREEN GRADIENT (Light) - Coursify (matches the product) */
-        .s3 .container {
-            background: #FFFFFF;
-            color: #1E9B4A;
-        }
-        .s3 hr { border-color: #22A852; opacity: 0.25; }
-        .s3 .tag, .s3 .label { color: #1E9B4A; opacity: 1; }
-        .s3 .detail { color: #111; }
-        /* Headline: single colour, painted with the brand green gradient (logo: #22A852 -> #3CE07E) */
-        .s3 .big {
-            background: linear-gradient(135deg, #22A852 0%, #3CE07E 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #22A852; /* fallback if background-clip:text is unsupported */
-        }
-        .s3 .link-btn { color: #1E9B4A; border-color: #22A852; }
-        .s3 .link-btn:hover { background: #22A852; color: #fff; border-color: #22A852; }
-        .s3 .mock-link:hover svg { stroke: #fff; }
-
-        /* S4: BLACK w/ SIGNAL-YELLOW (Dark) - Gaffer Arena (matches the product's black + yellow branding) */
-        .s4 .container { background: #05090D; color: #FFFF00; }
-        .s4 hr { border-color: #fff; opacity: 0.18; }
-        .s4 .tag, .s4 .label { opacity: 1; }
-        .s4 .big { color: #fff; }
-        .s4 .detail { color: #AAB3C2; }
-        .s4 .link-btn:hover { background: #FFFF00; color: #05090D; border-color: #FFFF00; }
-
-        /* S5: BRAND BLUE (Dark) - Freedtime — blue bg keeps the dark/light/dark rhythm */
-        .s5 .container {
-            background: #2F87C0;
-            /* light graph-paper grid (white lines), echoing the Freedtime hero */
-            background-image:
-                linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
-            background-size: 34px 34px;
-            color: #fff;
-        }
-        .s5 hr { border-color: #fff; opacity: 0.35; }
-        .s5 .tag, .s5 .label { color: #fff; opacity: 0.9; }
-        .s5 .big { color: #fff; }
-        .s5 .detail { color: #fff; }
-        .s5 .link-btn { color: #fff; border-color: #fff; }
-        .s5 .link-btn:hover { background: #fff; color: #2F87C0; border-color: #fff; }
-
-        /* S6: BLUE (Dark) - Execution */
-        .s6 .container { background: #1640fc; color: #fff; }
-        .s6 hr { border-color: #fff; opacity: 0.3; }
-
-        /* S7: WHITE (Light) - Character */
-        .s7 .container { background: #FFFFFF; color: #000; }
-        .s7 hr { border-color: #000; opacity: 0.2; }
-
-        /* S8: PURE BLACK (Dark) - Contact */
-        .s8 .container { background: #000000; color: #fff; }
-        .s8 hr { border-color: #fff; opacity: 0.3; }
-
-        /* --- UI HELPERS --- */
-        .grid-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            width: 100%;
-        }
-        .grid-item { border-left: 2px solid currentColor; padding-left: 1rem; }
-        .grid-item h3 { font-weight: 800; text-transform: uppercase; font-size: 1rem; margin-bottom: 0.2rem; }
-        .grid-item p { font-size: 0.9rem; opacity: 0.8; line-height: 1.3; }
-
-        .mock-frame {
-            width: 100%;
-            height: 35vh;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid currentColor;
-            border-radius: 12px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        /* --- SCREENSHOT CARD (real product shot inside the frame) --- */
-        .mock-shot {
-            padding: 0;
-            display: block;
-            background: #fff;
-            cursor: pointer;
-            text-decoration: none;
-            height: 38vh;
-        }
-        .mock-shot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center; /* keeps the logo + headline in view */
-            display: block;
-            transition: transform 0.5s ease;
-        }
-        .mock-shot:hover img { transform: scale(1.04); }
-        @media (max-width: 768px) {
-            /* On phones the columns stack — show the full screenshot at its natural ratio */
-            .mock-shot { height: auto; }
-            .mock-shot img { height: auto; }
-        }
-        /* Keep the corner icon legible over the white screenshot, and react to card hover.
-           Colors derive from each section's text color (currentColor), so S3=green, S5=blue. */
-        .mock-shot .mock-link { background: rgba(255,255,255,0.92); border-color: currentColor; box-shadow: 0 4px 12px rgba(0,0,0,0.18); opacity: 1; }
-        .mock-shot .mock-link svg { stroke: currentColor; }
-        .mock-shot:hover .mock-link { background: currentColor; transform: scale(1.1); }
-        .mock-shot:hover .mock-link svg { stroke: #fff; }
-
-        /* --- RESPONSIVE DEVICE SHOWCASE: browser + a real-looking phone, side-by-side (both fully visible) --- */
-        .device-combo {
-            display: flex;
-            align-items: flex-end;   /* sit both on the same baseline; the taller phone stands up */
-            gap: 5%;
-            width: 100%;
-            color: inherit;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .device-combo .browser {
-            flex: 1 1 auto;          /* the desktop shot stays the hero, takes the remaining width */
-            min-width: 0;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid rgba(0,0,0,0.12);
-            box-shadow: 0 22px 50px rgba(0,0,0,0.16);
-            transition: transform 0.35s ease;
-        }
-        .device-combo .browser-bar {
-            display: flex; align-items: center; gap: 6px;
-            padding: 9px 12px; background: #eef2f6;
-            border-bottom: 1px solid rgba(0,0,0,0.06);
-        }
-        .device-combo .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #cfd8e3; }
-        .device-combo .browser img { display: block; width: 100%; height: auto; }
-
-        /* Phone: a proper tall device, fully visible next to the browser (no overlap) */
-        .device-combo .phone {
-            flex: 0 0 26%;
-            position: relative;
-            padding: 0.5rem 0.45rem;     /* slim metal rim */
-            border-radius: 1.6rem;
-            background: linear-gradient(145deg, #44474e 0%, #1d1f24 42%, #0a0b0e 100%);
-            box-shadow:
-                0 24px 44px rgba(0,0,0,0.42),
-                inset 0 0 0 1px rgba(255,255,255,0.16),  /* polished rim highlight */
-                inset 0 -3px 7px rgba(0,0,0,0.55);
-            transition: transform 0.35s ease;
-        }
-        .device-combo .phone .screen {
-            position: relative;
-            display: block;
-            border-radius: 1.2rem;
-            overflow: hidden;
-            background: #fff;
-        }
-        .device-combo .phone .screen img { display: block; width: 100%; height: auto; }
-        /* glossy glass reflection */
-        .device-combo .phone .screen::after {
-            content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-            background: linear-gradient(125deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 16%, rgba(255,255,255,0) 38%);
-        }
-        /* side buttons */
-        .device-combo .phone .btn-l,
-        .device-combo .phone .btn-r { position: absolute; background: #0b0c0f; border-radius: 2px; }
-        .device-combo .phone .btn-l { left: -2px; top: 26%; width: 2px; height: 9%; }
-        .device-combo .phone .btn-r { right: -2px; top: 19%; width: 2px; height: 13%; }
-        .device-combo:hover .browser { transform: translateY(-4px); }
-        .device-combo:hover .phone { transform: translateY(-4px); }
-
-        /* On the narrowest screens, give the phone a touch more room */
-        @media (max-width: 480px) {
-            .device-combo { gap: 4%; }
-            .device-combo .phone { flex-basis: 30%; }
-        }
-        .device-tag {
-            display: inline-block;
-            margin-top: 1rem;
-            font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
-            color: inherit; /* picks up each section's accent: green on Coursify, blue on Freedtime */
-        }
-        .device-tag span { opacity: 0.6; font-weight: 600; }
-
-        /* --- MOCKUP LINK ICON --- */
-        .mock-link {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(4px);
-            border: 1px solid currentColor;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: inherit;
-            text-decoration: none;
-            z-index: 200;
-            opacity: 0.8;
-            transition: transform 0.2s, opacity 0.2s;
-            cursor: pointer;
-        }
-        .mock-link:hover {
-            transform: scale(1.1);
-            opacity: 1;
-            background: currentColor;
-        }
-        .mock-link:hover svg {
-            stroke: #fff; /* Assuming hover makes bg opaque, text should be white (or inverted) */
-        }
-        /* Specific hover colors based on section logic */
-        .s3 .mock-link:hover svg { stroke: #fff; }
-        .s5 .mock-link:hover svg { stroke: #fff; }
-
-        .link-btn {
-            display: inline-block;
-            margin-top: 0.8rem;
-            padding: 8px 16px;
-            border: 1px solid currentColor;
-            border-radius: 4px;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.2s;
-            position: relative;
-            z-index: 100;
-            cursor: pointer;
-        }
-
-        /* UI Specifics */
-        .ui-coursify .play { width: 50px; height: 50px; border-radius: 50%; border: 3px solid currentColor; }
-        .ui-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 100%; width: 100%; }
-        .ui-grid div { background: currentColor; opacity: 0.15; border-radius: 4px; }
-        .ui-grid div.active { opacity: 0.6; }
-
-        /* Youtube Embed */
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
-            border-radius: 8px;
-            margin-top: 0.5rem;
-            background: #eee;
-            border: 1px solid rgba(0,0,0,0.1);
-        }
-        /* Click-to-play facade (no live iframe = no player error on load, faster, works on file:// and hosted) */
-        .video-facade { display: block; cursor: pointer; text-decoration: none; }
-        .video-facade img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-        .video-facade .play-btn {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 68px; height: 48px; background: rgba(20,20,20,0.75);
-            border-radius: 14px; z-index: 2; transition: background .2s, transform .2s;
-        }
-        .video-facade .play-btn::before {
-            content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
-            border-style: solid; border-width: 11px 0 11px 19px;
-            border-color: transparent transparent transparent #fff;
-        }
-        .video-facade:hover .play-btn { background: #FF0000; transform: translate(-50%, -50%) scale(1.05); }
-
-        /* Fix for links in stacked sections */
-        a {
-            pointer-events: auto;
-        }
-
-        /* ===== MOBILE OVERFLOW GUARD (kept last so it wins source-order) =====
-           On phones, stack every column and let it stretch to exactly the
-           container width. min-width:0 stops long words/images from forcing
-           horizontal overflow (which section{overflow:hidden} was silently clipping). */
-        @media (max-width: 768px) {
-            .cols { flex-direction: column; flex-wrap: nowrap; }
-            .cols > div { min-width: 0; width: 100%; flex: 0 1 auto; }
-            /* Neutralize the inline flex:1.2 / flex:1 on the hero/mock columns too */
-            .cols > div[style] { flex: 0 1 auto; }
-        }
-
-    </style>
+    /* Clean Slow Scroll-Reveal Utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- If JavaScript is disabled, never show the loader -->
-    <noscript><style>.loader { display: none; }</style></noscript>
+  <!-- Matte Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- LOADER -->
-    <div class="loader">
-        <div class="loader-content">
-            <div class="loader-text">Loading Experience</div>
-            <div class="counter">0</div>
-        </div>
+  <!-- Continuous 4-Column Architectural Hairline Grid -->
+  <div class="architectural-grid" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-emerald-950/[0.06] dark:bg-white/[0.04] pointer-events-none">
+    <div id="top-progress-bar" class="h-full w-0 transition-none" style="background: var(--accent-primary);"></div>
+  </div>
+
+  <!-- Fixed Translucent Top Header Bar -->
+  <header class="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[58px] sm:h-[64px] z-40 rounded-[6px] border border-[#081C17]/[0.11] dark:border-white/[0.11] backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shadow-[0_6px_24px_rgba(8,28,23,0.05)] dark:shadow-none transition-colors" style="background: var(--glass-bg);">
+    <a href="#hero" data-scroll-target="hero" class="flex items-center hover:opacity-90 transition-opacity shrink-0" aria-label="Edmand Designs Home">
+      <svg class="h-9 sm:h-11 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="edmandOrbitGrad" x1="12" y1="60" x2="195" y2="14" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="50%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </linearGradient>
+        </defs>
+        <!-- Sweeping Orbital Ring -->
+        <path d="M52 21C94 9 144 10 166 15" stroke="url(#edmandOrbitGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M181 22C191 31 187 43 173 49" stroke="url(#edmandOrbitGrad)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M84 63C42 68 14 60 15 46C16 37 26 30 39 25" stroke="url(#edmandOrbitGrad)" stroke-width="1.7" stroke-linecap="round"/>
+        <!-- 4-Point Sparkle Star -->
+        <path d="M174 5L176.2 13.8L185 16L176.2 18.2L174 27L171.8 18.2L163 16L171.8 13.8L174 5Z" fill="#10B981"/>
+        <!-- Serif "Edmand" -->
+        <text x="34" y="39" class="fill-[#081C17] dark:fill-[#F4F1EA]" font-family="'Instrument Serif', Georgia, serif" font-size="34" font-weight="400" letter-spacing="-0.02em">Edmand</text>
+        <!-- Horizontal Accent Line -->
+        <line x1="28" y1="51" x2="72" y2="51" stroke="#10B981" stroke-width="1" stroke-opacity="0.75"/>
+        <!-- Italic "Designs" -->
+        <text x="77" y="59" class="fill-[#059669] dark:fill-[#34D399]" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="31" font-weight="400" letter-spacing="-0.01em">Designs</text>
+      </svg>
+    </a>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Single Dark Mode ON/OFF Toggle Button -->
+      <button type="button" id="theme-toggle-btn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] border border-[#081C17]/[0.12] dark:border-white/[0.12] bg-[#081C17]/[0.04] dark:bg-white/[0.04] hover:bg-[#081C17]/[0.09] dark:hover:bg-white/[0.09] text-[11.5px] font-semibold text-[#081C17] dark:text-white transition-all" aria-label="Toggle Dark Mode">
+        <!-- Moon Icon (Shown in Light Mode to turn Dark Mode ON) -->
+        <svg id="theme-icon-moon" class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <!-- Sun Icon (Shown in Dark Mode to turn Dark Mode OFF) -->
+        <svg id="theme-icon-sun" class="w-3.5 h-3.5 text-emerald-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span id="theme-toggle-label">Dark: Off</span>
+      </button>
+
+      <button type="button" id="open-brief-top" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[5px] border border-[#081C17]/[0.12] dark:border-white/[0.12] bg-[#081C17]/[0.03] dark:bg-white/[0.03] hover:bg-[#081C17]/[0.08] dark:hover:bg-white/[0.08] text-[12px] font-medium text-[#081C17]/85 dark:text-white/80 hover:text-[#081C17] dark:hover:text-white transition-all">
+        <span>Let's create</span>
+      </button>
+
+      <button type="button" id="menu-toggle-btn" class="w-9 h-9 flex items-center justify-center text-[#081C17] dark:text-white hover:opacity-75 transition-opacity" aria-label="Open Menu">
+        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="0.6"/>
+          <rect x="11.5" y="2.5" width="6" height="6" rx="0.6"/>
+          <rect x="2.5" y="11.5" width="6" height="6" rx="0.6"/>
+          <rect x="11.5" y="11.5" width="6" height="6" rx="0.6"/>
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <main>
+  <!-- =====================================================================
+       PRIMARY PAGE WRAPPER (#app-scroller)
+  ===================================================================== -->
+  <div id="app-scroller">
+    <main class="relative z-10 w-full">
 
-        <!-- S1: IDENTITY (LIGHT) -->
-        <section class="s1">
-            <div class="container">
-                <p class="tag">01 — Identity</p>
-                <hr>
-                <div>
-                    <h1 class="big reveal-text" style="line-height: 0.85;">Proof<br>Of Work</h1>
-                </div>
-                <hr>
-                <div class="cols">
-                    <p class="sub">Building simple products that solve complex problems.</p>
-                    <div class="right" style="margin-top:auto; text-align: right;">
-                        <p class="label">Edmand Debbarma</p>
-                        <p class="detail">NIT Agartala '26<br>Product & Design Engineer<br><span style="opacity:0.6; font-weight:400; font-size:0.9em;">A generalist at heart</span></p>
-                    </div>
-                </div>
+      <!-- ===================================================================
+           SECTION 1: HERO (100vh)
+      =================================================================== -->
+      <section id="hero" class="relative w-full min-h-[100svh] hero-atmosphere flex flex-col justify-between pt-24 pb-8 px-4">
+        <div class="my-auto max-w-3xl mx-auto text-center px-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-700/20 dark:border-emerald-400/25 bg-emerald-500/[0.10] dark:bg-emerald-400/[0.06] text-[11px] font-semibold tracking-[0.14em] uppercase text-emerald-800 dark:text-emerald-200 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--accent-primary);"></span>
+            <span>Available for Work Now</span>
+          </div>
+
+          <h1 class="text-[40px] sm:text-[60px] md:text-[72px] font-bold tracking-[-0.035em] leading-[1.04] text-[#081C17] dark:text-white">
+            Ideas, designed<br />
+            <span class="font-editorial font-normal text-[48px] sm:text-[70px] md:text-[84px] tracking-[-0.01em] text-[#081C17] dark:text-white">to matter.</span>
+          </h1>
+
+          <p class="mt-5 sm:mt-6 max-w-[360px] sm:max-w-[520px] mx-auto text-[14px] sm:text-[16px] leading-[1.64] text-[#081C17]/75 dark:text-white/75 font-normal">
+            I’m <span class="text-[#081C17] dark:text-white font-semibold">Edmand Debbarma</span>—a generalist at heart building simple, resilient products that solve complex everyday problems from first principles to production code.
+          </p>
+
+          <div class="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-scroll-target="work-section" class="px-6 py-3.5 rounded-[5px] bg-[#081C17] hover:bg-[#10332A] dark:bg-[#0E241D]/90 dark:hover:bg-[#143329] border border-emerald-900/20 dark:border-emerald-400/20 text-[13px] sm:text-[14px] font-medium text-white tracking-[0.01em] transition-all shadow-md">
+              Explore proof of work
+            </button>
+            <button type="button" id="hero-start-btn" class="px-5 py-3.5 rounded-[5px] bg-white/85 hover:bg-white dark:bg-white/[0.03] dark:hover:bg-white/[0.08] border border-[#081C17]/[0.12] dark:border-white/[0.08] text-[13px] sm:text-[14px] font-medium text-[#081C17]/85 hover:text-[#081C17] dark:text-white/75 dark:hover:text-white transition-all flex items-center gap-2 shadow-sm dark:shadow-none">
+              <span>Let’s create</span>
+              <span class="text-xs opacity-70">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom AI & Execution Stack Marquee with Custom Logos -->
+        <div class="w-[min(92vw,1140px)] mx-auto pt-6 overflow-hidden opacity-90">
+          <div class="marquee-track flex items-center gap-10 sm:gap-14">
+            <div class="flex items-center gap-10 sm:gap-14">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                </svg>
+                <span>Claude Code</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/>
+                </svg>
+                <span>Cursor</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Lovable</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8"/>
+                  <ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/>
+                </svg>
+                <span>Antigravity</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                </svg>
+                <span>Bolt</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
+                </svg>
+                <span>AI Studio</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M9 15V9l7.5 9.5M15 9v6"/>
+                </svg>
+                <span>Next.js</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/>
+                </svg>
+                <span>TypeScript</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                  <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                </svg>
+                <span>React</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/>
+                </svg>
+                <span>Supabase</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/>
+                </svg>
+                <span>Tailwind CSS</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 17c3-9 6-9 8 0s5 9 8 0"/>
+                </svg>
+                <span>GSAP</span>
+              </span>
             </div>
-        </section>
 
-        <!-- S2: THE PHILOSOPHY (DARK - CHARCOAL) -->
-        <section class="s2">
-            <div class="container">
-                <p class="tag">02 — The Philosophy</p>
-                <hr>
-                <div>
-                    <h2 class="big">Solutions<br>That<br>Solve</h2>
-                </div>
-                <hr>
-                <div class="grid-gallery">
-                    <div class="grid-item">
-                        <h3>Gaffer Arena — 2026</h3>
-                        <p>(Client project) Live football tactics game launched for the 2026 World Cup</p>
-                    </div>
-                    <div class="grid-item">
-                        <h3>Coursify v2.1 — 2026</h3>
-                        <p>(Live) Turn YouTube playlists into your own courses</p>
-                    </div>
-                    <div class="grid-item">
-                        <h3>Freedtime — 2025</h3>
-                        <p>(Made for NIT Agartala)<br>Find, analyse, and plan your free time in a busy college routine</p>
-                    </div>
-                </div>
-                <p class="sub" style="margin-top:auto; font-size: 1.5rem;">"Real World Products for Real World Problems."</p>
+            <!-- Seamless Duplicate Loop -->
+            <div class="flex items-center gap-10 sm:gap-14" aria-hidden="true">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+                <span>Claude Code</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/></svg>
+                <span>Cursor</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Lovable</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/></svg>
+                <span>Antigravity</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                <span>Bolt</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>
+                <span>AI Studio</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l7.5 9.5M15 9v6"/></svg>
+                <span>Next.js</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/></svg>
+                <span>TypeScript</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                <span>React</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/></svg>
+                <span>Supabase</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/></svg>
+                <span>Tailwind CSS</span>
+              </span>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17c3-9 6-9 8 0s5 9 8 0"/></svg>
+                <span>GSAP</span>
+              </span>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- S3: COURSIFY (LIGHT - ICE BLUE TINT) -->
-        <section class="s3">
-            <div class="container">
-                <p class="tag">03 — Coursify <span>Flagship Product</span></p>
-                <hr>
-                <div class="cols">
-                    <div style="flex: 1.2;">
-                        <h2 class="big" style="font-size: clamp(3rem, 11vw, 12rem);">YOUTUBE<br>WAS<br>A MESS</h2>
-                    </div>
-                    <div style="flex: 1;">
-                        <a href="https://hi-coursify.vercel.app" target="_blank" rel="noopener noreferrer" class="device-combo" aria-label="Visit Coursify — responsive on desktop and mobile (opens in a new tab)">
-                            <!-- Desktop browser frame -->
-                            <span class="browser">
-                                <span class="browser-bar"><i></i><i></i><i></i></span>
-                                <img src="assets/coursify-hero.png" alt="Coursify desktop dashboard showing a YouTube playlist converted into a structured course with progress tracking" loading="lazy" width="1686" height="976">
-                            </span>
-                            <!-- Phone frame (real mobile capture of the same app) -->
-                            <span class="phone">
-                                <span class="screen"><img src="assets/coursify-mobile.png" alt="Coursify mobile view of a course's lecture list and playback progress" loading="lazy" width="960" height="2000"></span>
-                                <i class="btn-l"></i><i class="btn-r"></i>
-                            </span>
-                        </a>
-                        <span class="device-tag">Responsive build <span>· desktop + mobile</span></span>
-                    </div>
-                </div>
-                <hr>
-                <div class="cols">
-                    <div>
-                        <p class="label">Problem</p>
-                        <p class="detail">YouTube is the world’s largest free learning library with 1billion+ learners. But: No course structure. No tracking or motivation. No system to finish what you start.</p>
-                    </div>
-                    <div>
-                        <p class="label">Solution</p>
-                        <p class="detail">Videos become lectures. Playlists become courses. Progress becomes analysis.<br>You do what you're good at: LEARNING.</p>
-                    </div>
-                    <div>
-                        <p class="label">Impact</p>
-                        <p class="detail">100+ courses created. 25+ creators onboarded. Live site.</p>
-                    </div>
-                    <div>
-                        <p class="label">Tech</p>
-                        <p class="detail">Real-time sync. Dynamic routing. Secure access.</p>
-                        <a href="https://hi-coursify.vercel.app" target="_blank" class="link-btn">Launch Coursify ↗</a>
-                    </div>
-                </div>
+      <!-- ===================================================================
+           SECTION 2: SLOW-SCRUBBED 4-CHAPTER STORYTELLING RUNWAY (460vh)
+      =================================================================== -->
+      <section id="story-section" class="relative w-full h-[460vh]">
+        <div id="story-sticky-viewport" class="sticky top-0 left-0 w-full h-[100svh] overflow-hidden flex items-center justify-center">
+          <!-- Centered Vertical Atmospheric Light Beam -->
+          <div id="story-beam-layer" class="story-beam absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Alexa-Style Ambient Energy Orb Centerpiece -->
+          <div class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center">
+            <div id="orb-canvas-wrap" style="transform: translate3d(0, 152px, 0);">
+              <canvas id="rippled-orb-canvas"></canvas>
             </div>
-        </section>
+          </div>
 
-        <!-- 04: GAFFER ARENA (DARK - BLACK + SIGNAL YELLOW) — client project -->
-        <section class="s4">
-            <div class="container">
-                <p class="tag">04 — Gaffer Arena <span>Featured Client Work</span></p>
-                <hr>
-                <div class="cols">
-                    <div style="flex: 1.2;">
-                        <h2 class="big" style="font-size: clamp(3rem, 10vw, 11rem);">LIVE<br><span style="color:#FAFC03;">FOOTBALL</span><br>TACTICS GAME</h2>
-                        <div class="chips">
-                            <span class="chip">Football</span>
-                            <span class="chip">Tactics</span>
-                            <span class="chip">Game</span>
+          <!-- 4 Storytelling Editorial Chapters (Strictly Separated from Orb Zone) -->
+          <div class="relative z-20 w-[min(92vw,1140px)] h-full flex items-center justify-center pointer-events-none">
+            <!-- Chapter 01 -->
+            <div id="chapter-1" class="story-chapter top-[15%] sm:top-[16%]">
+              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                Solutions that<br />
+                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">actually solve.</span>
+              </h2>
+              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+                Real world products for real world problems—starting from honest user friction rather than decorative complexity.
+              </p>
+            </div>
+
+            <!-- Chapter 02 -->
+            <div id="chapter-2" class="story-chapter top-[15%] sm:top-[16%]" style="opacity: 0;">
+              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                Craft before<br />
+                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">hype.</span>
+              </h2>
+              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+                I bridge PRDs, typography, and design systems directly into React, Next.js, TypeScript, and Supabase—owning the build end-to-end.
+              </p>
+            </div>
+
+            <!-- Chapter 03 -->
+            <div id="chapter-3" class="story-chapter top-[15%] sm:top-[16%]" style="opacity: 0;">
+              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                Generalist<br />
+                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">at heart.</span>
+              </h2>
+              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+                From competitive FIDE chess and stage poetry to live sports engines and learning platforms—curiosity across disciplines shapes how I design.
+              </p>
+            </div>
+
+            <!-- Chapter 04 -->
+            <div id="chapter-4" class="story-chapter top-[56%] sm:top-[57%]" style="opacity: 0;">
+              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                Proof of<br />
+                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">work.</span>
+              </h2>
+              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+                Shipped products, live client launches, and the execution stack behind them.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: PROOF OF WORK — COURSIFY, GAFFER ARENA & FREEDTIME
+      =================================================================== -->
+      <section id="work-section" class="relative w-full pt-20 sm:pt-28 pb-20 px-4">
+        <div class="w-[min(92vw,1140px)] mx-auto">
+          <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">
+                01 / PROOF OF WORK
+              </p>
+              <h2 class="text-[40px] sm:text-[58px] font-bold tracking-[-0.03em] leading-[1.02] text-[#081C17] dark:text-white">
+                Shipped<br />
+                <span class="font-editorial font-normal text-[46px] sm:text-[66px] text-[#081C17] dark:text-white">products</span>
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17] text-white dark:bg-white dark:text-[#05070A] transition-all">All (03)</button>
+              <button type="button" data-filter="flagship" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Flagship</button>
+              <button type="button" data-filter="client" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Client Launch</button>
+              <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Campus Utility</button>
+            </div>
+          </div>
+
+          <!-- Primary Grid of 3 Core Projects -->
+          <div id="projects-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+
+            <!-- PROJECT 01: COURSIFY v2.1 (FLAGSHIP PRODUCT) -->
+            <article class="work-card reveal-on-scroll md:col-span-2 group cursor-pointer" data-tags="flagship" data-project-id="coursify">
+              <div class="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-[6px] overflow-hidden bg-[#060E0C] border border-[#081C17]/[0.14] dark:border-white/[0.1] shadow-lg dark:shadow-none">
+                <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">FLAGSHIP PRODUCT</span>
+                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">COURSIFY v2.1</span>
+                    <span class="px-2.5 py-1 bg-emerald-400 text-[#030706] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">100+ COURSES CREATED</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-[2px] bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300">LIVE • 25+ CREATORS</span>
+                </div>
+
+                <div class="work-card-media w-full h-full flex flex-col md:flex-row items-center justify-between p-6 sm:p-10 pt-16 sm:pt-16 gap-6" style="background: radial-gradient(80% 90% at 82% 20%, rgba(16, 185, 129, 0.28) 0%, rgba(6, 22, 18, 0.96) 62%, #040908 100%);">
+                  <div class="max-w-lg text-left">
+                    <div class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-emerald-300/85 mb-2">YOUTUBE WAS A MESS → STRUCTURED MASTERY</div>
+                    <h3 class="text-[28px] sm:text-[40px] font-bold tracking-[-0.03em] text-white leading-[1.08]">
+                      Turn YouTube playlists into <span class="font-editorial font-normal text-[34px] sm:text-[48px]">your own courses.</span>
+                    </h3>
+                    <p class="mt-3 text-[13px] sm:text-[14.5px] text-white/70 leading-[1.6]">
+                      Videos become lectures. Playlists become structured courses with real-time progress analytics and distraction-free focus—built for 1B+ self-learners who want to finish what they start.
+                    </p>
+                  </div>
+
+                  <!-- COURSIFY DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
+                  <div class="w-full md:w-[440px] shrink-0 relative flex items-end justify-end pr-4 sm:pr-6">
+                    <!-- Desktop Screenshot Frame -->
+                    <div class="w-[88%] aspect-[16/10] rounded-[6px] border border-white/20 bg-white overflow-hidden shadow-2xl relative">
+                      <img
+                        src="./assets/coursify-hero.png"
+                        alt="Coursify v2.1 Desktop Hero"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <!-- Crisp Visual Fallback Matching coursify-hero.png -->
+                      <div class="hidden w-full h-full flex-col justify-between p-3.5 bg-[#FAFAFA] text-[#111827] text-center">
+                        <div class="flex items-center justify-between">
+                          <span class="inline-flex items-center gap-1 text-[9px] font-bold text-[#16A34A]"><span class="w-2.5 h-2.5 rounded-[2px] bg-[#22C55E] inline-block"></span>Coursify</span>
+                          <span class="px-1.5 py-0.5 rounded bg-[#22C55E] text-white text-[7.5px] font-bold">Sign up</span>
                         </div>
+                        <div class="my-auto">
+                          <div class="text-[13px] sm:text-[15px] font-extrabold leading-[1.08] tracking-tight text-black">
+                            Turn <span class="text-[#EF4444]">YouTube<br/>playlists</span> into courses<br/>you <span class="text-[#22C55E]">actually finish.</span>
+                          </div>
+                          <div class="mt-2 mx-auto max-w-[190px] flex items-center gap-1">
+                            <div class="flex-1 h-4 rounded border border-gray-200 bg-white px-1.5 flex items-center text-[7px] text-gray-400">Paste YouTube playlist...</div>
+                            <span class="px-2 h-4 rounded bg-[#22C55E] text-white text-[7.5px] font-bold flex items-center">Start ▷</span>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-left">
+                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-black mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Essence of Calculus</div></div>
+                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-slate-900 mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Python in 4 hours</div></div>
+                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-black mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Linear Algebra</div></div>
+                        </div>
+                      </div>
                     </div>
-                    <div style="flex: 1;">
-                        <a href="https://gafferarena.com" target="_blank" rel="noopener noreferrer" class="device-combo" aria-label="Visit Gaffer Arena — responsive on desktop and mobile (opens in a new tab)">
-                            <!-- Desktop browser frame -->
-                            <span class="browser">
-                                <span class="browser-bar"><i></i><i></i><i></i></span>
-                                <img src="assets/gafferarena-hero.png" alt="Gaffer Arena desktop view of the live tactics board with real-time match event calls" loading="lazy" width="1686" height="976">
-                            </span>
-                            <!-- Phone frame (real mobile capture of the same app) -->
-                            <span class="phone">
-                                <span class="screen"><img src="assets/gafferarena-mobile.png" alt="Gaffer Arena mobile view of the ELO leaderboard and player streak progress" loading="lazy" width="722" height="1600"></span>
-                                <i class="btn-l"></i><i class="btn-r"></i>
-                            </span>
-                        </a>
-                        <span class="device-tag">Responsive build <span>· desktop + mobile</span></span>
-                    </div>
-                </div>
-                <hr>
-                <div class="cols">
-                    <div>
-                        <p class="label">Brief</p>
-                        <p class="detail">A live football tactics game that lets you make tactical calls based on live match events. Launched for the 2026 World Cup.</p>
-                    </div>
-                    <div>
-                        <p class="label">Contribution</p>
-                        <p class="detail">Designed the visual identity from scratch, then built the app's core features end-to-end, from idea to ship.</p>
-                    </div>
-                    <div>
-                        <p class="label">Features</p>
-                        <ul class="detail">
-                            <li>Live match scoring & leaderboard for players.</li>
-                            <li>Discord-native bot for Gaffer Arena.</li>
-                            <li>AI-powered match scenarios with built-in multi-language support.</li>
-                            <li>Gamified ELO progression with streaks & XP.</li>
-                            <li>No-code admin dashboard to manage players.</li>
-                            <li>Viral shareable cards for increased retention.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="label">Tech</p>
-                        <p class="detail">Next.js, TypeScript, Supabase, Vercel, Sportmonks API.</p>
-                        <a href="https://gafferarena.com" target="_blank" class="link-btn">Visit Gaffer Arena ↗</a>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- 05: FREEDTIME (DARK - BLUE GRID) — third project -->
-        <section class="s5">
-            <div class="container">
-                <p class="tag">05 — Freed Time</p>
-                <hr>
-                <div class="cols">
-                    <div style="flex: 1;">
-                        <h2 class="big">Time<br>Made<br>Visible</h2>
+                    <!-- Overlapping Mobile Screenshot Frame -->
+                    <div class="w-[27%] aspect-[9/19] rounded-[10px] border-2 border-white/30 bg-white overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.65)] absolute right-0 -bottom-2">
+                      <img
+                        src="./assets/coursify-mobile.png"
+                        alt="Coursify v2.1 Mobile View"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <div class="hidden w-full h-full flex-col justify-between p-1.5 bg-white text-center">
+                        <div class="flex items-center justify-between"><span class="w-2 h-2 rounded-[1px] bg-[#22C55E]"></span><span class="px-1 py-0.2 rounded bg-[#22C55E] text-white text-[5px] font-bold">Start</span></div>
+                        <div class="text-[7px] font-extrabold leading-tight text-black">Turn <span class="text-[#EF4444]">YouTube</span><br/>into <span class="text-[#22C55E]">courses.</span></div>
+                        <div class="h-8 rounded bg-black"></div>
+                      </div>
                     </div>
-                    <div style="flex: 1;">
-                        <a href="https://freedtime.vercel.app" target="_blank" rel="noopener noreferrer" class="device-combo" aria-label="Open Freedtime — responsive on desktop and mobile (opens in a new tab)">
-                            <!-- Desktop browser frame -->
-                            <span class="browser">
-                                <span class="browser-bar"><i></i><i></i><i></i></span>
-                                <img src="assets/freedtime-hero.png" alt="Freedtime desktop dashboard visualizing free time gaps in a college class schedule" loading="lazy" width="1903" height="838">
-                            </span>
-                            <!-- Phone frame (real mobile capture of the same app) -->
-                            <span class="phone">
-                                <span class="screen"><img src="assets/freedtime-mobile.png" alt="Freedtime mobile view of a student's daily free-time breakdown" loading="lazy" width="960" height="2000"></span>
-                                <i class="btn-l"></i><i class="btn-r"></i>
-                            </span>
-                        </a>
-                        <span class="device-tag">Responsive build <span>· desktop + mobile</span></span>
-                    </div>
+                  </div>
                 </div>
-                <hr>
-                <div class="cols">
-                    <div>
-                        <p class="label">Problem</p>
-                        <p class="detail">Busy routines hide free hours. Time disappears unnoticed.</p>
-                    </div>
-                    <div>
-                        <p class="label">Solution</p>
-                        <p class="detail">Routine analysed. Free space revealed. Tasks aligned.</p>
-                    </div>
-                    <div>
-                        <p class="label">Result</p>
-                        <p class="detail">Clarity. Control. Consistency.</p>
-                        <a href="https://freedtime.vercel.app" target="_blank" class="link-btn">Open App ↗</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+              </div>
+              <div class="mt-3.5 flex items-center justify-between">
+                <h3 class="text-[20px] sm:text-[24px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+                  <span>Coursify v2.1 — Inspect Case Study &amp; Launch</span>
+                  <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </h3>
+                <span class="text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2026 • Live</span>
+              </div>
+            </article>
 
-        <!-- S6: BEHIND THE CRAFT (DARK - BLUE) -->
-        <section class="s6">
-            <div class="container">
-                <p class="tag">06 — Behind The Craft</p>
-                <hr>
-                <div>
-                    <h2 class="big">Execution<br>Stack</h2>
+            <!-- PROJECT 02: GAFFER ARENA (FEATURED CLIENT WORK) -->
+            <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="client" data-project-id="gaffer">
+              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#060E0B] border border-[#081C17]/[0.14] dark:border-white/[0.08] shadow-md dark:shadow-none">
+                <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">CLIENT PROJECT</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">2026 WORLD CUP</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">NEXT.JS + SUPABASE</span>
                 </div>
-                <hr>
-                <div class="cols">
-                    <div>
-                        <p class="label">Product</p>
-                        <p class="detail">PRDs, Feature Ideation, MVP Planning, User Stories</p>
+                <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(85% 85% at 80% 18%, rgba(234, 179, 8, 0.22) 0%, rgba(10, 14, 18, 0.98) 66%, #06080B 100%);">
+                  <!-- GAFFER ARENA DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
+                  <div class="w-full h-full relative flex items-center justify-start pr-4">
+                    <!-- Desktop Hero Frame -->
+                    <div class="w-[86%] h-[88%] rounded-[6px] border border-white/15 bg-[#0A0D12] overflow-hidden shadow-xl relative">
+                      <img
+                        src="./assets/gafferarena-hero.png"
+                        alt="Gaffer Arena Desktop Hero"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <!-- Crisp Visual Fallback Matching gafferarena-hero.png -->
+                      <div class="hidden w-full h-full flex-col justify-between p-4 bg-[#0A0D12] text-center">
+                        <div class="flex items-center justify-between text-[8px] font-extrabold tracking-wider text-white">
+                          <span>GAFFER<span class="text-[#FACC15]">ARENA</span></span>
+                          <span class="px-1.5 py-0.5 rounded bg-[#FACC15] text-black text-[7px]">Get started</span>
+                        </div>
+                        <div class="my-auto">
+                          <div class="text-[7px] font-bold tracking-[0.16em] text-[#FACC15] uppercase mb-1">THE LIVE FOOTBALL TACTICS GAME</div>
+                          <div class="text-[14px] sm:text-[16px] font-black leading-[1.05] text-white uppercase">MAKE THE CALLS A REAL<br/>GAFFER MAKES</div>
+                          <div class="mt-2.5 flex items-center justify-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded bg-[#FACC15] text-black text-[7.5px] font-extrabold uppercase">PLAY FREE</span>
+                            <span class="px-2.5 py-1 rounded border border-white/15 text-white/80 text-[7.5px] font-bold uppercase">HOW IT WORKS</span>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">2026</div><div class="text-[6px] text-white/50">World Cup</div></div>
+                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">13 MIN</div><div class="text-[6px] text-white/50">Half-time</div></div>
+                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">FREE</div><div class="text-[6px] text-white/50">No stakes</div></div>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                        <p class="label">Design</p>
-                        <p class="detail">User Flows, Wireframes, Design Systems, Color & Typography</p>
-                    </div>
-                    <div>
-                        <p class="label">Frontend</p>
-                        <p class="detail">React, Next.js, TypeScript, Tailwind CSS, GSAP</p>
-                    </div>
-                </div>
-                <div class="cols" style="margin-top: 2rem;">
-                    <div>
-                        <p class="label">Backend</p>
-                        <p class="detail">Supabase, PostgreSQL, Authentication, REST APIs</p>
-                    </div>
-                    <div>
-                        <p class="label">Deployment</p>
-                        <p class="detail">GitHub, Vercel, Analytics, Performance</p>
-                    </div>
-                    <div>
-                        <p class="label">AI Workflow</p>
-                        <p class="detail">Claude Code, Cursor, Lovable, Bolt, AI Studio</p>
-                    </div>
-                </div>
-                <p class="sub" style="margin-top:auto; font-size: 1.2rem;">"Craft before hype."</p>
-            </div>
-        </section>
 
-        <!-- S7: CHARACTER (LIGHT - WHITE) -->
-        <section class="s7">
-            <div class="container">
-                <p class="tag">07 — Beyond Code</p>
-                <hr>
-                <div>
-                    <h2 class="big">The<br>Human<br>Side</h2>
+                    <!-- Overlapping Mobile App Frame -->
+                    <div class="w-[29%] aspect-[9/19] rounded-[10px] border-2 border-white/25 bg-[#0A0D12] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                      <img
+                        src="./assets/gafferarena-mobile.png"
+                        alt="Gaffer Arena Mobile Match Card"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <div class="hidden w-full h-full flex-col justify-between p-1.5 bg-[#0A0D12] text-white">
+                        <div class="flex justify-between text-[5.5px] text-amber-400 font-bold"><span>LVL 5</span><span>20/100 XP</span></div>
+                        <div class="p-1 rounded bg-white/[0.05] border border-white/10 text-center">
+                          <div class="text-[6.5px] font-bold">Germany vs Curacao</div>
+                          <div class="text-[8px] font-black text-[#A3E635] mt-0.5">4H 0M</div>
+                        </div>
+                        <div class="py-1 rounded bg-[#FACC15] text-black text-[5.5px] font-black text-center">MAKE CALLS</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <hr>
-                <div class="cols">
-                      <!-- SONG (New First Column) -->
-                    <div>
-                        <p class="label">Novice Lyricist</p>
-                        <p class="detail" style="margin-bottom:0.5rem">Official Release: "Finding You"</p>
-                        <a class="video-container video-facade" href="https://www.youtube.com/watch?v=dJ7mu_ZNUKI" target="_blank" rel="noopener noreferrer" aria-label="Play 'Finding You' on YouTube">
-                            <img src="https://img.youtube.com/vi/dJ7mu_ZNUKI/hqdefault.jpg" alt="Finding You — official release by Edmand Debbarma" loading="lazy">
-                            <span class="play-btn" aria-hidden="true"></span>
-                        </a>
-                    </div>
-                    <div>
-                        <p class="label">Chess</p>
-                        <p class="detail">FIDE Rating 1459<br>National Player ×3 (2016–18)<br>Dhalai District Champion (2018)</p>
-                    </div>
-                    <div>
-                        <p class="label">Poetry</p>
-                        <p class="detail">IIT Kharagpur Spring Fest Finalist, 2024</p>
-                    </div>
-                    <div>
-                        <p class="label">Youth Parliament</p>
-                        <p class="detail">Zonal Rank 4 (2019)</p>
-                    </div>
-                    <div>
-                        <p class="label">Identity</p>
-                        <p class="detail">Generalist At Heart</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+              </div>
+              <div class="mt-3.5 flex items-center justify-between">
+                <h3 class="text-[20px] sm:text-[22px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+                  <span>Gaffer Arena — Live Football Tactics</span>
+                  <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </h3>
+                <span class="text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2026</span>
+              </div>
+            </article>
 
-        <!-- S8: CONTACT (DARK - PURE BLACK) -->
-        <section class="s8">
-            <div class="container">
-                <p class="tag">08 — Contact</p>
-                <hr>
-                <div>
-                    <h2 class="big">Ready<br>To<br>Build</h2>
+            <!-- PROJECT 03: FREEDTIME (NIT AGARTALA) -->
+            <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="utility" data-project-id="freedtime">
+              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#070D0C] border border-[#081C17]/[0.14] dark:border-white/[0.08] shadow-md dark:shadow-none">
+                <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">MADE FOR NIT AGARTALA</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">TIME ANALYTICS</span>
                 </div>
-                <hr>
-                <div class="cols">
-                    <div>
-                        <p class="label">Email</p>
-                        <a id="contact-email" class="detail" style="color:inherit; text-decoration:none;"></a>
+                <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(circle at 28% 24%, rgba(56, 134, 185, 0.28) 0%, #061018 72%);">
+                  <!-- FREEDTIME DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
+                  <div class="w-full h-full relative flex items-center justify-start pr-4">
+                    <!-- Desktop Hero Frame -->
+                    <div class="w-[86%] h-[88%] rounded-[6px] border border-white/20 bg-[#F8FBFE] overflow-hidden shadow-xl relative">
+                      <img
+                        src="./assets/freedtime-hero.png"
+                        alt="Freedtime Desktop Hero"
+                        class="w-full h-full object-cover object-center"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <!-- Crisp Visual Fallback Matching freedtime-hero.png -->
+                      <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center relative" style="background-color: #F8FBFE; background-image: linear-gradient(to right, rgba(59,130,246,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(59,130,246,0.08) 1px, transparent 1px); background-size: 16px 16px;">
+                        <div class="text-[15px] sm:text-[17px] font-extrabold leading-[1.12] text-[#2B6CB0]">
+                          Take Charge of Your Free<br/>Time
+                        </div>
+                        <p class="mt-1.5 max-w-[200px] text-[7.5px] text-gray-600 leading-snug">
+                          Identify, Analyse and Manage your Freetime out of your weekly busy routine. SEIZE YOUR FREEDOM!
+                        </p>
+                        <span class="mt-2.5 px-3 py-1 rounded bg-[#3182CE] text-white text-[8px] font-semibold">Get Started →</span>
+                      </div>
                     </div>
-                    <div>
-                        <p class="label">GitHub</p>
-                        <a href="https://github.com/AlmondDebbarma" target="_blank" rel="noopener noreferrer" class="detail" style="color:inherit; text-decoration:none;">github.com/AlmondDebbarma</a>
+
+                    <!-- Overlapping Mobile App Frame -->
+                    <div class="w-[29%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-[#F8FBFE] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                      <img
+                        src="./assets/freedtime-mobile.png"
+                        alt="Freedtime Mobile View"
+                        class="w-full h-full object-cover object-center"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <div class="hidden w-full h-full flex-col items-center justify-center p-1.5 text-center bg-[#F8FBFE]">
+                        <div class="text-[6.5px] font-extrabold text-[#2B6CB0] leading-tight">Take Charge of Your Free Time</div>
+                        <span class="mt-1.5 px-1.5 py-0.5 rounded bg-[#3182CE] text-white text-[5px] font-semibold">Get Started →</span>
+                      </div>
                     </div>
-                    <div>
-                        <p class="label">Location</p>
-                        <p class="detail">Agartala, India</p>
-                    </div>
+                  </div>
                 </div>
-                <p class="sub" style="margin-top:auto; text-align:right;">"Let's Create"</p>
+              </div>
+              <div class="mt-3.5 flex items-center justify-between">
+                <h3 class="text-[20px] sm:text-[22px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+                  <span>Freedtime — Time Made Visible</span>
+                  <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </h3>
+                <span class="text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2025</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: EXECUTION STACK & BEYOND CODE (HUMAN SIDE)
+      =================================================================== -->
+      <section id="craft-section" class="relative w-full py-20 sm:py-28 px-4 border-t border-[#081C17]/[0.08] dark:border-white/[0.07]">
+        <div class="w-[min(92vw,1140px)] mx-auto space-y-24">
+
+          <!-- 06 — Behind The Craft (Execution Stack) -->
+          <div class="reveal-on-scroll">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">02 / EXECUTION STACK</p>
+                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                  Behind the <span class="font-editorial font-normal text-[44px] sm:text-[62px]">craft.</span>
+                </h2>
+              </div>
+              <p class="font-editorial text-[22px] sm:text-[26px] text-[#081C17]/75 dark:text-white/75">“Craft before hype.”</p>
             </div>
-        </section>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">01 / PRODUCT</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">PRDs, Feature Ideation, MVP Planning, User Stories</p>
+              </div>
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">02 / DESIGN</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">User Flows, Wireframes, Design Systems, Color &amp; Typography</p>
+              </div>
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">03 / FRONTEND</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">React, Next.js, TypeScript, Tailwind CSS, GSAP</p>
+              </div>
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">04 / BACKEND</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">Supabase, PostgreSQL, Authentication, REST APIs</p>
+              </div>
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">05 / DEPLOYMENT</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">GitHub, Vercel, Analytics, Performance</p>
+              </div>
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">06 / AI WORKFLOW</div>
+                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">Claude Code, Cursor, Lovable, Bolt, AI Studio</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 — Beyond Code (The Human Side) -->
+          <div class="reveal-on-scroll">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">03 / THE HUMAN SIDE</p>
+                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                  Beyond <span class="font-editorial font-normal text-[44px] sm:text-[62px]">code.</span>
+                </h2>
+              </div>
+              <span class="px-3 py-1 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.04] dark:bg-white/[0.04] font-mono text-[11px] uppercase tracking-[0.14em] text-[#081C17]/75 dark:text-white/75 self-start sm:self-auto">
+                GENERALIST AT HEART
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
+                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">CHESS</div>
+                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">FIDE Rating 1459</div>
+                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">National Player ×3 (2016–18) • Dhalai District Champion (2018)</p>
+              </div>
+
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
+                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">NOVICE LYRICIST</div>
+                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">Official Release</div>
+                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Songwriting &amp; lyric composition — <span class="font-editorial text-[17px] text-emerald-700 dark:text-emerald-300">“Finding You”</span></p>
+              </div>
+
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
+                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">POETRY</div>
+                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">IIT Kharagpur</div>
+                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Spring Fest National Poetry Finalist, 2024</p>
+              </div>
+
+              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
+                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">YOUTH PARLIAMENT</div>
+                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">Zonal Rank 4</div>
+                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Policy debate, rhetoric &amp; structured public argumentation (2019)</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: CONTACT & EDITORIAL FOOTER (MINIMAL)
+      =================================================================== -->
+      <footer id="footer-section" class="relative w-full min-h-[82svh] footer-atmosphere pt-24 pb-28 px-4 flex flex-col justify-between">
+        <div class="reveal-on-scroll w-[min(92vw,1140px)] mx-auto flex-1 flex flex-col justify-between">
+          <div class="my-auto py-10">
+            <button type="button" id="footer-cta-btn" class="w-full flex items-start justify-between text-left group focus:outline-none">
+              <h2 class="text-[38px] sm:text-[58px] md:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#081C17] dark:text-white">
+                Ready to build?<br />
+                <span class="font-editorial font-normal text-[44px] sm:text-[66px] md:text-[78px] text-[#081C17] dark:text-white">Let’s create.</span>
+              </h2>
+              <span class="text-[34px] sm:text-[48px] font-light leading-none transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" style="color: var(--accent-primary);">↗</span>
+            </button>
+
+            <p class="mt-6 max-w-[350px] sm:max-w-[480px] text-[14px] sm:text-[16px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+              Have an idea that deserves clean product thinking and sharp frontend execution? Open a quick project brief.
+            </p>
+          </div>
+
+          <div class="pt-4">
+            <div class="w-full overflow-hidden select-none text-center">
+              <div class="font-editorial text-[20vw] sm:text-[16.5vw] lg:text-[190px] leading-[0.84] tracking-[0.02em] text-[#081C17] dark:text-white uppercase">
+                EDMAND
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#081C17]/[0.1] dark:border-white/[0.08] flex items-center justify-between text-[13px] text-[#081C17]/75 dark:text-white/75">
+              <a href="https://github.com/AlmondDebbarma" target="_blank" rel="noopener noreferrer" class="hover:text-[#081C17] dark:hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+                <span>GitHub (@AlmondDebbarma)</span>
+                <span class="text-[11px] opacity-65">↗</span>
+              </a>
+              <span class="text-[#081C17]/60 dark:text-white/55">Agartala, India</span>
+            </div>
+          </div>
+        </div>
+      </footer>
 
     </main>
+  </div>
 
-    <!-- ENGINE SCRIPTS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"></script>
-    <script>
-        // --- CONTACT EMAIL (assembled at runtime to avoid scraper harvesting) ---
-        (function () {
-            const u = 'edofficial2020', d = 'gmail.com';
-            const el = document.getElementById('contact-email');
-            el.href = 'mailto:' + u + '@' + d;
-            el.textContent = u + '@' + d;
-        })();
+  <!-- =====================================================================
+       CENTERED FLOATING AUDIO OVERLAY CARD (Default: F1 Soundtrack)
+  ===================================================================== -->
+  <div id="sound-dock-wrapper" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[min(92vw,420px)]">
+    <div id="sound-dock" class="w-full h-[68px] px-5 rounded-[16px] border border-[#081C17]/[0.12] dark:border-white/[0.11] bg-white/85 dark:bg-[#161B19]/75 backdrop-blur-2xl shadow-[0_18px_42px_rgba(8,28,23,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_22px_50px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-4 transition-all hover:border-emerald-700/25 dark:hover:border-white/[0.20]">
+      <!-- Left: 3-Bar Equalizer -->
+      <div class="flex items-end gap-[4px] h-[20px] shrink-0 pointer-events-none" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
 
-        // --- LOADER + SCROLL ENGINE ---
-        const counter = document.querySelector('.counter');
-        const loader = document.querySelector('.loader');
-        const revealText = document.querySelector('.reveal-text');
+      <!-- Center: Track Title & Uppercase Subtitle -->
+      <div class="flex-1 min-w-0 text-left select-none">
+        <div id="sound-status-title" class="text-[14px] sm:text-[14.5px] font-semibold text-[#081C17] dark:text-white truncate tracking-[0.005em]">
+          Hans Zimmer — F1
+        </div>
+        <div id="sound-mode-subtitle" class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#081C17]/55 dark:text-white/55 truncate mt-0.5">
+          F1 SOUNDTRACK • TAP PLAY
+        </div>
+      </div>
 
-        // Always begin at the top: stop the browser from restoring a previous scroll
-        // position on reload (a big reason the page didn't "start from page one").
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        window.scrollTo(0, 0);
+      <!-- Right: Crisp Play / Pause Trigger -->
+      <button type="button" id="sound-play-toggle" class="w-10 h-10 rounded-[12px] hover:bg-[#081C17]/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#081C17] dark:text-white shrink-0 transition-all active:scale-90 focus:outline-none" aria-label="Play or Pause Music">
+        <svg id="icon-play" class="w-[18px] h-[18px] ml-0.5" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M4 2.75a.75.75 0 0 1 1.14-.64l8.5 5.25a.75.75 0 0 1 0 1.28l-8.5 5.25A.75.75 0 0 1 4 13.25V2.75Z"/>
+        </svg>
+        <svg id="icon-pause" class="w-[18px] h-[18px] hidden" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="3.5" y="2.5" width="3.3" height="11" rx="0.9"/>
+          <rect x="9.2" y="2.5" width="3.3" height="11" rx="0.9"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 
-        // Helpers to hard-lock / unlock native scrolling
-        const lockScroll = () => {
-            document.documentElement.style.overflow = 'hidden';
-            document.body.style.overflow = 'hidden';
-        };
-        const unlockScroll = () => {
-            document.documentElement.style.overflow = '';
-            document.body.style.overflow = '';
-        };
+  <!-- =====================================================================
+       OVERLAY 1: FULL-SCREEN NAVIGATION DRAWER
+  ===================================================================== -->
+  <div id="nav-drawer" data-lenis-prevent class="fixed inset-0 z-50 bg-[#ECF3F0]/95 dark:bg-[#030706]/95 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10">
+    <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between">
+      <span class="font-editorial text-[26px] text-[#081C17] dark:text-white">Edmand Debbarma.</span>
+      <button type="button" id="close-nav-btn" class="px-3.5 py-1.5 rounded-[5px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.04] dark:bg-white/[0.05] text-xs uppercase tracking-[0.14em] text-[#081C17] dark:text-white hover:bg-[#081C17]/[0.1] dark:hover:bg-white/[0.12]">Close ✕</button>
+    </div>
+    <nav class="w-[min(92vw,1140px)] mx-auto my-auto flex flex-col gap-4 sm:gap-6">
+      <button type="button" data-drawer-target="hero" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">01. Overview</button>
+      <button type="button" data-drawer-target="story-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">02. Philosophy</button>
+      <button type="button" data-drawer-target="work-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">03. Proof of Work</button>
+      <button type="button" data-drawer-target="craft-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">04. Craft &amp; Beyond Code</button>
+      <button type="button" data-drawer-target="footer-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">05. Contact</button>
+    </nav>
+    <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between text-xs text-[#081C17]/55 dark:text-white/50">
+      <span>NIT Agartala ’26 • Agartala, India</span>
+      <span>edofficial2020@gmail.com</span>
+    </div>
+  </div>
 
-        // FAILSAFE: only run the animation engine if all three CDN libraries actually arrived.
-        // If any failed (blocked network, ad blocker, timeout), skip straight to the page.
-        if (window.gsap && window.ScrollTrigger && window.Lenis) {
+  <!-- =====================================================================
+       OVERLAY 2: CASE STUDY DETAIL MODAL
+  ===================================================================== -->
+  <div id="case-study-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div data-lenis-prevent class="w-full max-w-lg rounded-[8px] border border-[#081C17]/15 dark:border-white/15 bg-white dark:bg-[#07100D] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span id="cs-year" class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold">2026</span>
+        <button type="button" id="close-cs-btn" class="px-2.5 py-1 rounded-[4px] bg-[#081C17]/[0.06] dark:bg-white/[0.07] hover:bg-[#081C17]/[0.12] dark:hover:bg-white/[0.15] text-xs text-[#081C17] dark:text-white">✕</button>
+      </div>
+      <h3 id="cs-title" class="mt-2 text-[28px] sm:text-[34px] font-bold text-[#081C17] dark:text-white">Project</h3>
+      <div id="cs-tags" class="mt-3 flex flex-wrap gap-1.5"></div>
+      <p id="cs-summary" class="mt-5 text-[14px] leading-[1.65] text-[#081C17]/75 dark:text-white/75"></p>
+      <ul id="cs-highlights" class="mt-4 space-y-1.5 text-[13px] text-[#081C17]/70 dark:text-white/70 list-disc pl-4"></ul>
+      <p id="cs-deliverables" class="mt-4 pt-4 border-t border-[#081C17]/10 dark:border-white/10 text-[12px] font-mono text-emerald-700 dark:text-emerald-300/85"></p>
+      <button type="button" id="cs-inquire-btn" class="mt-6 w-full py-3 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Build something similar with Edmand ↗</button>
+    </div>
+  </div>
 
-            gsap.registerPlugin(ScrollTrigger);
-            // ROOT FIX for mobile: ignore the viewport resize fired when the address bar
-            // shows/hides. Without this, every such resize re-measures and breaks the pins.
-            ScrollTrigger.config({ ignoreMobileResize: true });
+  <!-- =====================================================================
+       OVERLAY 3: PROJECT BRIEF COMPOSER MODAL
+  ===================================================================== -->
+  <div id="brief-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div data-lenis-prevent class="w-full max-w-md rounded-[8px] border border-[#081C17]/15 dark:border-white/15 bg-white dark:bg-[#07100D] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[22px] font-bold text-[#081C17] dark:text-white">Let’s <span class="font-editorial font-normal">create.</span></h3>
+        <button type="button" id="close-brief-btn" class="px-2.5 py-1 rounded-[4px] bg-[#081C17]/[0.06] dark:bg-white/[0.07] hover:bg-[#081C17]/[0.12] dark:hover:bg-white/[0.15] text-xs text-[#081C17] dark:text-white">✕</button>
+      </div>
+      <p class="mt-1.5 text-[12.5px] text-[#081C17]/65 dark:text-white/60">Share your product idea, role, or timeline—Edmand responds within 24 hours.</p>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17] bg-[#081C17] text-white dark:border-white dark:bg-white dark:text-[#05070A] text-[11px] font-semibold">0 → 1 Product Build</button>
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.03] dark:bg-white/[0.04] text-[#081C17]/75 dark:text-white/75 text-[11px]">Design &amp; Frontend</button>
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.03] dark:bg-white/[0.04] text-[#081C17]/75 dark:text-white/75 text-[11px]">Full-Time / Internship</button>
+      </div>
+      <form id="brief-form" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">Your Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">Your Email</label>
+          <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">What are we building?</label>
+          <textarea rows="3" required placeholder="Tell me about the problem, timeline, and goals..." class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Send to Edmand ↗</button>
+      </form>
+    </div>
+  </div>
 
-            // JS now owns the loader's lifecycle, so cancel the CSS 6s failsafe — this is what
-            // prevents the loader and the scroll-lock from ever disagreeing on a slow connection.
-            loader.style.animation = 'none';
+  <!-- Subtle Notification Toast -->
+  <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[5px] bg-[#081C17] text-white dark:bg-white dark:text-[#05070A] text-[12px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Action confirmed
+  </div>
 
-            // Lock everything while the counter runs
-            lockScroll();
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
 
-            // Smooth scroll — created now but FROZEN until the loader finishes, so wheel/touch
-            // during the count can't move the page off the first section.
-            const lenis = new Lenis();
-            lenis.stop();
-            lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add((time) => lenis.raf(time * 1000));
-            gsap.ticker.lagSmoothing(0);
+  <!-- =====================================================================
+       SCRIPT: LENIS SMOOTH SCROLL + ALEXA ENERGY ORB + F1 AUDIO + DARK MODE
+  ===================================================================== -->
+  <script>
+    /**
+     * 0. LENIS SMOOTH SCROLL (Initialized Once, Skipped on Reduced Motion)
+     */
+    let lenisInstance = null;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Lenis !== 'undefined') {
+      lenisInstance = new Lenis({
+        autoRaf: true,
+        lerp: 0.07,
+        wheelMultiplier: 0.7
+      });
 
-            // Build the section pin + rotation animations
-            // The pin+stack transition (a section holds still while the next one slides up
-            // over it) is intentional on every viewport, and the 30deg swing is tuned for a
-            // section that's roughly one viewport tall -- that's what gives the reveal its
-            // "page turning in" drama. The break was never the angle itself: some sections
-            // render far taller than one viewport (below 768px the `.cols` rows stack to full
-            // width instead of sitting side-by-side), and rotating a much taller box by that
-            // same fixed angle around its bottom-left corner sweeps a proportionally huge arc,
-            // smearing it across the still-pinned section behind it. A flat smaller angle for
-            // all mobile sections (tried previously) fixed the break but flattened sections
-            // that never needed taming. Instead, measure each section's real rendered height
-            // and only scale the angle down by how much taller than one viewport it actually
-            // is -- short sections (desktop, and simple mobile ones) keep the full 30deg
-            // drama; only the genuinely tall, stacked ones get tamed, in proportion.
-            const viewportDiagonal = Math.hypot(window.innerWidth, window.innerHeight);
-            const tunedArc = viewportDiagonal * (30 * Math.PI / 180); // arc a 1-viewport-tall section sweeps at the original 30deg
-            const sections = gsap.utils.toArray('section');
-            sections.forEach((section, i) => {
-                const container = section.querySelector('.container');
+      // Gently slow down scrolling speed specifically from 01 / Proof of Work to 03 / The Human Side
+      lenisInstance.on('scroll', ({ scroll }) => {
+        const workEl = document.getElementById('work-section');
+        const craftEl = document.getElementById('craft-section');
+        if (!workEl || !craftEl) return;
 
-                if (i > 0) {
-                    const rect = container.getBoundingClientRect();
-                    const containerDiagonal = Math.hypot(rect.width, rect.height) || viewportDiagonal;
-                    const fromDeg = Math.min(30, (tunedArc / containerDiagonal) * (180 / Math.PI));
+        const zoneStart = workEl.offsetTop - window.innerHeight * 0.35;
+        const zoneEnd = craftEl.offsetTop + craftEl.offsetHeight - window.innerHeight * 0.25;
+        const inWorkToHumanZone = scroll >= zoneStart && scroll <= zoneEnd;
 
-                    gsap.set(container, { rotation: fromDeg });
-                    gsap.to(container, {
-                        rotation: 0,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: section,
-                            start: 'top bottom',
-                            end: 'top 25%',
-                            scrub: true,
-                        }
-                    });
-                }
+        lenisInstance.options.lerp = inWorkToHumanZone ? 0.036 : 0.07;
+        lenisInstance.options.wheelMultiplier = inWorkToHumanZone ? 0.38 : 0.7;
+        lenisInstance.options.touchMultiplier = inWorkToHumanZone ? 0.55 : 1;
+      });
+    }
 
-                if (i < sections.length - 1) {
-                    ScrollTrigger.create({
-                        trigger: section,
-                        start: 'bottom bottom',
-                        end: 'bottom top',
-                        pin: true,
-                        pinSpacing: false,
-                    });
-                }
-            });
+    /**
+     * 1. CASE STUDY METADATA FOR MODALS
+     */
+    const CASE_STUDIES = {
+      coursify: {
+        title: 'Coursify v2.1',
+        year: '2026 • FLAGSHIP (LIVE)',
+        tags: ['Flagship Product', 'Real-Time Sync', 'Dynamic Routing', 'Secure Access'],
+        summary: 'YouTube is the world’s largest free learning library with 1B+ learners, yet playlists lack course structure, progress tracking, and finish motivation. Coursify turns videos into lectures, playlists into courses, and progress into clear analysis.',
+        highlights: [
+          '100+ structured courses created with 25+ creators onboarded.',
+          'Real-time progress sync, dynamic course routing, and secure access.',
+          'Designed so learners stay focused on learning rather than tab sprawl.'
+        ],
+        deliverables: 'PRODUCT STRATEGY • UI/UX SYSTEM • FULL-STACK WEB BUILD'
+      },
+      gaffer: {
+        title: 'Gaffer Arena',
+        year: '2026 • CLIENT PROJECT',
+        tags: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'Sportmonks API'],
+        summary: 'A responsive live football tactics game launched for the 2026 World Cup where players make real-time tactical calls reacting to live match events.',
+        highlights: [
+          'Designed visual identity from scratch and built core features end-to-end.',
+          'Live match scoring, player leaderboards, Discord-native bot, and AI-powered multi-language match scenarios.',
+          'Gamified ELO progression with streaks & XP, no-code admin dashboard, and viral shareable cards.'
+        ],
+        deliverables: 'BRAND IDENTITY • GAME SYSTEMS • NEXT.JS + SUPABASE + SPORTMONKS API'
+      },
+      freedtime: {
+        title: 'Freedtime',
+        year: '2025 • NIT AGARTALA',
+        tags: ['Campus Utility', 'Time Analytics', 'Routine Planner', 'Responsive'],
+        summary: 'Built for NIT Agartala to surface hidden free hours inside packed college routines so students can plan intentional work and rest with clarity.',
+        highlights: [
+          'Analyses recurring schedules to reveal overlooked free blocks.',
+          'Aligns tasks with real availability for steady daily consistency.'
+        ],
+        deliverables: 'PRODUCT DESIGN • SCHEDULE ANALYTICS • RESPONSIVE WEB APP'
+      }
+    };
 
-            // Single, idempotent "we're done" handler — unlock + jump to top + enable scroll.
-            // Runs exactly once, whether triggered by the loader animation OR the watchdog below.
-            let finished = false;
-            const finishLoader = () => {
-                if (finished) return;
-                finished = true;
-                loader.style.display = 'none';
-                unlockScroll();
-                window.scrollTo(0, 0);
-                lenis.scrollTo(0, { immediate: true });
-                lenis.start();
-                ScrollTrigger.refresh(); // re-measure pins now the layout is final
-            };
+    /**
+     * 2. AUDIO CONTROLLER (Default: Hans Zimmer - F1 Soundtrack + Synth Fallback)
+     */
+    const DEFAULT_AUDIO_URL = './assets/Hans Zimmer - F1 (F1 Soundtrack).mp3';
+    let defaultAudioEl = null;
+    let isSoundPlaying = false;
 
-            // Loader counter 0 -> 100
-            let count = { val: 0 };
-            gsap.to(count, {
-                val: 100,
-                duration: 2.2,
-                ease: "power2.inOut",
-                onUpdate: () => {
-                    counter.innerText = Math.floor(count.val);
-                },
-                onComplete: () => {
-                    // Slide the loader away, then unlock (in lockstep — no mismatch possible)
-                    gsap.to(loader, {
-                        yPercent: -100,
-                        duration: 1.2,
-                        ease: "power4.inOut",
-                        onComplete: finishLoader
-                    });
+    let audioCtx = null;
+    let ambientMasterGain = null;
+    let isSynthInitialized = false;
+    let f1PulseInterval = null;
+    let f1Step = 0;
 
-                    // Reveal the first section title
-                    gsap.fromTo(revealText,
-                        { y: 100, opacity: 0 },
-                        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 }
-                    );
-                }
-            });
+    function startFallbackSynth() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
 
-            // WATCHDOG: if GSAP ever stalls or errors mid-animation, force the page usable after
-            // 9s anyway. This replaces the CSS failsafe's safety role now that JS owns the loader.
-            setTimeout(finishLoader, 9000);
+      if (!isSynthInitialized) {
+        audioCtx = new AudioContextClass();
+        ambientMasterGain = audioCtx.createGain();
+        ambientMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        ambientMasterGain.connect(audioCtx.destination);
 
-            // Orientation change is a real layout change (unlike the address-bar resize) — re-measure.
-            window.addEventListener('orientationchange', () => setTimeout(() => ScrollTrigger.refresh(), 250));
+        // 1. Deep Cinematic Sub & Brass-String Pad (D Minor: D1, D2, A2, F3)
+        const padFreqs = [36.71, 73.42, 110.0, 174.61];
+        padFreqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const oscGain = audioCtx.createGain();
 
-        } else {
-            // Animation libraries didn't load — show content immediately, no lock.
-            loader.style.animation = 'none';
-            loader.style.display = 'none';
-            unlockScroll();
+          osc.type = idx <= 1 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(idx === 0 ? 140 : 480, audioCtx.currentTime);
+
+          oscGain.gain.setValueAtTime(idx === 0 ? 0.14 : 0.055 / idx, audioCtx.currentTime);
+
+          osc.connect(filter);
+          filter.connect(oscGain);
+          oscGain.connect(ambientMasterGain);
+          osc.start();
+        });
+
+        // 2. Driving 138 BPM 16th-Note F1 Analog Bass & Percussion Pulse
+        const bassPattern = [73.42, 73.42, 87.31, 73.42, 110.0, 73.42, 98.0, 87.31];
+        const stepMs = (60 / 138 / 4) * 1000;
+
+        f1PulseInterval = setInterval(() => {
+          if (!isSoundPlaying || !audioCtx || audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime;
+
+          const pulseOsc = audioCtx.createOscillator();
+          const pulseFilter = audioCtx.createBiquadFilter();
+          const pulseGain = audioCtx.createGain();
+
+          const noteFreq = bassPattern[f1Step % bassPattern.length];
+          pulseOsc.type = 'sawtooth';
+          pulseOsc.frequency.setValueAtTime(noteFreq, now);
+
+          pulseFilter.type = 'lowpass';
+          pulseFilter.frequency.setValueAtTime(f1Step % 4 === 0 ? 780 : 420, now);
+          pulseFilter.frequency.exponentialRampToValueAtTime(140, now + 0.09);
+
+          pulseGain.gain.setValueAtTime(f1Step % 4 === 0 ? 0.14 : 0.08, now);
+          pulseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+
+          pulseOsc.connect(pulseFilter);
+          pulseFilter.connect(pulseGain);
+          pulseGain.connect(ambientMasterGain);
+
+          pulseOsc.start(now);
+          pulseOsc.stop(now + 0.11);
+
+          if (f1Step % 4 === 0) {
+            const kickOsc = audioCtx.createOscillator();
+            const kickGain = audioCtx.createGain();
+            kickOsc.type = 'sine';
+            kickOsc.frequency.setValueAtTime(115, now);
+            kickOsc.frequency.exponentialRampToValueAtTime(34, now + 0.16);
+
+            kickGain.gain.setValueAtTime(0.24, now);
+            kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+            kickOsc.connect(kickGain);
+            kickGain.connect(ambientMasterGain);
+            kickOsc.start(now);
+            kickOsc.stop(now + 0.19);
+          }
+
+          f1Step++;
+        }, stepMs);
+
+        isSynthInitialized = true;
+      }
+
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      ambientMasterGain.gain.exponentialRampToValueAtTime(0.75, audioCtx.currentTime + 0.45);
+    }
+
+    function stopFallbackSynth() {
+      if (audioCtx && ambientMasterGain) {
+        ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+      }
+    }
+
+    function startAmbientMeditationSound() {
+      if (DEFAULT_AUDIO_URL) {
+        if (!defaultAudioEl) {
+          defaultAudioEl = new Audio(encodeURI(DEFAULT_AUDIO_URL));
+          defaultAudioEl.loop = true;
+          defaultAudioEl.volume = 0.85;
+          defaultAudioEl.addEventListener('error', () => {
+            if (isSoundPlaying) startFallbackSynth();
+          });
         }
-    </script>
+        defaultAudioEl.play().then(() => {
+          stopFallbackSynth();
+        }).catch(() => {
+          if (isSoundPlaying) startFallbackSynth();
+        });
+      } else {
+        startFallbackSynth();
+      }
+    }
+
+    function stopAmbientMeditationSound() {
+      if (defaultAudioEl) {
+        defaultAudioEl.pause();
+      }
+      stopFallbackSynth();
+    }
+
+    /**
+     * 3. ALEXA-STYLE LUMINOUS ENERGY ORB & STORYTELLING SYNC
+     */
+    let smoothedStoryProgress = 0;
+    let previousStoryProgress = 0;
+    let scrollVelocity = 0;
+
+    let orbCanvas = null;
+    let orbCtx2d = null;
+    let orbSize = 320;
+
+    function initSculpturalOrbs() {
+      orbCanvas = document.getElementById('rippled-orb-canvas');
+      const wrap = document.getElementById('orb-canvas-wrap');
+      if (!orbCanvas || !wrap) return;
+      orbCtx2d = orbCanvas.getContext('2d');
+
+      function resizeOrb() {
+        const rect = wrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        orbSize = Math.max(240, Math.round(rect.width || 320));
+        orbCanvas.width = orbSize * dpr;
+        orbCanvas.height = orbSize * dpr;
+        orbCtx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeOrb();
+      window.addEventListener('resize', resizeOrb);
+    }
+
+    function drawAlexaEnergyOrb(timeSec, progress, velocity) {
+      if (!orbCtx2d) return;
+      const ctx = orbCtx2d;
+      const isDark = document.documentElement.classList.contains('dark');
+      const w = orbSize;
+      const h = orbSize;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const r = w * 0.43;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const audioPulse = isSoundPlaying ? (0.045 * Math.sin(timeSec * 4.2) + 0.03) : 0;
+      const velBoost = Math.min(0.25, Math.abs(velocity) * 18);
+      const rotPhase = progress * Math.PI * 5.0 + timeSec * 0.55;
+
+      // 1. Botanical Mist / Obsidian Outer Ambient Halo
+      const haloGrad = ctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r * 1.18);
+      if (isDark) {
+        haloGrad.addColorStop(0, 'rgba(52, 211, 153, 0.24)');
+        haloGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.10)');
+        haloGrad.addColorStop(1, 'rgba(3, 7, 6, 0)');
+      } else {
+        haloGrad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+        haloGrad.addColorStop(0.55, 'rgba(5, 150, 105, 0.12)');
+        haloGrad.addColorStop(1, 'rgba(236, 243, 240, 0)');
+      }
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Clip to Crisp Spherical Glass Boundary
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const baseGrad = ctx.createRadialGradient(cx, cy - r * 0.15, r * 0.08, cx, cy, r);
+      if (isDark) {
+        baseGrad.addColorStop(0, '#07241D');
+        baseGrad.addColorStop(0.68, '#04120F');
+        baseGrad.addColorStop(1, '#020706');
+      } else {
+        baseGrad.addColorStop(0, '#0C3B2E');
+        baseGrad.addColorStop(0.68, '#062019');
+        baseGrad.addColorStop(1, '#041410');
+      }
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3. Layered Additive Luminous Energy Clouds
+      ctx.globalCompositeOperation = 'lighter';
+      const nodes = [
+        { angle: rotPhase, dist: 0.28, rad: 0.62, c1: 'rgba(52, 211, 153, 0.44)', c2: 'rgba(16, 185, 129, 0)' },
+        { angle: -rotPhase * 0.8 + 1.9, dist: 0.32, rad: 0.58, c1: 'rgba(34, 211, 238, 0.36)', c2: 'rgba(6, 182, 212, 0)' },
+        { angle: rotPhase * 1.25 + 3.8, dist: 0.24, rad: 0.54, c1: 'rgba(110, 231, 183, 0.32)', c2: 'rgba(5, 150, 105, 0)' }
+      ];
+
+      nodes.forEach((n) => {
+        const nx = cx + Math.cos(n.angle) * r * n.dist;
+        const ny = cy + Math.sin(n.angle) * r * n.dist * 0.72;
+        const nr = r * (n.rad + audioPulse + velBoost * 0.2);
+        const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+        g.addColorStop(0, n.c1);
+        g.addColorStop(1, n.c2);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 4. Equatorial Flowing Light Wave Ribbon
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(progress * Math.PI * 2.0 + Math.sin(timeSec * 0.7) * 0.14);
+      ctx.translate(-cx, -cy);
+
+      for (let layer = 0; layer < 2; layer++) {
+        ctx.beginPath();
+        const amp = r * (0.11 + audioPulse * 0.8 + velBoost * 0.25) * (layer === 0 ? 1 : -0.75);
+        const freq = layer === 0 ? 2.4 : 3.2;
+        const phase = timeSec * (2.1 + layer * 0.7) + progress * 9.0;
+        for (let x = cx - r; x <= cx + r; x += 3) {
+          const nx = (x - cx) / r;
+          const envelope = Math.max(0, 1 - nx * nx);
+          const y = cy + Math.sin(nx * Math.PI * freq + phase) * amp * envelope;
+          if (x === cx - r) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = layer === 0 ? 'rgba(110, 231, 183, 0.82)' : 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = layer === 0 ? 3.2 : 2.2;
+        ctx.shadowColor = layer === 0 ? '#34D399' : '#22D3EE';
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      ctx.restore();
+
+      // 5. Specular Top Glass Dome Highlight
+      ctx.globalCompositeOperation = 'source-over';
+      const spec = ctx.createRadialGradient(cx - r * 0.28, cy - r * 0.36, r * 0.02, cx - r * 0.22, cy - r * 0.32, r * 0.56);
+      spec.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+      spec.addColorStop(0.45, 'rgba(255, 255, 255, 0.08)');
+      spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = spec;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Crisp Glass Rim Ring
+      ctx.strokeStyle = isDark ? 'rgba(110, 231, 183, 0.36)' : 'rgba(5, 150, 105, 0.48)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function updateStoryChapters(p) {
+      const ranges = [
+        { id: 'chapter-1', start: 0.00, peakIn: 0.05, peakOut: 0.21, end: 0.27 },
+        { id: 'chapter-2', start: 0.24, peakIn: 0.31, peakOut: 0.47, end: 0.53 },
+        { id: 'chapter-3', start: 0.50, peakIn: 0.57, peakOut: 0.71, end: 0.76 },
+        { id: 'chapter-4', start: 0.74, peakIn: 0.81, peakOut: 0.96, end: 1.00 }
+      ];
+
+      ranges.forEach((ch) => {
+        const el = document.getElementById(ch.id);
+        if (!el) return;
+        let alpha = 0;
+        let yOffset = 0;
+
+        if (p >= ch.start && p <= ch.end) {
+          if (p < ch.peakIn) {
+            const t = (p - ch.start) / Math.max(0.001, ch.peakIn - ch.start);
+            alpha = t * t * (3 - 2 * t);
+            yOffset = (1 - alpha) * 18;
+          } else if (p > ch.peakOut) {
+            const t = (ch.end - p) / Math.max(0.001, ch.end - ch.peakOut);
+            alpha = t * t * (3 - 2 * t);
+            yOffset = -(1 - alpha) * 18;
+          } else {
+            alpha = 1;
+            yOffset = 0;
+          }
+        }
+
+        el.style.opacity = alpha.toFixed(3);
+        el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0)`;
+      });
+
+      const orbWrap = document.getElementById('orb-canvas-wrap');
+      if (orbWrap) {
+        const flipT = Math.max(0, Math.min(1, (p - 0.70) / 0.14));
+        const easedFlip = flipT * flipT * (3 - 2 * flipT);
+        const orbY = 152 * (1 - easedFlip) + (-154) * easedFlip;
+        const orbRotDeg = (p * 540).toFixed(1);
+        orbWrap.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) rotate(${orbRotDeg}deg)`;
+      }
+    }
+
+    function renderLoop(nowMs) {
+      const timeSec = nowMs * 0.001;
+      const currentScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+
+      const maxDocScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const docProgress = Math.max(0, Math.min(1, currentScrollY / maxDocScroll));
+      const topBar = document.getElementById('top-progress-bar');
+      if (topBar) topBar.style.width = `${(docProgress * 100).toFixed(2)}%`;
+
+      const storySection = document.getElementById('story-section');
+      if (storySection) {
+        const storyTop = storySection.offsetTop;
+        const storySpan = Math.max(1, storySection.offsetHeight - window.innerHeight);
+        const rawProgress = Math.max(0, Math.min(1, (currentScrollY - storyTop) / storySpan));
+        smoothedStoryProgress += (rawProgress - smoothedStoryProgress) * 0.12;
+        scrollVelocity = smoothedStoryProgress - previousStoryProgress;
+        previousStoryProgress = smoothedStoryProgress;
+
+        updateStoryChapters(smoothedStoryProgress);
+        drawAlexaEnergyOrb(timeSec, smoothedStoryProgress, scrollVelocity);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    /**
+     * 4. UI INTERACTIONS, DARK MODE ON/OFF, FILTERING & DIRECT EMAIL LAUNCHER
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initSculpturalOrbs();
+
+      // Single Dark Mode ON/OFF Toggle (Default: Botanical Mist Light Mode)
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIconMoon = document.getElementById('theme-icon-moon');
+      const themeIconSun = document.getElementById('theme-icon-sun');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      let isDarkMode = false;
+
+      function syncThemeUI() {
+        if (isDarkMode) {
+          document.documentElement.classList.add('dark');
+          themeIconMoon.classList.add('hidden');
+          themeIconSun.classList.remove('hidden');
+          themeToggleLabel.textContent = 'Dark: On';
+        } else {
+          document.documentElement.classList.remove('dark');
+          themeIconMoon.classList.remove('hidden');
+          themeIconSun.classList.add('hidden');
+          themeToggleLabel.textContent = 'Dark: Off';
+        }
+      }
+
+      syncThemeUI();
+      themeToggleBtn.addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+        syncThemeUI();
+        triggerToast(isDarkMode ? 'Dark Mode On' : 'Botanical Mist Mode');
+      });
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const soundDock = document.getElementById('sound-dock');
+      const soundPlayToggle = document.getElementById('sound-play-toggle');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const soundModeSubtitle = document.getElementById('sound-mode-subtitle');
+
+      function updateSoundDockUI() {
+        if (isSoundPlaying) {
+          soundDock.classList.add('sound-active');
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          soundModeSubtitle.textContent = 'NOW PLAYING • F1 SOUNDTRACK';
+        } else {
+          soundDock.classList.remove('sound-active');
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          soundModeSubtitle.textContent = 'F1 SOUNDTRACK • TAP PLAY';
+        }
+      }
+
+      soundPlayToggle.addEventListener('click', () => {
+        isSoundPlaying = !isSoundPlaying;
+        if (isSoundPlaying) {
+          startAmbientMeditationSound();
+        } else {
+          stopAmbientMeditationSound();
+        }
+        updateSoundDockUI();
+      });
+
+      function scrollToTarget(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        if (lenisInstance) {
+          lenisInstance.scrollTo(target, { duration: 1.4 });
+        } else {
+          window.scrollTo({ top: target.offsetTop });
+        }
+      }
+
+      document.querySelectorAll('[data-scroll-target]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollToTarget(btn.getAttribute('data-scroll-target'));
+        });
+      });
+
+      const navDrawer = document.getElementById('nav-drawer');
+      document.getElementById('menu-toggle-btn').addEventListener('click', () => {
+        navDrawer.classList.remove('hidden');
+        navDrawer.classList.add('flex');
+        if (lenisInstance) lenisInstance.stop();
+      });
+      document.getElementById('close-nav-btn').addEventListener('click', () => {
+        navDrawer.classList.add('hidden');
+        navDrawer.classList.remove('flex');
+        if (lenisInstance) lenisInstance.start();
+      });
+      document.querySelectorAll('[data-drawer-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navDrawer.classList.add('hidden');
+          navDrawer.classList.remove('flex');
+          if (lenisInstance) lenisInstance.start();
+          scrollToTarget(btn.getAttribute('data-drawer-target'));
+        });
+      });
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('.work-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-[#081C17]', 'text-white', 'dark:bg-white', 'dark:text-[#05070A]');
+            b.classList.add('bg-[#081C17]/[0.05]', 'text-[#081C17]/75', 'dark:bg-white/[0.06]', 'dark:text-white/70');
+          });
+          btn.classList.add('bg-[#081C17]', 'text-white', 'dark:bg-white', 'dark:text-[#05070A]');
+          btn.classList.remove('bg-[#081C17]/[0.05]', 'text-[#081C17]/75', 'dark:bg-white/[0.06]', 'dark:text-white/70');
+
+          workCards.forEach((card) => {
+            const tags = card.getAttribute('data-tags') || '';
+            const matches = filter === 'all' || tags.includes(filter);
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      const csModal = document.getElementById('case-study-modal');
+      workCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-project-id');
+          const data = CASE_STUDIES[id];
+          if (!data) return;
+
+          document.getElementById('cs-title').textContent = data.title;
+          document.getElementById('cs-year').textContent = data.year;
+          document.getElementById('cs-summary').textContent = data.summary;
+          document.getElementById('cs-deliverables').textContent = data.deliverables;
+
+          const tagsEl = document.getElementById('cs-tags');
+          tagsEl.innerHTML = data.tags
+            .map((t) => `<span class="px-2 py-0.5 rounded-[2px] bg-emerald-500/10 dark:bg-white/[0.08] text-[10px] font-mono uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-300 font-semibold">${t}</span>`)
+            .join('');
+
+          const highlightsEl = document.getElementById('cs-highlights');
+          highlightsEl.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
+
+          csModal.classList.remove('hidden');
+          csModal.classList.add('flex');
+          if (lenisInstance) lenisInstance.stop();
+        });
+      });
+
+      document.getElementById('close-cs-btn').addEventListener('click', () => {
+        csModal.classList.add('hidden');
+        csModal.classList.remove('flex');
+        if (lenisInstance) lenisInstance.start();
+      });
+
+      function copyTextFallback(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {}
+      }
+
+      function openDirectEmailTemplate(productHint = '[Product Name]') {
+        const recipient = 'edofficial2020@gmail.com';
+        const subjectText = `Let's create — Project/Work Enquiry`;
+        const bodyText =
+          `Hi Edmand,\n\n` +
+          `We want you to work on our awesome product ${productHint}.\n\n` +
+          `Here is a quick overview of what we are doing:\n` +
+          `- What we're building: [Quick 1–2 line summary]\n` +
+          `- Timeline / Stage: [Idea / MVP / Redesign]\n` +
+          `- Expectation/Role: [core expectations and scope of work]\n\n` +
+          `Let's create something that matter!\n\n` +
+          `Best regards,\n\n` +
+          `[Your Name]`;
+
+        const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
+        copyTextFallback(`To: ${recipient}\nSubject: ${subjectText}\n\n${bodyText}`);
+
+        const link = document.createElement('a');
+        link.href = mailtoUrl;
+        link.target = '_top';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => {
+          if (document.hasFocus()) {
+            window.open(gmailWebUrl, '_blank', 'noopener,noreferrer');
+          }
+        }, 450);
+
+        triggerToast('Opening email & copied template for edofficial2020@gmail.com');
+      }
+
+      ['hero-start-btn', 'open-brief-top', 'footer-cta-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => openDirectEmailTemplate('[Product Name]'));
+      });
+
+      const csInquireBtn = document.getElementById('cs-inquire-btn');
+      if (csInquireBtn) {
+        csInquireBtn.addEventListener('click', () => {
+          const activeTitle = document.getElementById('cs-title')?.textContent || '[Product Name]';
+          csModal.classList.add('hidden');
+          csModal.classList.remove('flex');
+          if (lenisInstance) lenisInstance.start();
+          openDirectEmailTemplate(activeTitle);
+        });
+      }
+
+      const briefModal = document.getElementById('brief-modal');
+      document.getElementById('close-brief-btn').addEventListener('click', () => {
+        briefModal.classList.add('hidden');
+        briefModal.classList.remove('flex');
+        if (lenisInstance) lenisInstance.start();
+      });
+
+      document.querySelectorAll('.scope-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.scope-chip').forEach((c) => {
+            c.classList.remove('border-[#081C17]', 'bg-[#081C17]', 'text-white', 'dark:border-white', 'dark:bg-white', 'dark:text-[#05070A]', 'font-semibold');
+            c.classList.add('border-[#081C17]/15', 'dark:border-white/15', 'bg-[#081C17]/[0.03]', 'dark:bg-white/[0.04]', 'text-[#081C17]/75', 'dark:text-white/75');
+          });
+          chip.classList.add('border-[#081C17]', 'bg-[#081C17]', 'text-white', 'dark:border-white', 'dark:bg-white', 'dark:text-[#05070A]', 'font-semibold');
+          chip.classList.remove('border-[#081C17]/15', 'dark:border-white/15', 'bg-[#081C17]/[0.03]', 'dark:bg-white/[0.04]', 'text-[#081C17]/75', 'dark:text-white/75');
+        });
+      });
+
+      document.getElementById('brief-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        briefModal.classList.add('hidden');
+        briefModal.classList.remove('flex');
+        if (lenisInstance) lenisInstance.start();
+        e.target.reset();
+        triggerToast('Message sent to Edmand — thank you!');
+      });
+
+      function triggerToast(message) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      requestAnimationFrame(renderLoop);
+    });
+  </script>
 </body>
 </html>
