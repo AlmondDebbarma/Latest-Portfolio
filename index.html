@@ -1,9 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Edmand Debbarma — Product &amp; Design Engineer</title>
+
+  <!-- Favicon Assets -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <!-- Open Graph & Social Preview Assets -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Edmand Debbarma — Product &amp; Design Engineer" />
+  <meta property="og:description" content="I’m Edmand, Product and Design Engineer. I design and build User Experience for clients Worldwide from Design to Deployment." />
+  <meta property="og:image" content="./assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Edmand Debbarma — Product &amp; Design Engineer" />
+  <meta name="twitter:description" content="I’m Edmand, Product and Design Engineer. I design and build User Experience for clients Worldwide from Design to Deployment." />
+  <meta name="twitter:image" content="./assets/og-image.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,46 +51,25 @@
 
   <style>
     /* =====================================================================
-       1. BOTANICAL MIST LIGHT MODE & OBSIDIAN DARK MODE DESIGN TOKENS
+       1. PERMANENT OBSIDIAN DARK MODE DESIGN TOKENS
     ===================================================================== */
-    :root {
-      /* Botanical Mist Glass (Light Mode Default) */
-      --bg-void: #ECF3F0;
-      --bg-surface: #F6FAF8;
-      --text-primary: #081C17;
-      --text-secondary: rgba(8, 28, 23, 0.72);
-      --text-muted: rgba(8, 28, 23, 0.52);
-      --accent-primary: #059669;
-      --accent-deep: #064E3B;
-      --glow-hero-1: rgba(16, 185, 129, 0.26);
-      --glow-hero-2: rgba(52, 211, 153, 0.15);
-      --glow-beam: rgba(16, 185, 129, 0.18);
-      --btn-grad-start: #10B981;
-      --btn-grad-end: #047857;
-      --grid-line: rgba(6, 78, 59, 0.065);
-      --glass-bg: rgba(246, 250, 248, 0.82);
-      --glass-border: rgba(6, 78, 59, 0.12);
-      --card-surface: rgba(255, 255, 255, 0.85);
-      --card-subtle: rgba(6, 78, 59, 0.035);
-      --eq-bar-color: #081C17;
-    }
-
+    :root,
     html.dark {
       --bg-void: #030706;
       --bg-surface: #08120F;
       --text-primary: #F5F7FA;
-      --text-secondary: rgba(245, 247, 250, 0.72);
+      --text-secondary: rgba(245, 247, 250, 0.74);
       --text-muted: rgba(245, 247, 250, 0.52);
       --accent-primary: #34D399;
       --accent-deep: #065F46;
-      --glow-hero-1: rgba(16, 145, 102, 0.46);
-      --glow-hero-2: rgba(6, 88, 62, 0.24);
+      --glow-hero-1: rgba(16, 145, 102, 0.44);
+      --glow-hero-2: rgba(6, 88, 62, 0.22);
       --glow-beam: rgba(52, 211, 153, 0.20);
       --btn-grad-start: #10B981;
       --btn-grad-end: #064E3B;
-      --grid-line: rgba(220, 255, 242, 0.06);
-      --glass-bg: rgba(4, 8, 7, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.11);
+      --grid-line: rgba(220, 255, 242, 0.065);
+      --glass-bg: rgba(4, 12, 10, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.14);
       --card-surface: rgba(6, 14, 12, 0.75);
       --card-subtle: rgba(255, 255, 255, 0.03);
       --eq-bar-color: #FFFFFF;
@@ -92,7 +90,6 @@
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.45s ease, color 0.45s ease;
     }
 
     /* Native Document Flow Wrapper for Lenis */
@@ -126,13 +123,9 @@
       inset: 0;
       pointer-events: none;
       z-index: 60;
-      opacity: 0.03;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-    html.dark .film-grain {
       opacity: 0.04;
       mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     /* Architectural 4-Column Hairline Grid Overlay */
@@ -158,33 +151,19 @@
       border-right: none;
     }
 
-    /* Atmospheric Lighting Layers */
+    /* Atmospheric Lighting Layers (Directional Left-to-Right Void Sweep matching Reference) */
     .hero-atmosphere {
       background:
-        radial-gradient(64% 72% at 10% 42%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, transparent 86%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, var(--bg-void) 100%);
-    }
-    html.dark .hero-atmosphere {
-      background:
-        radial-gradient(62% 72% at 6% 48%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 86%),
-        linear-gradient(180deg, rgba(3, 7, 6, 0.2) 0%, rgba(3, 7, 6, 0.88) 100%);
+        radial-gradient(68% 82% at 4% 48%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 84%),
+        linear-gradient(90deg, rgba(6, 52, 38, 0.42) 0%, rgba(3, 7, 6, 0.92) 68%, #030706 100%);
     }
 
     .story-beam {
-      background:
-        radial-gradient(28% 52% at 50% 52%, var(--glow-beam) 0%, rgba(16, 185, 129, 0.05) 56%, transparent 100%);
-    }
-    html.dark .story-beam {
       background:
         radial-gradient(26% 50% at 50% 52%, var(--glow-beam) 0%, rgba(6, 95, 70, 0.10) 56%, rgba(3, 7, 6, 0) 100%);
     }
 
     .footer-atmosphere {
-      background:
-        radial-gradient(68% 72% at 14% 72%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, transparent 88%),
-        linear-gradient(180deg, var(--bg-void) 0%, transparent 100%);
-    }
-    html.dark .footer-atmosphere {
       background:
         radial-gradient(68% 72% at 14% 72%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 88%),
         linear-gradient(180deg, rgba(3, 7, 6, 0.92) 0%, rgba(3, 7, 6, 0.35) 100%);
@@ -288,6 +267,12 @@
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
+
+    /* Highlighted Lyricist Release Card */
+    .lyric-showcase-card {
+      background:
+        radial-gradient(92% 115% at 96% 12%, rgba(45, 212, 136, 0.28) 0%, rgba(13, 62, 43, 0.58) 46%, rgba(8, 22, 16, 0.96) 100%);
+    }
   </style>
 </head>
 <body>
@@ -304,14 +289,14 @@
   </div>
 
   <!-- Top Scroll Progress Hairline -->
-  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-emerald-950/[0.06] dark:bg-white/[0.04] pointer-events-none">
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/[0.04] pointer-events-none">
     <div id="top-progress-bar" class="h-full w-0 transition-none" style="background: var(--accent-primary);"></div>
   </div>
 
-  <!-- Non-Sticky Top Header Bar (Remains at Top Only) -->
-  <header class="absolute top-3.5 sm:top-5 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[58px] sm:h-[64px] z-40 rounded-[6px] border border-[#081C17]/[0.11] dark:border-white/[0.11] backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shadow-[0_6px_24px_rgba(8,28,23,0.05)] dark:shadow-none transition-colors" style="background: var(--glass-bg);">
+  <!-- Reference-Aligned Pill-Shaped Frosted Glass Non-Sticky Top Navigation Bar -->
+  <header class="absolute top-5 sm:top-7 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[76px] sm:h-[88px] z-40 rounded-full border border-white/[0.14] bg-white/[0.035] backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.10)] px-7 sm:px-11 flex items-center justify-between transition-all">
     <a href="#hero" data-scroll-target="hero" class="flex items-center hover:opacity-90 transition-opacity shrink-0" aria-label="Edmand Designs Home">
-      <svg class="h-9 sm:h-11 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="edmandOrbitGrad" x1="12" y1="60" x2="195" y2="14" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#059669"/>
@@ -326,39 +311,25 @@
         <!-- 4-Point Sparkle Star -->
         <path d="M174 5L176.2 13.8L185 16L176.2 18.2L174 27L171.8 18.2L163 16L171.8 13.8L174 5Z" fill="#10B981"/>
         <!-- Serif "Edmand" -->
-        <text x="34" y="39" class="fill-[#081C17] dark:fill-[#F4F1EA]" font-family="'Instrument Serif', Georgia, serif" font-size="34" font-weight="400" letter-spacing="-0.02em">Edmand</text>
+        <text x="34" y="39" class="fill-[#F4F1EA]" font-family="'Instrument Serif', Georgia, serif" font-size="34" font-weight="400" letter-spacing="-0.02em">Edmand</text>
         <!-- Horizontal Accent Line -->
         <line x1="28" y1="51" x2="72" y2="51" stroke="#10B981" stroke-width="1" stroke-opacity="0.75"/>
         <!-- Italic "Designs" -->
-        <text x="77" y="59" class="fill-[#059669] dark:fill-[#34D399]" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="31" font-weight="400" letter-spacing="-0.01em">Designs</text>
+        <text x="77" y="59" class="fill-[#34D399]" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="31" font-weight="400" letter-spacing="-0.01em">Designs</text>
       </svg>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Single Dark Mode ON/OFF Toggle Button -->
-      <button type="button" id="theme-toggle-btn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[5px] border border-[#081C17]/[0.12] dark:border-white/[0.12] bg-[#081C17]/[0.04] dark:bg-white/[0.04] hover:bg-[#081C17]/[0.09] dark:hover:bg-white/[0.09] text-[11.5px] font-semibold text-[#081C17] dark:text-white transition-all" aria-label="Toggle Dark Mode">
-        <!-- Moon Icon (Shown in Light Mode to turn Dark Mode ON) -->
-        <svg id="theme-icon-moon" class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-        <!-- Sun Icon (Shown in Dark Mode to turn Dark Mode OFF) -->
-        <svg id="theme-icon-sun" class="w-3.5 h-3.5 text-emerald-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <span id="theme-toggle-label">Dark: Off</span>
-      </button>
-
-      <button type="button" id="open-brief-top" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[5px] border border-[#081C17]/[0.12] dark:border-white/[0.12] bg-[#081C17]/[0.03] dark:bg-white/[0.03] hover:bg-[#081C17]/[0.08] dark:hover:bg-white/[0.08] text-[12px] font-medium text-[#081C17]/85 dark:text-white/80 hover:text-[#081C17] dark:hover:text-white transition-all">
+    <div class="flex items-center gap-4 sm:gap-5">
+      <button type="button" id="open-brief-top" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/[0.14] bg-white/[0.04] hover:bg-white/[0.10] text-[13px] font-medium text-white/85 hover:text-white transition-all">
         <span>Let's create</span>
       </button>
 
-      <button type="button" id="menu-toggle-btn" class="w-9 h-9 flex items-center justify-center text-[#081C17] dark:text-white hover:opacity-75 transition-opacity" aria-label="Open Menu">
-        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-          <rect x="2.5" y="2.5" width="6" height="6" rx="0.6"/>
-          <rect x="11.5" y="2.5" width="6" height="6" rx="0.6"/>
-          <rect x="2.5" y="11.5" width="6" height="6" rx="0.6"/>
-          <rect x="11.5" y="11.5" width="6" height="6" rx="0.6"/>
+      <!-- Staggered 3-Line Menu Trigger matching Reference -->
+      <button type="button" id="menu-toggle-btn" class="w-11 h-11 flex items-center justify-center text-white hover:opacity-80 transition-opacity" aria-label="Open Menu">
+        <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="6.5" width="13" height="2.8" rx="1.4" fill="currentColor"/>
+          <rect x="4" y="12.6" width="20" height="2.8" rx="1.4" fill="currentColor"/>
+          <rect x="4" y="18.7" width="13" height="2.8" rx="1.4" fill="currentColor"/>
         </svg>
       </button>
     </div>
@@ -371,31 +342,47 @@
     <main class="relative z-10 w-full">
 
       <!-- ===================================================================
-           SECTION 1: HERO (100vh)
+           SECTION 1: HERO (Reference-Aligned Editorial Centerpiece)
       =================================================================== -->
-      <section id="hero" class="relative w-full min-h-[100svh] hero-atmosphere flex flex-col justify-between pt-24 pb-8 px-4">
+      <section id="hero" class="relative w-full min-h-[100svh] hero-atmosphere flex flex-col justify-between pt-32 sm:pt-36 pb-8 px-4">
         <div class="my-auto max-w-3xl mx-auto text-center px-2">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-700/20 dark:border-emerald-400/25 bg-emerald-500/[0.10] dark:bg-emerald-400/[0.06] text-[11px] font-semibold tracking-[0.14em] uppercase text-emerald-800 dark:text-emerald-200 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--accent-primary);"></span>
-            <span>Available for Work Now</span>
+          <!-- Available for Work Pill with Perfectly Framed DP Avatar & Live Green Status Dot -->
+          <div class="inline-flex items-center gap-3 sm:gap-3.5 pl-1.5 pr-5 py-1.5 rounded-full border border-emerald-400/30 bg-[#071A13]/80 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] mb-5 sm:mb-6">
+            <div class="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0">
+              <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#D7F3E8] to-[#A7F3D0] border border-emerald-400/40 flex items-center justify-center">
+                <img
+                  src="./assets/dp.png"
+                  alt="Edmand Debbarma"
+                  class="w-full h-full object-cover object-[50%_18%] scale-[1.12]"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="hidden w-full h-full items-center justify-center text-[12px] font-bold text-[#081C17]">ED</span>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#22C55E] ring-[2px] ring-[#071A13]" aria-hidden="true">
+                <span class="absolute inset-0 rounded-full bg-[#22C55E] animate-ping opacity-60"></span>
+              </span>
+            </div>
+            <span class="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.16em] uppercase text-[#A7F3D0]">
+              AVAILABLE FOR WORK NOW
+            </span>
           </div>
 
-          <h1 class="text-[40px] sm:text-[60px] md:text-[72px] font-bold tracking-[-0.035em] leading-[1.04] text-[#081C17] dark:text-white">
-            Ideas, designed<br />
-            <span class="font-editorial font-normal text-[48px] sm:text-[70px] md:text-[84px] tracking-[-0.01em] text-[#081C17] dark:text-white">to matter.</span>
+          <h1 class="text-[36px] sm:text-[60px] md:text-[72px] font-bold tracking-[-0.035em] leading-[1.08] text-white">
+            I’m Edmand 👋<br />
+            <span class="font-editorial font-normal text-[35px] sm:text-[66px] md:text-[80px] tracking-[-0.01em] text-white">Product &amp; Design Engineer.</span>
           </h1>
 
-          <p class="mt-5 sm:mt-6 max-w-[360px] sm:max-w-[520px] mx-auto text-[14px] sm:text-[16px] leading-[1.64] text-[#081C17]/75 dark:text-white/75 font-normal">
-            I’m <span class="text-[#081C17] dark:text-white font-semibold">Edmand Debbarma</span>—a generalist at heart building simple, resilient products that solve complex everyday problems from first principles to production code.
+          <p class="mt-4 sm:mt-5 max-w-[340px] sm:max-w-[520px] mx-auto text-[14px] sm:text-[16px] leading-[1.62] text-white/75 font-normal">
+            I design and build User Experience for clients Worldwide from Design to Deployment.
           </p>
 
-          <div class="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
-            <button type="button" data-scroll-target="work-section" class="px-6 py-3.5 rounded-[5px] bg-[#081C17] hover:bg-[#10332A] dark:bg-[#0E241D]/90 dark:hover:bg-[#143329] border border-emerald-900/20 dark:border-emerald-400/20 text-[13px] sm:text-[14px] font-medium text-white tracking-[0.01em] transition-all shadow-md">
-              Explore proof of work
+          <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="hero-start-btn" class="px-7 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-[13.5px] sm:text-[14.5px] font-medium text-white tracking-[0.01em] transition-all backdrop-blur-sm">
+              Start a project
             </button>
-            <button type="button" id="hero-start-btn" class="px-5 py-3.5 rounded-[5px] bg-white/85 hover:bg-white dark:bg-white/[0.03] dark:hover:bg-white/[0.08] border border-[#081C17]/[0.12] dark:border-white/[0.08] text-[13px] sm:text-[14px] font-medium text-[#081C17]/85 hover:text-[#081C17] dark:text-white/75 dark:hover:text-white transition-all flex items-center gap-2 shadow-sm dark:shadow-none">
-              <span>Let’s create</span>
-              <span class="text-xs opacity-70">↗</span>
+            <button type="button" data-scroll-target="work-section" class="px-6 py-3.5 rounded-full bg-[#0E241D]/90 hover:bg-[#143329] border border-emerald-400/25 text-[13.5px] sm:text-[14.5px] font-medium text-emerald-200 hover:text-white transition-all flex items-center gap-2">
+              <span>Explore proof of work</span>
+              <span class="text-xs opacity-80">↗</span>
             </button>
           </div>
         </div>
@@ -404,59 +391,59 @@
         <div class="w-[min(92vw,1140px)] mx-auto pt-6 overflow-hidden opacity-90">
           <div class="marquee-track flex items-center gap-10 sm:gap-14">
             <div class="flex items-center gap-10 sm:gap-14">
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
                 </svg>
                 <span>Claude Code</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/>
                 </svg>
                 <span>Cursor</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
                 <span>Lovable</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="8"/>
                   <ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/>
                 </svg>
                 <span>Antigravity</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
                 </svg>
                 <span>Bolt</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
                 </svg>
                 <span>AI Studio</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M9 15V9l7.5 9.5M15 9v6"/>
                 </svg>
                 <span>Next.js</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="3"/>
                   <path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/>
                 </svg>
                 <span>TypeScript</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="2" fill="currentColor"/>
                   <ellipse cx="12" cy="12" rx="10" ry="4"/>
                   <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
@@ -464,20 +451,20 @@
                 </svg>
                 <span>React</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/>
                 </svg>
                 <span>Supabase</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/>
                 </svg>
                 <span>Tailwind CSS</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 17c3-9 6-9 8 0s5 9 8 0"/>
                 </svg>
                 <span>GSAP</span>
@@ -486,52 +473,52 @@
 
             <!-- Seamless Duplicate Loop -->
             <div class="flex items-center gap-10 sm:gap-14" aria-hidden="true">
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
                 <span>Claude Code</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/></svg>
                 <span>Cursor</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 <span>Lovable</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/></svg>
                 <span>Antigravity</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
                 <span>Bolt</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/85 dark:text-white/85">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>
                 <span>AI Studio</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l7.5 9.5M15 9v6"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l7.5 9.5M15 9v6"/></svg>
                 <span>Next.js</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/></svg>
                 <span>TypeScript</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
                 <span>React</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/></svg>
                 <span>Supabase</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/></svg>
                 <span>Tailwind CSS</span>
               </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-[#081C17]/80 dark:text-white/80">
-                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17c3-9 6-9 8 0s5 9 8 0"/></svg>
+              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
+                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17c3-9 6-9 8 0s5 9 8 0"/></svg>
                 <span>GSAP</span>
               </span>
             </div>
@@ -557,45 +544,45 @@
           <!-- 4 Storytelling Editorial Chapters (Strictly Separated from Orb & Audio Dock) -->
           <div class="relative z-20 w-[min(92vw,1140px)] h-full flex items-center justify-center pointer-events-none">
             <!-- Chapter 01 -->
-            <div id="chapter-1" class="story-chapter top-[7%] sm:top-[8.5%]">
-              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-1" class="story-chapter top-[8%] sm:top-[10%]">
+              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                 Solutions that<br />
-                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-[#081C17] dark:text-white">actually solve.</span>
+                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-white">actually solve.</span>
               </h2>
-              <p class="mt-2.5 sm:mt-3 max-w-[330px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.52] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-2 sm:mt-3 max-w-[305px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.5] text-white/65">
                 Real world products for real world problems—starting from honest user friction rather than decorative complexity.
               </p>
             </div>
 
             <!-- Chapter 02 -->
-            <div id="chapter-2" class="story-chapter top-[7%] sm:top-[8.5%]" style="opacity: 0;">
-              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-2" class="story-chapter top-[8%] sm:top-[10%]" style="opacity: 0;">
+              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                 Craft before<br />
-                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-[#081C17] dark:text-white">hype.</span>
+                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-white">hype.</span>
               </h2>
-              <p class="mt-2.5 sm:mt-3 max-w-[330px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.52] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-2 sm:mt-3 max-w-[305px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.5] text-white/65">
                 I bridge PRDs, typography, and design systems directly into React, Next.js, TypeScript, and Supabase—owning the build end-to-end.
               </p>
             </div>
 
             <!-- Chapter 03 -->
-            <div id="chapter-3" class="story-chapter top-[7%] sm:top-[8.5%]" style="opacity: 0;">
-              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-3" class="story-chapter top-[8%] sm:top-[10%]" style="opacity: 0;">
+              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                 Generalist<br />
-                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-[#081C17] dark:text-white">at heart.</span>
+                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-white">at heart.</span>
               </h2>
-              <p class="mt-2.5 sm:mt-3 max-w-[330px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.52] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-2 sm:mt-3 max-w-[305px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.5] text-white/65">
                 From competitive FIDE chess and stage poetry to live sports engines and learning platforms—curiosity across disciplines shapes how I design.
               </p>
             </div>
 
             <!-- Chapter 04 -->
             <div id="chapter-4" class="story-chapter top-[51%] sm:top-[53%]" style="opacity: 0;">
-              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+              <h2 class="text-[32px] sm:text-[46px] md:text-[54px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                 Proof of<br />
-                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-[#081C17] dark:text-white">work.</span>
+                <span class="font-editorial font-normal text-[40px] sm:text-[56px] md:text-[66px] tracking-[-0.01em] text-white">work.</span>
               </h2>
-              <p class="mt-2.5 sm:mt-3 max-w-[330px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.52] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-2 sm:mt-3 max-w-[305px] sm:max-w-[490px] text-[13px] sm:text-[15px] leading-[1.5] text-white/65">
                 Shipped products, live client launches, and the execution stack behind them.
               </p>
             </div>
@@ -610,20 +597,20 @@
         <div class="w-[min(92vw,1140px)] mx-auto">
           <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-300/80 font-semibold mb-2">
                 01 / PROOF OF WORK
               </p>
-              <h2 class="text-[40px] sm:text-[58px] font-bold tracking-[-0.03em] leading-[1.02] text-[#081C17] dark:text-white">
-                Shipped<br />
-                <span class="font-editorial font-normal text-[46px] sm:text-[66px] text-[#081C17] dark:text-white">products</span>
+              <h2 class="text-[40px] sm:text-[58px] font-bold tracking-[-0.03em] leading-[1.02] text-white">
+                Featured<br />
+                <span class="font-editorial font-normal text-[46px] sm:text-[66px] text-white">Products</span>
               </h2>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17] text-white dark:bg-white dark:text-[#05070A] transition-all">All (03)</button>
-              <button type="button" data-filter="flagship" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Flagship</button>
-              <button type="button" data-filter="client" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Client Launch</button>
-              <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#081C17]/[0.05] text-[#081C17]/75 hover:text-[#081C17] dark:bg-white/[0.06] dark:text-white/70 dark:hover:text-white border border-[#081C17]/[0.1] dark:border-white/[0.08] transition-all">Campus Utility</button>
+              <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white text-[#05070A] transition-all">All (03)</button>
+              <button type="button" data-filter="flagship" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Flagship</button>
+              <button type="button" data-filter="client" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Client Launch</button>
+              <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Campus Utility</button>
             </div>
           </div>
 
@@ -632,7 +619,7 @@
 
             <!-- PROJECT 01: COURSIFY v2.1 (FLAGSHIP PRODUCT) -->
             <article class="work-card reveal-on-scroll md:col-span-2 group cursor-pointer" data-tags="flagship" data-project-id="coursify">
-              <div class="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-[6px] overflow-hidden bg-[#060E0C] border border-[#081C17]/[0.14] dark:border-white/[0.1] shadow-lg dark:shadow-none">
+              <div class="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-[6px] overflow-hidden bg-[#060E0C] border border-white/[0.1]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-5">
                   <div class="flex flex-wrap gap-1.5">
                     <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">FLAGSHIP PRODUCT</span>
@@ -730,21 +717,21 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-3.5 flex items-center justify-between gap-3">
-                <h3 class="text-[20px] sm:text-[24px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
-                  <span>Coursify v2.1 — Inspect Case Study &amp; Launch</span>
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <h3 class="text-[18px] sm:text-[24px] font-semibold text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+                  <span>Coursify v2.1 — Case Study &amp; Launch</span>
                   <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </h3>
                 <div class="flex items-center gap-2.5 shrink-0">
                   <a href="https://hi-coursify.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-3 py-1 rounded-[4px] bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold tracking-wide transition-colors">Live Site ↗</a>
-                  <span class="hidden sm:inline text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2026 • Live</span>
+                  <span class="hidden sm:inline text-[13px] text-white/45 font-medium">2026 • Live</span>
                 </div>
               </div>
             </article>
 
             <!-- PROJECT 02: GAFFER ARENA (FEATURED CLIENT WORK) -->
             <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="client" data-project-id="gaffer">
-              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#060E0B] border border-[#081C17]/[0.14] dark:border-white/[0.08] shadow-md dark:shadow-none">
+              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#060E0B] border border-white/[0.08]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
                   <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">CLIENT PROJECT</span>
                   <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">2026 WORLD CUP</span>
@@ -752,7 +739,7 @@
                 </div>
                 <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(85% 85% at 80% 18%, rgba(234, 179, 8, 0.22) 0%, rgba(10, 14, 18, 0.98) 66%, #06080B 100%);">
                   <!-- GAFFER ARENA DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
-                  <div class="w-full h-full relative flex items-center justify-start pr-4">
+                  <div class="w-full h-full relative flex items-center justify-start pr-5 sm:pr-6">
                     <!-- Desktop Hero Frame -->
                     <div class="w-[86%] h-[88%] rounded-[6px] border border-white/15 bg-[#0A0D12] overflow-hidden shadow-xl relative">
                       <img
@@ -784,7 +771,7 @@
                     </div>
 
                     <!-- Overlapping Mobile App Frame -->
-                    <div class="w-[29%] aspect-[9/19] rounded-[10px] border-2 border-white/25 bg-[#0A0D12] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                    <div class="w-[26%] aspect-[9/19] rounded-[10px] border-2 border-white/25 bg-[#0A0D12] overflow-hidden shadow-2xl absolute right-0 bottom-1">
                       <img
                         src="./assets/gafferarena-mobile.png"
                         alt="Gaffer Arena Mobile Match Card"
@@ -803,28 +790,28 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-3.5 flex items-center justify-between gap-3">
-                <h3 class="text-[20px] sm:text-[22px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <h3 class="text-[19px] sm:text-[22px] font-semibold text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
                   <span>Gaffer Arena — Live Football Tactics</span>
                   <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </h3>
                 <div class="flex items-center gap-2.5 shrink-0">
                   <a href="https://gafferarena.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-3 py-1 rounded-[4px] bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold tracking-wide transition-colors">Live Site ↗</a>
-                  <span class="hidden sm:inline text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2026</span>
+                  <span class="hidden sm:inline text-[13px] text-white/45 font-medium">2026</span>
                 </div>
               </div>
             </article>
 
             <!-- PROJECT 03: FREEDTIME (NIT AGARTALA) -->
             <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="utility" data-project-id="freedtime">
-              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#070D0C] border border-[#081C17]/[0.14] dark:border-white/[0.08] shadow-md dark:shadow-none">
+              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#070D0C] border border-white/[0.08]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
                   <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">MADE FOR NIT AGARTALA</span>
                   <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">TIME ANALYTICS</span>
                 </div>
                 <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(circle at 28% 24%, rgba(56, 134, 185, 0.28) 0%, #061018 72%);">
                   <!-- FREEDTIME DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
-                  <div class="w-full h-full relative flex items-center justify-start pr-4">
+                  <div class="w-full h-full relative flex items-center justify-start pr-5 sm:pr-6">
                     <!-- Desktop Hero Frame -->
                     <div class="w-[86%] h-[88%] rounded-[6px] border border-white/20 bg-[#F8FBFE] overflow-hidden shadow-xl relative">
                       <img
@@ -846,7 +833,7 @@
                     </div>
 
                     <!-- Overlapping Mobile App Frame -->
-                    <div class="w-[29%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-[#F8FBFE] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                    <div class="w-[26%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-[#F8FBFE] overflow-hidden shadow-2xl absolute right-0 bottom-1">
                       <img
                         src="./assets/freedtime-mobile.png"
                         alt="Freedtime Mobile View"
@@ -861,14 +848,14 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-3.5 flex items-center justify-between gap-3">
-                <h3 class="text-[20px] sm:text-[22px] font-semibold text-[#081C17] dark:text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <h3 class="text-[19px] sm:text-[22px] font-semibold text-white flex items-center gap-2 group-hover:text-[var(--accent-primary)] transition-colors">
                   <span>Freedtime — Time Made Visible</span>
                   <span class="text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </h3>
                 <div class="flex items-center gap-2.5 shrink-0">
                   <a href="https://freedtime.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-3 py-1 rounded-[4px] bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold tracking-wide transition-colors">Live Site ↗</a>
-                  <span class="hidden sm:inline text-[13px] text-[#081C17]/55 dark:text-white/45 font-medium">2025</span>
+                  <span class="hidden sm:inline text-[13px] text-white/45 font-medium">2025</span>
                 </div>
               </div>
             </article>
@@ -880,86 +867,200 @@
       <!-- ===================================================================
            SECTION 4: EXECUTION STACK & BEYOND CODE (HUMAN SIDE)
       =================================================================== -->
-      <section id="craft-section" class="relative w-full py-20 sm:py-28 px-4 border-t border-[#081C17]/[0.08] dark:border-white/[0.07]">
+      <section id="craft-section" class="relative w-full py-20 sm:py-28 px-4 border-t border-white/[0.07]">
         <div class="w-[min(92vw,1140px)] mx-auto space-y-24">
 
           <!-- 06 — Behind The Craft (Execution Stack) -->
           <div class="reveal-on-scroll">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">02 / EXECUTION STACK</p>
-                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-300/80 font-semibold mb-2">02 / EXECUTION STACK</p>
+                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                   Behind the <span class="font-editorial font-normal text-[44px] sm:text-[62px]">craft.</span>
                 </h2>
               </div>
-              <p class="font-editorial text-[22px] sm:text-[26px] text-[#081C17]/75 dark:text-white/75">“Craft before hype.”</p>
+              <p class="font-editorial text-[22px] sm:text-[26px] text-white/75">“Craft before hype.”</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">01 / PRODUCT</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">PRDs, Feature Ideation, MVP Planning, User Stories</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">01 / PRODUCT</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">PRDs, Feature Ideation, MVP Planning, User Stories</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">02 / DESIGN</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">User Flows, Wireframes, Design Systems, Color &amp; Typography</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">02 / DESIGN</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">User Flows, Wireframes, Design Systems, Color &amp; Typography</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">03 / FRONTEND</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">React, Next.js, TypeScript, Tailwind CSS, GSAP</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">03 / FRONTEND</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">React, Next.js, TypeScript, Tailwind CSS, GSAP</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">04 / BACKEND</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">Supabase, PostgreSQL, Authentication, REST APIs</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">04 / BACKEND</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">Supabase, PostgreSQL, Authentication, REST APIs</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">05 / DEPLOYMENT</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">GitHub, Vercel, Analytics, Performance</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">05 / DEPLOYMENT</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">GitHub, Vercel, Analytics, Performance</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-[#060E0C]/75 backdrop-blur-sm shadow-sm dark:shadow-none">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold mb-2">06 / AI WORKFLOW</div>
-                <p class="text-[14px] text-[#081C17]/85 dark:text-white/85 leading-relaxed">Claude Code, Cursor, Lovable, Bolt, AI Studio</p>
+              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">06 / AI WORKFLOW</div>
+                <p class="text-[14px] text-white/85 leading-relaxed">Claude Code, Cursor, Lovable, Bolt, AI Studio</p>
               </div>
             </div>
           </div>
 
           <!-- 07 — Beyond Code (The Human Side) -->
           <div class="reveal-on-scroll">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/80 font-semibold mb-2">03 / THE HUMAN SIDE</p>
-                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+                <p class="text-[11px] uppercase tracking-[0.18em] text-emerald-300/80 font-semibold mb-2">03 / THE HUMAN SIDE</p>
+                <h2 class="text-[36px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
                   Beyond <span class="font-editorial font-normal text-[44px] sm:text-[62px]">code.</span>
                 </h2>
+                <p class="mt-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">
+                  GENERALIST AT HEART
+                </p>
               </div>
-              <span class="px-3 py-1 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.04] dark:bg-white/[0.04] font-mono text-[11px] uppercase tracking-[0.14em] text-[#081C17]/75 dark:text-white/75 self-start sm:self-auto">
-                GENERALIST AT HEART
-              </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
-                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">CHESS</div>
-                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">FIDE Rating 1459</div>
-                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">National Player ×3 (2016–18) • Dhalai District Champion (2018)</p>
+            <!-- Dual Highlighted Release Audio Cards with Cover Art Previews -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
+
+              <!-- Track 01: Local Audio File — "All the Time We Spend Together" -->
+              <div class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
+                <div class="flex items-center gap-4">
+                  <!-- Cover Art Asset -->
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-emerald-500/30 via-teal-900/60 to-[#04130D] shrink-0 relative shadow-lg flex items-center justify-center">
+                    <img
+                      src="./assets/song-all-the-time.png"
+                      alt="All the Time We Spend Together Cover Art"
+                      class="w-full h-full object-cover relative z-10"
+                      onerror="this.remove();"
+                    />
+                    <span class="font-editorial text-[22px] text-emerald-200/85 select-none">AT</span>
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-200/75 font-semibold">
+                      ORIGINAL AUDIO &nbsp;•&nbsp; LOCAL FILE
+                    </div>
+                    <h3 class="mt-1 font-editorial text-[28px] sm:text-[34px] leading-[1.06] text-white truncate">
+                      All the Time We Spend Together
+                    </h3>
+                    <p class="mt-1 text-[12.5px] sm:text-[13.5px] text-white/65 truncate">
+                      Songwriting &amp; lyric composition
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Interactive Waveform Audio Player -->
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                  <button
+                    type="button"
+                    id="track1-play-btn"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#2DD488] hover:bg-[#34D399] text-[#04130D] flex items-center justify-center shrink-0 shadow-[0_8px_24px_rgba(45,212,136,0.35)] transition-transform active:scale-95 focus:outline-none"
+                    aria-label="Play or Pause All the Time We Spend Together"
+                  >
+                    <svg id="t1-icon-play" class="w-4 h-4 ml-0.5" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M4 2.75a.75.75 0 0 1 1.14-.64l8.5 5.25a.75.75 0 0 1 0 1.28l-8.5 5.25A.75.75 0 0 1 4 13.25V2.75Z"/>
+                    </svg>
+                    <svg id="t1-icon-pause" class="w-4 h-4 hidden" viewBox="0 0 16 16" fill="currentColor">
+                      <rect x="3.5" y="2.5" width="3.3" height="11" rx="0.9"/>
+                      <rect x="9.2" y="2.5" width="3.3" height="11" rx="0.9"/>
+                    </svg>
+                  </button>
+
+                  <div id="track1-waveform" class="flex-1 flex items-center justify-between gap-[2.5px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek All the Time We Spend Together" tabindex="0"></div>
+                </div>
+
+                <!-- Local Audio File (Place all-the-time-we-spend-together.mp3 in ./assets/) -->
+                <audio id="track1-audio" preload="metadata" src="./assets/all-the-time-we-spend-together.mp3"></audio>
               </div>
 
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
-                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">NOVICE LYRICIST</div>
-                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">Official Release</div>
-                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Songwriting &amp; lyric composition — <span class="font-editorial text-[17px] text-emerald-700 dark:text-emerald-300">“Finding You”</span></p>
+              <!-- Track 02: YouTube Release — "Finding You" -->
+              <div class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-4 min-w-0">
+                    <!-- Cover Art Asset -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-teal-500/30 via-emerald-950/70 to-[#04130D] shrink-0 relative shadow-lg flex items-center justify-center">
+                      <img
+                        src="./assets/song-finding-you.png"
+                        alt="Finding You Cover Art"
+                        class="w-full h-full object-cover relative z-10"
+                        onerror="this.remove();"
+                      />
+                      <span class="font-editorial text-[22px] text-emerald-200/85 select-none">FY</span>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-200/75 font-semibold">
+                        OFFICIAL RELEASE &nbsp;•&nbsp; YOUTUBE
+                      </div>
+                      <h3 class="mt-1 font-editorial text-[28px] sm:text-[34px] leading-[1.06] text-white truncate">
+                        Finding You
+                      </h3>
+                      <p class="mt-1 text-[12.5px] sm:text-[13.5px] text-white/65 truncate">
+                        Lyricist &amp; vocal release
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    id="finding-you-yt-link"
+                    href="https://www.youtube.com/results?search_query=Finding+You+Edmand+Debbarma"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] text-[10.5px] font-mono uppercase tracking-[0.12em] text-emerald-200 shrink-0 transition-colors"
+                  >
+                    YouTube ↗
+                  </a>
+                </div>
+
+                <!-- Interactive Waveform Preview / YouTube Trigger -->
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                  <button
+                    type="button"
+                    id="finding-you-play-btn"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#2DD488] hover:bg-[#34D399] text-[#04130D] flex items-center justify-center shrink-0 shadow-[0_8px_24px_rgba(45,212,136,0.35)] transition-transform active:scale-95 focus:outline-none"
+                    aria-label="Play or Pause Finding You"
+                  >
+                    <svg id="fy-icon-play" class="w-4 h-4 ml-0.5" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M4 2.75a.75.75 0 0 1 1.14-.64l8.5 5.25a.75.75 0 0 1 0 1.28l-8.5 5.25A.75.75 0 0 1 4 13.25V2.75Z"/>
+                    </svg>
+                    <svg id="fy-icon-pause" class="w-4 h-4 hidden" viewBox="0 0 16 16" fill="currentColor">
+                      <rect x="3.5" y="2.5" width="3.3" height="11" rx="0.9"/>
+                      <rect x="9.2" y="2.5" width="3.3" height="11" rx="0.9"/>
+                    </svg>
+                  </button>
+
+                  <div id="finding-you-waveform" class="flex-1 flex items-center justify-between gap-[2.5px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek Finding You audio" tabindex="0"></div>
+                </div>
+
+                <!-- Optional Local Fallback Audio for Finding You (Place finding-you.mp3 in ./assets/) -->
+                <audio id="finding-you-audio" preload="metadata" src="./assets/finding-you.mp3"></audio>
               </div>
 
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
-                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">POETRY</div>
-                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">IIT Kharagpur</div>
-                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Spring Fest National Poetry Finalist, 2024</p>
+            </div>
+
+            <!-- Clean Editorial Divider List for Chess, Poetry & Youth Parliament -->
+            <div class="divide-y divide-white/[0.11] border-b border-white/[0.11]">
+              <div class="py-6">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/45 mb-1.5">CHESS</div>
+                <div class="text-[18px] sm:text-[20px] font-bold text-white">FIDE Rating 1459</div>
+                <p class="mt-1.5 text-[14px] text-white/65 leading-relaxed">National Player ×3 (2016–18) • Dhalai District Champion (2018)</p>
               </div>
 
-              <div class="p-5 rounded-[6px] border border-[#081C17]/[0.09] dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.02] shadow-sm dark:shadow-none">
-                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#081C17]/50 dark:text-white/45 mb-2">YOUTH PARLIAMENT</div>
-                <div class="text-[16px] font-semibold text-[#081C17] dark:text-white">Zonal Rank 4</div>
-                <p class="mt-1.5 text-[13px] text-[#081C17]/70 dark:text-white/65 leading-relaxed">Policy debate, rhetoric &amp; structured public argumentation (2019)</p>
+              <div class="py-6">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/45 mb-1.5">POETRY</div>
+                <div class="text-[18px] sm:text-[20px] font-bold text-white">IIT Kharagpur</div>
+                <p class="mt-1.5 text-[14px] text-white/65 leading-relaxed">Spring Fest National Poetry Finalist, 2024</p>
+              </div>
+
+              <div class="py-6">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/45 mb-1.5">YOUTH PARLIAMENT</div>
+                <div class="text-[18px] sm:text-[20px] font-bold text-white">Zonal Rank 4</div>
+                <p class="mt-1.5 text-[14px] text-white/65 leading-relaxed">Policy debate, rhetoric &amp; structured public argumentation (2019)</p>
               </div>
             </div>
           </div>
@@ -970,35 +1071,35 @@
       <!-- ===================================================================
            SECTION 5: CONTACT & EDITORIAL FOOTER (MINIMAL)
       =================================================================== -->
-      <footer id="footer-section" class="relative w-full min-h-[82svh] footer-atmosphere pt-24 pb-28 px-4 flex flex-col justify-between">
+      <footer id="footer-section" class="relative w-full min-h-[82svh] footer-atmosphere pt-24 pb-32 sm:pb-36 px-4 flex flex-col justify-between">
         <div class="reveal-on-scroll w-[min(92vw,1140px)] mx-auto flex-1 flex flex-col justify-between">
           <div class="my-auto py-10">
             <button type="button" id="footer-cta-btn" class="w-full flex items-start justify-between text-left group focus:outline-none">
-              <h2 class="text-[38px] sm:text-[58px] md:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#081C17] dark:text-white">
+              <h2 class="text-[38px] sm:text-[58px] md:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-white">
                 Ready to build?<br />
-                <span class="font-editorial font-normal text-[44px] sm:text-[66px] md:text-[78px] text-[#081C17] dark:text-white">Let’s create.</span>
+                <span class="font-editorial font-normal text-[44px] sm:text-[66px] md:text-[78px] text-white">Let’s create.</span>
               </h2>
               <span class="text-[34px] sm:text-[48px] font-light leading-none transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" style="color: var(--accent-primary);">↗</span>
             </button>
 
-            <p class="mt-6 max-w-[350px] sm:max-w-[480px] text-[14px] sm:text-[16px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+            <p class="mt-6 max-w-[350px] sm:max-w-[480px] text-[14px] sm:text-[16px] leading-[1.6] text-white/65">
               Have an idea that deserves clean product thinking and sharp frontend execution? Open a quick project brief.
             </p>
           </div>
 
           <div class="pt-4">
             <div class="w-full overflow-hidden select-none text-center">
-              <div class="font-editorial text-[20vw] sm:text-[16.5vw] lg:text-[190px] leading-[0.84] tracking-[0.02em] text-[#081C17] dark:text-white uppercase">
+              <div class="font-editorial text-[20vw] sm:text-[16.5vw] lg:text-[190px] leading-[0.84] tracking-[0.02em] text-white uppercase">
                 EDMAND
               </div>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-[#081C17]/[0.1] dark:border-white/[0.08] flex items-center justify-between text-[13px] text-[#081C17]/75 dark:text-white/75">
-              <a href="https://github.com/AlmondDebbarma" target="_blank" rel="noopener noreferrer" class="hover:text-[#081C17] dark:hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+            <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[13px] text-white/75">
+              <a href="https://github.com/AlmondDebbarma" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5 font-medium">
                 <span>GitHub (@AlmondDebbarma)</span>
                 <span class="text-[11px] opacity-65">↗</span>
               </a>
-              <span class="text-[#081C17]/60 dark:text-white/55">Agartala, India</span>
+              <span class="text-white/55">Agartala, India</span>
             </div>
           </div>
         </div>
@@ -1016,7 +1117,7 @@
        CENTERED FLOATING AUDIO OVERLAY CARD (YouTube Soundtrack: RX52eLdmDhU)
   ===================================================================== -->
   <div id="sound-dock-wrapper" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[min(92vw,420px)]">
-    <div id="sound-dock" class="w-full h-[68px] px-5 rounded-[16px] border border-[#081C17]/[0.12] dark:border-white/[0.11] bg-white/85 dark:bg-[#161B19]/75 backdrop-blur-2xl shadow-[0_18px_42px_rgba(8,28,23,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_22px_50px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-4 transition-all hover:border-emerald-700/25 dark:hover:border-white/[0.20]">
+    <div id="sound-dock" class="w-full h-[68px] px-5 rounded-[16px] border border-white/[0.11] bg-[#161B19]/75 backdrop-blur-2xl shadow-[0_22px_50px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-4 transition-all hover:border-white/[0.20]">
       <!-- Left: 3-Bar Equalizer -->
       <div class="flex items-end gap-[4px] h-[20px] shrink-0 pointer-events-none" aria-hidden="true">
         <span class="eq-bar"></span>
@@ -1026,16 +1127,16 @@
 
       <!-- Center: Track Title & Uppercase Subtitle -->
       <div class="flex-1 min-w-0 text-left select-none">
-        <div id="sound-status-title" class="text-[14px] sm:text-[14.5px] font-semibold text-[#081C17] dark:text-white truncate tracking-[0.005em]">
+        <div id="sound-status-title" class="text-[14px] sm:text-[14.5px] font-semibold text-white truncate tracking-[0.005em]">
           Hans Zimmer - (F1 Soundtrack)
         </div>
-        <div id="sound-mode-subtitle" class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#081C17]/55 dark:text-white/55 truncate mt-0.5">
+        <div id="sound-mode-subtitle" class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/55 truncate mt-0.5">
           YOUTUBE AUDIO • TAP PLAY
         </div>
       </div>
 
       <!-- Right: Crisp Play / Pause Trigger -->
-      <button type="button" id="sound-play-toggle" class="w-10 h-10 rounded-[12px] hover:bg-[#081C17]/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#081C17] dark:text-white shrink-0 transition-all active:scale-90 focus:outline-none" aria-label="Play or Pause Music">
+      <button type="button" id="sound-play-toggle" class="w-10 h-10 rounded-[12px] hover:bg-white/[0.08] flex items-center justify-center text-white shrink-0 transition-all active:scale-90 focus:outline-none" aria-label="Play or Pause Music">
         <svg id="icon-play" class="w-[18px] h-[18px] ml-0.5" viewBox="0 0 16 16" fill="currentColor">
           <path d="M4 2.75a.75.75 0 0 1 1.14-.64l8.5 5.25a.75.75 0 0 1 0 1.28l-8.5 5.25A.75.75 0 0 1 4 13.25V2.75Z"/>
         </svg>
@@ -1050,19 +1151,19 @@
   <!-- =====================================================================
        OVERLAY 1: FULL-SCREEN NAVIGATION DRAWER
   ===================================================================== -->
-  <div id="nav-drawer" data-lenis-prevent class="fixed inset-0 z-50 bg-[#ECF3F0]/95 dark:bg-[#030706]/95 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10">
+  <div id="nav-drawer" data-lenis-prevent class="fixed inset-0 z-50 bg-[#030706]/95 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10">
     <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between">
-      <span class="font-editorial text-[26px] text-[#081C17] dark:text-white">Edmand Debbarma.</span>
-      <button type="button" id="close-nav-btn" class="px-3.5 py-1.5 rounded-[5px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.04] dark:bg-white/[0.05] text-xs uppercase tracking-[0.14em] text-[#081C17] dark:text-white hover:bg-[#081C17]/[0.1] dark:hover:bg-white/[0.12]">Close ✕</button>
+      <span class="font-editorial text-[26px] text-white">Edmand Debbarma.</span>
+      <button type="button" id="close-nav-btn" class="px-3.5 py-1.5 rounded-[5px] border border-white/15 bg-white/[0.05] text-xs uppercase tracking-[0.14em] text-white hover:bg-white/[0.12]">Close ✕</button>
     </div>
     <nav class="w-[min(92vw,1140px)] mx-auto my-auto flex flex-col gap-4 sm:gap-6">
-      <button type="button" data-drawer-target="hero" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">01. Overview</button>
-      <button type="button" data-drawer-target="story-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">02. Philosophy</button>
-      <button type="button" data-drawer-target="work-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">03. Proof of Work</button>
-      <button type="button" data-drawer-target="craft-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">04. Craft &amp; Beyond Code</button>
-      <button type="button" data-drawer-target="footer-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-[#081C17] dark:text-white hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">05. Contact</button>
+      <button type="button" data-drawer-target="hero" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">01. Overview</button>
+      <button type="button" data-drawer-target="story-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">02. Philosophy</button>
+      <button type="button" data-drawer-target="work-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">03. Proof of Work</button>
+      <button type="button" data-drawer-target="craft-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">04. Craft &amp; Beyond Code</button>
+      <button type="button" data-drawer-target="footer-section" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">05. Contact</button>
     </nav>
-    <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between text-xs text-[#081C17]/55 dark:text-white/50">
+    <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between text-xs text-white/50">
       <span>NIT Agartala ’26 • Agartala, India</span>
       <span>edofficial2020@gmail.com</span>
     </div>
@@ -1071,19 +1172,19 @@
   <!-- =====================================================================
        OVERLAY 2: CASE STUDY DETAIL MODAL
   ===================================================================== -->
-  <div id="case-study-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div data-lenis-prevent class="w-full max-w-lg rounded-[8px] border border-[#081C17]/15 dark:border-white/15 bg-white dark:bg-[#07100D] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+  <div id="case-study-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div data-lenis-prevent class="w-full max-w-lg rounded-[8px] border border-white/15 bg-[#07100D] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <span id="cs-year" class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold">2026</span>
-        <button type="button" id="close-cs-btn" class="px-2.5 py-1 rounded-[4px] bg-[#081C17]/[0.06] dark:bg-white/[0.07] hover:bg-[#081C17]/[0.12] dark:hover:bg-white/[0.15] text-xs text-[#081C17] dark:text-white">✕</button>
+        <span id="cs-year" class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300 font-semibold">2026</span>
+        <button type="button" id="close-cs-btn" class="px-2.5 py-1 rounded-[4px] bg-white/[0.07] hover:bg-white/[0.15] text-xs text-white">✕</button>
       </div>
-      <h3 id="cs-title" class="mt-2 text-[28px] sm:text-[34px] font-bold text-[#081C17] dark:text-white">Project</h3>
+      <h3 id="cs-title" class="mt-2 text-[28px] sm:text-[34px] font-bold text-white">Project</h3>
       <div id="cs-tags" class="mt-3 flex flex-wrap gap-1.5"></div>
-      <p id="cs-summary" class="mt-5 text-[14px] leading-[1.65] text-[#081C17]/75 dark:text-white/75"></p>
-      <ul id="cs-highlights" class="mt-4 space-y-1.5 text-[13px] text-[#081C17]/70 dark:text-white/70 list-disc pl-4"></ul>
-      <p id="cs-deliverables" class="mt-4 pt-4 border-t border-[#081C17]/10 dark:border-white/10 text-[12px] font-mono text-emerald-700 dark:text-emerald-300/85"></p>
+      <p id="cs-summary" class="mt-5 text-[14px] leading-[1.65] text-white/75"></p>
+      <ul id="cs-highlights" class="mt-4 space-y-1.5 text-[13px] text-white/70 list-disc pl-4"></ul>
+      <p id="cs-deliverables" class="mt-4 pt-4 border-t border-white/10 text-[12px] font-mono text-emerald-300/85"></p>
       <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
-        <a id="cs-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-[5px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.04] dark:bg-white/[0.06] hover:bg-[#081C17]/[0.09] dark:hover:bg-white/[0.12] text-center text-[13px] font-semibold text-[#081C17] dark:text-white transition-colors">Visit Live Project ↗</a>
+        <a id="cs-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-[5px] border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-center text-[13px] font-semibold text-white transition-colors">Visit Live Project ↗</a>
         <button type="button" id="cs-inquire-btn" class="flex-1 py-3 px-4 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Build something similar ↗</button>
       </div>
     </div>
@@ -1092,30 +1193,30 @@
   <!-- =====================================================================
        OVERLAY 3: PROJECT BRIEF COMPOSER MODAL
   ===================================================================== -->
-  <div id="brief-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div data-lenis-prevent class="w-full max-w-md rounded-[8px] border border-[#081C17]/15 dark:border-white/15 bg-white dark:bg-[#07100D] p-6 shadow-2xl">
+  <div id="brief-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div data-lenis-prevent class="w-full max-w-md rounded-[8px] border border-white/15 bg-[#07100D] p-6 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-[22px] font-bold text-[#081C17] dark:text-white">Let’s <span class="font-editorial font-normal">create.</span></h3>
-        <button type="button" id="close-brief-btn" class="px-2.5 py-1 rounded-[4px] bg-[#081C17]/[0.06] dark:bg-white/[0.07] hover:bg-[#081C17]/[0.12] dark:hover:bg-white/[0.15] text-xs text-[#081C17] dark:text-white">✕</button>
+        <h3 class="text-[22px] font-bold text-white">Let’s <span class="font-editorial font-normal">create.</span></h3>
+        <button type="button" id="close-brief-btn" class="px-2.5 py-1 rounded-[4px] bg-white/[0.07] hover:bg-white/[0.15] text-xs text-white">✕</button>
       </div>
-      <p class="mt-1.5 text-[12.5px] text-[#081C17]/65 dark:text-white/60">Share your product idea, role, or timeline—Edmand responds within 24 hours.</p>
+      <p class="mt-1.5 text-[12.5px] text-white/60">Share your product idea, role, or timeline—Edmand responds within 24 hours.</p>
       <div class="mt-4 flex flex-wrap gap-1.5">
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17] bg-[#081C17] text-white dark:border-white dark:bg-white dark:text-[#05070A] text-[11px] font-semibold">0 → 1 Product Build</button>
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.03] dark:bg-white/[0.04] text-[#081C17]/75 dark:text-white/75 text-[11px]">Design &amp; Frontend</button>
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-[#081C17]/15 dark:border-white/15 bg-[#081C17]/[0.03] dark:bg-white/[0.04] text-[#081C17]/75 dark:text-white/75 text-[11px]">Full-Time / Internship</button>
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white bg-white text-[#05070A] text-[11px] font-semibold">0 → 1 Product Build</button>
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white/15 bg-white/[0.04] text-white/75 text-[11px]">Design &amp; Frontend</button>
+        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white/15 bg-white/[0.04] text-white/75 text-[11px]">Full-Time / Internship</button>
       </div>
       <form id="brief-form" class="mt-4 space-y-3.5">
         <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">Your Name</label>
-          <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50" />
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Your Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50" />
         </div>
         <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">Your Email</label>
-          <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50" />
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Your Email</label>
+          <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50" />
         </div>
         <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-[#081C17]/60 dark:text-white/55 mb-1.5">What are we building?</label>
-          <textarea rows="3" required placeholder="Tell me about the problem, timeline, and goals..." class="w-full px-3.5 py-2.5 rounded-[4px] bg-[#081C17]/[0.03] dark:bg-white/[0.05] border border-[#081C17]/15 dark:border-white/15 text-[13px] text-[#081C17] dark:text-white placeholder-[#081C17]/35 dark:placeholder-white/35 focus:outline-none focus:border-emerald-600 dark:focus:border-white/50"></textarea>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">What are we building?</label>
+          <textarea rows="3" required placeholder="Tell me about the problem, timeline, and goals..." class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Send to Edmand ↗</button>
       </form>
@@ -1123,7 +1224,7 @@
   </div>
 
   <!-- Subtle Notification Toast -->
-  <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[5px] bg-[#081C17] text-white dark:bg-white dark:text-[#05070A] text-[12px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[5px] bg-white text-[#05070A] text-[12px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
     Action confirmed
   </div>
 
@@ -1131,7 +1232,7 @@
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
 
   <!-- =====================================================================
-       SCRIPT: LENIS SMOOTH SCROLL + ALEXA ENERGY ORB + YOUTUBE AUDIO + DARK MODE
+       SCRIPT: LENIS SMOOTH SCROLL + ALEXA ENERGY ORB + YOUTUBE AUDIO
   ===================================================================== -->
   <script>
     /**
@@ -1335,7 +1436,6 @@
     function drawAlexaEnergyOrb(timeSec, progress, velocity) {
       if (!orbCtx2d) return;
       const ctx = orbCtx2d;
-      const isDark = document.documentElement.classList.contains('dark');
       const w = orbSize;
       const h = orbSize;
       const cx = w * 0.5;
@@ -1348,17 +1448,11 @@
       const velBoost = Math.min(0.25, Math.abs(velocity) * 18);
       const rotPhase = progress * Math.PI * 5.0 + timeSec * 0.55;
 
-      // 1. Botanical Mist / Obsidian Outer Ambient Halo
+      // 1. Obsidian Outer Ambient Halo
       const haloGrad = ctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r * 1.18);
-      if (isDark) {
-        haloGrad.addColorStop(0, 'rgba(52, 211, 153, 0.24)');
-        haloGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.10)');
-        haloGrad.addColorStop(1, 'rgba(3, 7, 6, 0)');
-      } else {
-        haloGrad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
-        haloGrad.addColorStop(0.55, 'rgba(5, 150, 105, 0.12)');
-        haloGrad.addColorStop(1, 'rgba(236, 243, 240, 0)');
-      }
+      haloGrad.addColorStop(0, 'rgba(52, 211, 153, 0.24)');
+      haloGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.10)');
+      haloGrad.addColorStop(1, 'rgba(3, 7, 6, 0)');
       ctx.fillStyle = haloGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, r * 1.18, 0, Math.PI * 2);
@@ -1371,15 +1465,9 @@
       ctx.clip();
 
       const baseGrad = ctx.createRadialGradient(cx, cy - r * 0.15, r * 0.08, cx, cy, r);
-      if (isDark) {
-        baseGrad.addColorStop(0, '#07241D');
-        baseGrad.addColorStop(0.68, '#04120F');
-        baseGrad.addColorStop(1, '#020706');
-      } else {
-        baseGrad.addColorStop(0, '#0C3B2E');
-        baseGrad.addColorStop(0.68, '#062019');
-        baseGrad.addColorStop(1, '#041410');
-      }
+      baseGrad.addColorStop(0, '#07241D');
+      baseGrad.addColorStop(0.68, '#04120F');
+      baseGrad.addColorStop(1, '#020706');
       ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -1445,7 +1533,7 @@
       ctx.restore();
 
       // Crisp Glass Rim Ring
-      ctx.strokeStyle = isDark ? 'rgba(110, 231, 183, 0.36)' : 'rgba(5, 150, 105, 0.48)';
+      ctx.strokeStyle = 'rgba(110, 231, 183, 0.36)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -1489,7 +1577,6 @@
       if (orbWrap) {
         const vh = window.innerHeight || 800;
         const isDesktop = window.innerWidth >= 768;
-        // Dynamically position orb between top chapters / Chapter 4 and the bottom audio dock
         const bottomRestY = isDesktop ? Math.min(115, vh * 0.13) : Math.min(82, vh * 0.105);
         const topFlipY = isDesktop ? -Math.min(175, vh * 0.21) : -Math.min(155, vh * 0.205);
         const flipT = Math.max(0, Math.min(1, (p - 0.70) / 0.14));
@@ -1526,38 +1613,11 @@
     }
 
     /**
-     * 4. UI INTERACTIONS, DARK MODE ON/OFF, FILTERING & DIRECT EMAIL LAUNCHER
+     * 4. UI INTERACTIONS, FILTERING & DIRECT EMAIL LAUNCHER
      */
     window.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.classList.add('dark');
       initSculpturalOrbs();
-
-      // Single Dark Mode ON/OFF Toggle (Default: Botanical Mist Light Mode)
-      const themeToggleBtn = document.getElementById('theme-toggle-btn');
-      const themeIconMoon = document.getElementById('theme-icon-moon');
-      const themeIconSun = document.getElementById('theme-icon-sun');
-      const themeToggleLabel = document.getElementById('theme-toggle-label');
-      let isDarkMode = false;
-
-      function syncThemeUI() {
-        if (isDarkMode) {
-          document.documentElement.classList.add('dark');
-          themeIconMoon.classList.add('hidden');
-          themeIconSun.classList.remove('hidden');
-          themeToggleLabel.textContent = 'Dark: On';
-        } else {
-          document.documentElement.classList.remove('dark');
-          themeIconMoon.classList.remove('hidden');
-          themeIconSun.classList.add('hidden');
-          themeToggleLabel.textContent = 'Dark: Off';
-        }
-      }
-
-      syncThemeUI();
-      themeToggleBtn.addEventListener('click', () => {
-        isDarkMode = !isDarkMode;
-        syncThemeUI();
-        triggerToast(isDarkMode ? 'Dark Mode On' : 'Botanical Mist Mode');
-      });
 
       const revealEls = document.querySelectorAll('.reveal-on-scroll');
       if ('IntersectionObserver' in window) {
@@ -1598,12 +1658,142 @@
       soundPlayToggle.addEventListener('click', () => {
         isSoundPlaying = !isSoundPlaying;
         if (isSoundPlaying) {
+          if (typeof window.__pauseShowcaseTracks === 'function') {
+            window.__pauseShowcaseTracks();
+          }
           startAmbientMeditationSound();
         } else {
           stopAmbientMeditationSound();
         }
         updateSoundDockUI();
       });
+
+      // Dual Release Waveform Players ("All the Time We Spend Together" & "Finding You")
+      function setupWaveformTrack({ audioId, btnId, playIconId, pauseIconId, waveId, onBeforePlay, onFallbackAction }) {
+        const audio = document.getElementById(audioId);
+        const btn = document.getElementById(btnId);
+        const iconP = document.getElementById(playIconId);
+        const iconPause = document.getElementById(pauseIconId);
+        const wave = document.getElementById(waveId);
+        if (!audio || !btn || !wave) return null;
+
+        const barHeights = [
+          10, 20, 14, 26, 18, 12, 16, 11, 22, 30, 24, 16,
+          13, 22, 15, 10, 14, 18, 13, 20, 26, 16, 12, 17,
+          24, 19, 13, 15, 20, 13, 10, 15, 23, 18
+        ];
+        const barEls = [];
+
+        barHeights.forEach((h, idx) => {
+          const bar = document.createElement('span');
+          bar.className = 'w-[2.5px] rounded-full transition-colors duration-150';
+          bar.style.height = `${h}px`;
+          bar.style.backgroundColor = idx < 11 ? '#2DD488' : 'rgba(148, 163, 155, 0.35)';
+          wave.appendChild(bar);
+          barEls.push(bar);
+        });
+
+        function paintWave(ratio) {
+          const activeCount = Math.round(ratio * barEls.length);
+          barEls.forEach((bar, i) => {
+            bar.style.backgroundColor = i < activeCount ? '#2DD488' : 'rgba(148, 163, 155, 0.35)';
+          });
+        }
+
+        function syncIcons(playing) {
+          if (playing) {
+            iconP.classList.add('hidden');
+            iconPause.classList.remove('hidden');
+          } else {
+            iconP.classList.remove('hidden');
+            iconPause.classList.add('hidden');
+          }
+        }
+
+        function pauseTrack() {
+          if (!audio.paused) audio.pause();
+          syncIcons(false);
+        }
+
+        btn.addEventListener('click', () => {
+          if (audio.paused) {
+            if (isSoundPlaying) {
+              isSoundPlaying = false;
+              stopAmbientMeditationSound();
+              updateSoundDockUI();
+            }
+            if (typeof onBeforePlay === 'function') onBeforePlay();
+            audio.play().then(() => {
+              syncIcons(true);
+            }).catch(() => {
+              if (typeof onFallbackAction === 'function') onFallbackAction();
+            });
+          } else {
+            pauseTrack();
+          }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          if (audio.duration) {
+            paintWave(audio.currentTime / audio.duration);
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          syncIcons(false);
+          paintWave(0.32);
+        });
+
+        wave.addEventListener('click', (e) => {
+          if (!audio.duration) return;
+          const rect = wave.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+          paintWave(ratio);
+        });
+
+        return { pauseTrack };
+      }
+
+      let track1Ctrl = null;
+      let track2Ctrl = null;
+
+      track1Ctrl = setupWaveformTrack({
+        audioId: 'track1-audio',
+        btnId: 'track1-play-btn',
+        playIconId: 't1-icon-play',
+        pauseIconId: 't1-icon-pause',
+        waveId: 'track1-waveform',
+        onBeforePlay: () => {
+          if (track2Ctrl) track2Ctrl.pauseTrack();
+        },
+        onFallbackAction: () => {
+          triggerToast('Place all-the-time-we-spend-together.mp3 inside ./assets/');
+        }
+      });
+
+      track2Ctrl = setupWaveformTrack({
+        audioId: 'finding-you-audio',
+        btnId: 'finding-you-play-btn',
+        playIconId: 'fy-icon-play',
+        pauseIconId: 'fy-icon-pause',
+        waveId: 'finding-you-waveform',
+        onBeforePlay: () => {
+          if (track1Ctrl) track1Ctrl.pauseTrack();
+        },
+        onFallbackAction: () => {
+          const ytLink = document.getElementById('finding-you-yt-link');
+          if (ytLink && ytLink.href) {
+            window.open(ytLink.href, '_blank', 'noopener,noreferrer');
+          }
+          triggerToast('Opening "Finding You" on YouTube');
+        }
+      });
+
+      window.__pauseShowcaseTracks = () => {
+        if (track1Ctrl) track1Ctrl.pauseTrack();
+        if (track2Ctrl) track2Ctrl.pauseTrack();
+      };
 
       function scrollToTarget(id) {
         const target = document.getElementById(id);
@@ -1649,11 +1839,11 @@
         btn.addEventListener('click', () => {
           const filter = btn.getAttribute('data-filter');
           filterBtns.forEach((b) => {
-            b.classList.remove('bg-[#081C17]', 'text-white', 'dark:bg-white', 'dark:text-[#05070A]');
-            b.classList.add('bg-[#081C17]/[0.05]', 'text-[#081C17]/75', 'dark:bg-white/[0.06]', 'dark:text-white/70');
+            b.classList.remove('bg-white', 'text-[#05070A]');
+            b.classList.add('bg-white/[0.06]', 'text-white/70');
           });
-          btn.classList.add('bg-[#081C17]', 'text-white', 'dark:bg-white', 'dark:text-[#05070A]');
-          btn.classList.remove('bg-[#081C17]/[0.05]', 'text-[#081C17]/75', 'dark:bg-white/[0.06]', 'dark:text-white/70');
+          btn.classList.add('bg-white', 'text-[#05070A]');
+          btn.classList.remove('bg-white/[0.06]', 'text-white/70');
 
           workCards.forEach((card) => {
             const tags = card.getAttribute('data-tags') || '';
@@ -1682,7 +1872,7 @@
 
           const tagsEl = document.getElementById('cs-tags');
           tagsEl.innerHTML = data.tags
-            .map((t) => `<span class="px-2 py-0.5 rounded-[2px] bg-emerald-500/10 dark:bg-white/[0.08] text-[10px] font-mono uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-300 font-semibold">${t}</span>`)
+            .map((t) => `<span class="px-2 py-0.5 rounded-[2px] bg-white/[0.08] text-[10px] font-mono uppercase tracking-[0.1em] text-emerald-300 font-semibold">${t}</span>`)
             .join('');
 
           const highlightsEl = document.getElementById('cs-highlights');
@@ -1776,11 +1966,11 @@
       document.querySelectorAll('.scope-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('.scope-chip').forEach((c) => {
-            c.classList.remove('border-[#081C17]', 'bg-[#081C17]', 'text-white', 'dark:border-white', 'dark:bg-white', 'dark:text-[#05070A]', 'font-semibold');
-            c.classList.add('border-[#081C17]/15', 'dark:border-white/15', 'bg-[#081C17]/[0.03]', 'dark:bg-white/[0.04]', 'text-[#081C17]/75', 'dark:text-white/75');
+            c.classList.remove('border-white', 'bg-white', 'text-[#05070A]', 'font-semibold');
+            c.classList.add('border-white/15', 'bg-white/[0.04]', 'text-white/75');
           });
-          chip.classList.add('border-[#081C17]', 'bg-[#081C17]', 'text-white', 'dark:border-white', 'dark:bg-white', 'dark:text-[#05070A]', 'font-semibold');
-          chip.classList.remove('border-[#081C17]/15', 'dark:border-white/15', 'bg-[#081C17]/[0.03]', 'dark:bg-white/[0.04]', 'text-[#081C17]/75', 'dark:text-white/75');
+          chip.classList.add('border-white', 'bg-white', 'text-[#05070A]', 'font-semibold');
+          chip.classList.remove('border-white/15', 'bg-white/[0.04]', 'text-white/75');
         });
       });
 
