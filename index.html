@@ -203,8 +203,8 @@
     ===================================================================== */
     #orb-canvas-wrap {
       position: relative;
-      width: clamp(275px, 36vw, 390px);
-      height: clamp(275px, 36vw, 390px);
+      width: clamp(240px, 28vw, 310px);
+      height: clamp(240px, 28vw, 310px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -238,8 +238,8 @@
       animation: eqDance 1.05s ease-in-out infinite;
     }
     .sound-active .eq-bar:nth-child(1) { animation-delay: 0.00s; }
-    .eq-bar:nth-child(2) { animation-delay: 0.22s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.44s; }
+    .sound-active .eq-bar:nth-child(2) { animation-delay: 0.22s; }
+    .sound-active .eq-bar:nth-child(3) { animation-delay: 0.44s; }
 
     /* Infinite Seamless Stack Marquee */
     @keyframes marqueeScroll {
@@ -308,8 +308,8 @@
     <div id="top-progress-bar" class="h-full w-0 transition-none" style="background: var(--accent-primary);"></div>
   </div>
 
-  <!-- Fixed Translucent Top Header Bar -->
-  <header class="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[58px] sm:h-[64px] z-40 rounded-[6px] border border-[#081C17]/[0.11] dark:border-white/[0.11] backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shadow-[0_6px_24px_rgba(8,28,23,0.05)] dark:shadow-none transition-colors" style="background: var(--glass-bg);">
+  <!-- Non-Sticky Top Header Bar (Remains at Top Only) -->
+  <header class="absolute top-3.5 sm:top-5 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[58px] sm:h-[64px] z-40 rounded-[6px] border border-[#081C17]/[0.11] dark:border-white/[0.11] backdrop-blur-md px-4 sm:px-6 flex items-center justify-between shadow-[0_6px_24px_rgba(8,28,23,0.05)] dark:shadow-none transition-colors" style="background: var(--glass-bg);">
     <a href="#hero" data-scroll-target="hero" class="flex items-center hover:opacity-90 transition-opacity shrink-0" aria-label="Edmand Designs Home">
       <svg class="h-9 sm:h-11 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -549,53 +549,53 @@
 
           <!-- Alexa-Style Ambient Energy Orb Centerpiece -->
           <div class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center">
-            <div id="orb-canvas-wrap" style="transform: translate3d(0, 152px, 0);">
+            <div id="orb-canvas-wrap" style="transform: translate3d(0, 178px, 0);">
               <canvas id="rippled-orb-canvas"></canvas>
             </div>
           </div>
 
-          <!-- 4 Storytelling Editorial Chapters (Strictly Separated from Orb Zone) -->
+          <!-- 4 Storytelling Editorial Chapters (Strictly Separated from Orb Zone on All Viewports) -->
           <div class="relative z-20 w-[min(92vw,1140px)] h-full flex items-center justify-center pointer-events-none">
             <!-- Chapter 01 -->
-            <div id="chapter-1" class="story-chapter top-[15%] sm:top-[16%]">
-              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-1" class="story-chapter top-[13%] sm:top-[12.5%]">
+              <h2 class="text-[36px] sm:text-[50px] md:text-[58px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
                 Solutions that<br />
-                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">actually solve.</span>
+                <span class="font-editorial font-normal text-[44px] sm:text-[60px] md:text-[70px] tracking-[-0.01em] text-[#081C17] dark:text-white">actually solve.</span>
               </h2>
-              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-3.5 max-w-[330px] sm:max-w-[490px] text-[13.5px] sm:text-[15.5px] leading-[1.58] text-[#081C17]/70 dark:text-white/65">
                 Real world products for real world problems—starting from honest user friction rather than decorative complexity.
               </p>
             </div>
 
             <!-- Chapter 02 -->
-            <div id="chapter-2" class="story-chapter top-[15%] sm:top-[16%]" style="opacity: 0;">
-              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-2" class="story-chapter top-[13%] sm:top-[12.5%]" style="opacity: 0;">
+              <h2 class="text-[36px] sm:text-[50px] md:text-[58px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
                 Craft before<br />
-                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">hype.</span>
+                <span class="font-editorial font-normal text-[44px] sm:text-[60px] md:text-[70px] tracking-[-0.01em] text-[#081C17] dark:text-white">hype.</span>
               </h2>
-              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-3.5 max-w-[330px] sm:max-w-[490px] text-[13.5px] sm:text-[15.5px] leading-[1.58] text-[#081C17]/70 dark:text-white/65">
                 I bridge PRDs, typography, and design systems directly into React, Next.js, TypeScript, and Supabase—owning the build end-to-end.
               </p>
             </div>
 
             <!-- Chapter 03 -->
-            <div id="chapter-3" class="story-chapter top-[15%] sm:top-[16%]" style="opacity: 0;">
-              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+            <div id="chapter-3" class="story-chapter top-[13%] sm:top-[12.5%]" style="opacity: 0;">
+              <h2 class="text-[36px] sm:text-[50px] md:text-[58px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
                 Generalist<br />
-                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">at heart.</span>
+                <span class="font-editorial font-normal text-[44px] sm:text-[60px] md:text-[70px] tracking-[-0.01em] text-[#081C17] dark:text-white">at heart.</span>
               </h2>
-              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-3.5 max-w-[330px] sm:max-w-[490px] text-[13.5px] sm:text-[15.5px] leading-[1.58] text-[#081C17]/70 dark:text-white/65">
                 From competitive FIDE chess and stage poetry to live sports engines and learning platforms—curiosity across disciplines shapes how I design.
               </p>
             </div>
 
             <!-- Chapter 04 -->
             <div id="chapter-4" class="story-chapter top-[56%] sm:top-[57%]" style="opacity: 0;">
-              <h2 class="text-[36px] sm:text-[54px] md:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
+              <h2 class="text-[36px] sm:text-[50px] md:text-[58px] font-bold tracking-[-0.03em] leading-[1.04] text-[#081C17] dark:text-white">
                 Proof of<br />
-                <span class="font-editorial font-normal text-[44px] sm:text-[64px] md:text-[76px] tracking-[-0.01em] text-[#081C17] dark:text-white">work.</span>
+                <span class="font-editorial font-normal text-[44px] sm:text-[60px] md:text-[70px] tracking-[-0.01em] text-[#081C17] dark:text-white">work.</span>
               </h2>
-              <p class="mt-4 max-w-[330px] sm:max-w-[475px] text-[13.5px] sm:text-[15.5px] leading-[1.6] text-[#081C17]/70 dark:text-white/65">
+              <p class="mt-3.5 max-w-[330px] sm:max-w-[490px] text-[13.5px] sm:text-[15.5px] leading-[1.58] text-[#081C17]/70 dark:text-white/65">
                 Shipped products, live client launches, and the execution stack behind them.
               </p>
             </div>
@@ -656,48 +656,75 @@
                   <!-- COURSIFY DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
                   <div class="w-full md:w-[440px] shrink-0 relative flex items-end justify-end pr-4 sm:pr-6">
                     <!-- Desktop Screenshot Frame -->
-                    <div class="w-[88%] aspect-[16/10] rounded-[6px] border border-white/20 bg-white overflow-hidden shadow-2xl relative">
+                    <div class="w-[88%] aspect-[16/10] rounded-[6px] border border-white/25 bg-[#FAFAFA] overflow-hidden shadow-2xl relative">
                       <img
                         src="./assets/coursify-hero.png"
                         alt="Coursify v2.1 Desktop Hero"
-                        class="w-full h-full object-cover object-top"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        class="w-full h-full object-cover object-top relative z-10"
+                        onerror="this.remove();"
                       />
-                      <!-- Crisp Visual Fallback Matching coursify-hero.png -->
-                      <div class="hidden w-full h-full flex-col justify-between p-3.5 bg-[#FAFAFA] text-[#111827] text-center">
-                        <div class="flex items-center justify-between">
-                          <span class="inline-flex items-center gap-1 text-[9px] font-bold text-[#16A34A]"><span class="w-2.5 h-2.5 rounded-[2px] bg-[#22C55E] inline-block"></span>Coursify</span>
-                          <span class="px-1.5 py-0.5 rounded bg-[#22C55E] text-white text-[7.5px] font-bold">Sign up</span>
-                        </div>
-                        <div class="my-auto">
-                          <div class="text-[13px] sm:text-[15px] font-extrabold leading-[1.08] tracking-tight text-black">
-                            Turn <span class="text-[#EF4444]">YouTube<br/>playlists</span> into courses<br/>you <span class="text-[#22C55E]">actually finish.</span>
+                      <!-- Crisp High-Detail UI Preview -->
+                      <div class="absolute inset-0 w-full h-full flex flex-col justify-between p-3 sm:p-3.5 bg-[#FAFAFA] text-[#111827] text-center select-none">
+                        <div class="flex items-center justify-between border-b border-gray-200/80 pb-1.5">
+                          <span class="inline-flex items-center gap-1.5 text-[9px] font-extrabold text-[#111827] tracking-tight">
+                            <span class="w-2.5 h-2.5 rounded-[3px] bg-[#22C55E] inline-flex items-center justify-center text-[6px] text-white">▶</span>
+                            Coursify <span class="text-[7px] font-mono text-emerald-600 bg-emerald-50 px-1 rounded">v2.1</span>
+                          </span>
+                          <div class="flex items-center gap-1.5">
+                            <span class="text-[7px] text-gray-500 font-medium">Explore</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[7px] font-bold">Sign up</span>
                           </div>
-                          <div class="mt-2 mx-auto max-w-[190px] flex items-center gap-1">
-                            <div class="flex-1 h-4 rounded border border-gray-200 bg-white px-1.5 flex items-center text-[7px] text-gray-400">Paste YouTube playlist...</div>
-                            <span class="px-2 h-4 rounded bg-[#22C55E] text-white text-[7.5px] font-bold flex items-center">Start ▷</span>
+                        </div>
+                        <div class="my-auto py-1">
+                          <div class="text-[12px] sm:text-[14px] font-extrabold leading-[1.08] tracking-tight text-black">
+                            Turn <span class="text-[#EF4444]">YouTube playlists</span><br/>into courses you <span class="text-[#16A34A]">actually finish.</span>
+                          </div>
+                          <div class="mt-2 mx-auto max-w-[215px] flex items-center gap-1">
+                            <div class="flex-1 h-4 rounded border border-gray-300 bg-white px-1.5 flex items-center text-[6.5px] text-gray-400 truncate">https://youtube.com/playlist?list=...</div>
+                            <span class="px-2 h-4 rounded bg-[#16A34A] text-white text-[7px] font-bold flex items-center shrink-0">Start ▷</span>
                           </div>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5 text-left">
-                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-black mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Essence of Calculus</div></div>
-                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-slate-900 mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Python in 4 hours</div></div>
-                          <div class="p-1 rounded border border-gray-200 bg-white"><div class="h-5 rounded-[2px] bg-black mb-0.5"></div><div class="text-[6.5px] font-bold truncate">Linear Algebra</div></div>
+                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-slate-900 to-emerald-950 mb-0.5 flex items-center justify-center text-[6px] text-emerald-300 font-mono">12 LECTURES</div>
+                            <div class="text-[6.5px] font-bold truncate text-gray-900">Essence of Calculus</div>
+                            <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-4/5 h-full bg-[#22C55E]"></div></div>
+                          </div>
+                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-zinc-900 to-teal-950 mb-0.5 flex items-center justify-center text-[6px] text-teal-300 font-mono">8 LECTURES</div>
+                            <div class="text-[6.5px] font-bold truncate text-gray-900">Python Full Course</div>
+                            <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-3/5 h-full bg-[#22C55E]"></div></div>
+                          </div>
+                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-neutral-900 to-emerald-900 mb-0.5 flex items-center justify-center text-[6px] text-emerald-200 font-mono">16 LECTURES</div>
+                            <div class="text-[6.5px] font-bold truncate text-gray-900">Linear Algebra</div>
+                            <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-full h-full bg-[#22C55E]"></div></div>
+                          </div>
                         </div>
                       </div>
                     </div>
 
                     <!-- Overlapping Mobile Screenshot Frame -->
-                    <div class="w-[27%] aspect-[9/19] rounded-[10px] border-2 border-white/30 bg-white overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.65)] absolute right-0 -bottom-2">
+                    <div class="w-[27%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-white overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.65)] absolute right-0 -bottom-2 z-20">
                       <img
                         src="./assets/coursify-mobile.png"
                         alt="Coursify v2.1 Mobile View"
-                        class="w-full h-full object-cover object-top"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        class="w-full h-full object-cover object-top relative z-10"
+                        onerror="this.remove();"
                       />
-                      <div class="hidden w-full h-full flex-col justify-between p-1.5 bg-white text-center">
-                        <div class="flex items-center justify-between"><span class="w-2 h-2 rounded-[1px] bg-[#22C55E]"></span><span class="px-1 py-0.2 rounded bg-[#22C55E] text-white text-[5px] font-bold">Start</span></div>
-                        <div class="text-[7px] font-extrabold leading-tight text-black">Turn <span class="text-[#EF4444]">YouTube</span><br/>into <span class="text-[#22C55E]">courses.</span></div>
-                        <div class="h-8 rounded bg-black"></div>
+                      <div class="absolute inset-0 w-full h-full flex flex-col justify-between p-1.5 bg-white text-center select-none">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-1">
+                          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#22C55E] inline-flex items-center justify-center text-[4.5px] text-white font-bold">▶</span>
+                          <span class="px-1 py-0.5 rounded bg-[#16A34A] text-white text-[5px] font-bold">Start</span>
+                        </div>
+                        <div class="my-auto">
+                          <div class="text-[7px] font-extrabold leading-[1.1] text-black">Turn <span class="text-[#EF4444]">YouTube</span><br/>into <span class="text-[#16A34A]">courses.</span></div>
+                          <div class="mt-1 h-2.5 rounded border border-gray-200 bg-gray-50 flex items-center justify-center text-[4.5px] text-gray-400">Paste link...</div>
+                        </div>
+                        <div class="p-1 rounded bg-slate-950 text-left">
+                          <div class="text-[5px] font-semibold text-white truncate">01. Introduction</div>
+                          <div class="mt-0.5 w-full h-0.5 bg-white/20 rounded-full"><div class="w-2/3 h-full bg-[#22C55E]"></div></div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -971,8 +998,13 @@
     </main>
   </div>
 
+  <!-- Hidden YouTube Audio Player Host (Video ID: RX52eLdmDhU) -->
+  <div id="yt-audio-host" class="fixed -left-[9999px] -top-[9999px] w-[200px] h-[200px] opacity-0 pointer-events-none" aria-hidden="true">
+    <div id="yt-player-frame"></div>
+  </div>
+
   <!-- =====================================================================
-       CENTERED FLOATING AUDIO OVERLAY CARD (Default: F1 Soundtrack)
+       CENTERED FLOATING AUDIO OVERLAY CARD (YouTube Soundtrack: RX52eLdmDhU)
   ===================================================================== -->
   <div id="sound-dock-wrapper" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[min(92vw,420px)]">
     <div id="sound-dock" class="w-full h-[68px] px-5 rounded-[16px] border border-[#081C17]/[0.12] dark:border-white/[0.11] bg-white/85 dark:bg-[#161B19]/75 backdrop-blur-2xl shadow-[0_18px_42px_rgba(8,28,23,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_22px_50px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-between gap-4 transition-all hover:border-emerald-700/25 dark:hover:border-white/[0.20]">
@@ -986,10 +1018,10 @@
       <!-- Center: Track Title & Uppercase Subtitle -->
       <div class="flex-1 min-w-0 text-left select-none">
         <div id="sound-status-title" class="text-[14px] sm:text-[14.5px] font-semibold text-[#081C17] dark:text-white truncate tracking-[0.005em]">
-          Hans Zimmer — F1
+          Ambient Soundtrack
         </div>
         <div id="sound-mode-subtitle" class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#081C17]/55 dark:text-white/55 truncate mt-0.5">
-          F1 SOUNDTRACK • TAP PLAY
+          YOUTUBE AUDIO • TAP PLAY
         </div>
       </div>
 
@@ -1087,7 +1119,7 @@
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
 
   <!-- =====================================================================
-       SCRIPT: LENIS SMOOTH SCROLL + ALEXA ENERGY ORB + F1 AUDIO + DARK MODE
+       SCRIPT: LENIS SMOOTH SCROLL + ALEXA ENERGY ORB + YOUTUBE AUDIO + DARK MODE
   ===================================================================== -->
   <script>
     /**
@@ -1159,138 +1191,101 @@
     };
 
     /**
-     * 2. AUDIO CONTROLLER (Default: Hans Zimmer - F1 Soundtrack + Synth Fallback)
+     * 2. YOUTUBE AUDIO CONTROLLER (Video ID: RX52eLdmDhU)
      */
-    const DEFAULT_AUDIO_URL = './assets/Hans Zimmer - F1 (F1 Soundtrack).mp3';
-    let defaultAudioEl = null;
+    const YOUTUBE_VIDEO_ID = 'RX52eLdmDhU';
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingPlayRequest = false;
     let isSoundPlaying = false;
 
-    let audioCtx = null;
-    let ambientMasterGain = null;
-    let isSynthInitialized = false;
-    let f1PulseInterval = null;
-    let f1Step = 0;
+    // Load YouTube IFrame Player API
+    (function loadYouTubeIframeAPI() {
+      if (window.YT && window.YT.Player) {
+        initYouTubePlayer();
+        return;
+      }
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    })();
 
-    function startFallbackSynth() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
+    window.onYouTubeIframeAPIReady = function () {
+      initYouTubePlayer();
+    };
 
-      if (!isSynthInitialized) {
-        audioCtx = new AudioContextClass();
-        ambientMasterGain = audioCtx.createGain();
-        ambientMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        ambientMasterGain.connect(audioCtx.destination);
-
-        // 1. Deep Cinematic Sub & Brass-String Pad (D Minor: D1, D2, A2, F3)
-        const padFreqs = [36.71, 73.42, 110.0, 174.61];
-        padFreqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const oscGain = audioCtx.createGain();
-
-          osc.type = idx <= 1 ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(idx === 0 ? 140 : 480, audioCtx.currentTime);
-
-          oscGain.gain.setValueAtTime(idx === 0 ? 0.14 : 0.055 / idx, audioCtx.currentTime);
-
-          osc.connect(filter);
-          filter.connect(oscGain);
-          oscGain.connect(ambientMasterGain);
-          osc.start();
-        });
-
-        // 2. Driving 138 BPM 16th-Note F1 Analog Bass & Percussion Pulse
-        const bassPattern = [73.42, 73.42, 87.31, 73.42, 110.0, 73.42, 98.0, 87.31];
-        const stepMs = (60 / 138 / 4) * 1000;
-
-        f1PulseInterval = setInterval(() => {
-          if (!isSoundPlaying || !audioCtx || audioCtx.state !== 'running') return;
-          const now = audioCtx.currentTime;
-
-          const pulseOsc = audioCtx.createOscillator();
-          const pulseFilter = audioCtx.createBiquadFilter();
-          const pulseGain = audioCtx.createGain();
-
-          const noteFreq = bassPattern[f1Step % bassPattern.length];
-          pulseOsc.type = 'sawtooth';
-          pulseOsc.frequency.setValueAtTime(noteFreq, now);
-
-          pulseFilter.type = 'lowpass';
-          pulseFilter.frequency.setValueAtTime(f1Step % 4 === 0 ? 780 : 420, now);
-          pulseFilter.frequency.exponentialRampToValueAtTime(140, now + 0.09);
-
-          pulseGain.gain.setValueAtTime(f1Step % 4 === 0 ? 0.14 : 0.08, now);
-          pulseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
-
-          pulseOsc.connect(pulseFilter);
-          pulseFilter.connect(pulseGain);
-          pulseGain.connect(ambientMasterGain);
-
-          pulseOsc.start(now);
-          pulseOsc.stop(now + 0.11);
-
-          if (f1Step % 4 === 0) {
-            const kickOsc = audioCtx.createOscillator();
-            const kickGain = audioCtx.createGain();
-            kickOsc.type = 'sine';
-            kickOsc.frequency.setValueAtTime(115, now);
-            kickOsc.frequency.exponentialRampToValueAtTime(34, now + 0.16);
-
-            kickGain.gain.setValueAtTime(0.24, now);
-            kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-            kickOsc.connect(kickGain);
-            kickGain.connect(ambientMasterGain);
-            kickOsc.start(now);
-            kickOsc.stop(now + 0.19);
+    function initYouTubePlayer() {
+      if (ytPlayer) return;
+      ytPlayer = new YT.Player('yt-player-frame', {
+        height: '200',
+        width: '200',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: YOUTUBE_VIDEO_ID,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: (event) => {
+            ytApiReady = true;
+            event.target.setVolume(85);
+            const data = event.target.getVideoData ? event.target.getVideoData() : null;
+            const titleEl = document.getElementById('sound-status-title');
+            if (data && data.title && titleEl) {
+              titleEl.textContent = data.title;
+            }
+            if (pendingPlayRequest) {
+              pendingPlayRequest = false;
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isSoundPlaying = true;
+              const data = event.target.getVideoData ? event.target.getVideoData() : null;
+              const titleEl = document.getElementById('sound-status-title');
+              if (data && data.title && titleEl) {
+                titleEl.textContent = data.title;
+              }
+              if (typeof window.__syncSoundDockUI === 'function') {
+                window.__syncSoundDockUI();
+              }
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isSoundPlaying = false;
+              if (typeof window.__syncSoundDockUI === 'function') {
+                window.__syncSoundDockUI();
+              }
+            } else if (event.data === YT.PlayerState.ENDED) {
+              event.target.seekTo(0);
+              event.target.playVideo();
+            }
           }
-
-          f1Step++;
-        }, stepMs);
-
-        isSynthInitialized = true;
-      }
-
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-      ambientMasterGain.gain.exponentialRampToValueAtTime(0.75, audioCtx.currentTime + 0.45);
-    }
-
-    function stopFallbackSynth() {
-      if (audioCtx && ambientMasterGain) {
-        ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-        ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-      }
+        }
+      });
     }
 
     function startAmbientMeditationSound() {
-      if (DEFAULT_AUDIO_URL) {
-        if (!defaultAudioEl) {
-          defaultAudioEl = new Audio(encodeURI(DEFAULT_AUDIO_URL));
-          defaultAudioEl.loop = true;
-          defaultAudioEl.volume = 0.85;
-          defaultAudioEl.addEventListener('error', () => {
-            if (isSoundPlaying) startFallbackSynth();
-          });
-        }
-        defaultAudioEl.play().then(() => {
-          stopFallbackSynth();
-        }).catch(() => {
-          if (isSoundPlaying) startFallbackSynth();
-        });
+      if (ytApiReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(85);
+        ytPlayer.playVideo();
       } else {
-        startFallbackSynth();
+        pendingPlayRequest = true;
       }
     }
 
     function stopAmbientMeditationSound() {
-      if (defaultAudioEl) {
-        defaultAudioEl.pause();
+      pendingPlayRequest = false;
+      if (ytApiReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
       }
-      stopFallbackSynth();
     }
 
     /**
@@ -1302,7 +1297,7 @@
 
     let orbCanvas = null;
     let orbCtx2d = null;
-    let orbSize = 320;
+    let orbSize = 290;
 
     function initSculpturalOrbs() {
       orbCanvas = document.getElementById('rippled-orb-canvas');
@@ -1313,7 +1308,7 @@
       function resizeOrb() {
         const rect = wrap.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        orbSize = Math.max(240, Math.round(rect.width || 320));
+        orbSize = Math.max(220, Math.round(rect.width || 290));
         orbCanvas.width = orbSize * dpr;
         orbCanvas.height = orbSize * dpr;
         orbCtx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1478,9 +1473,12 @@
 
       const orbWrap = document.getElementById('orb-canvas-wrap');
       if (orbWrap) {
+        const isDesktop = window.innerWidth >= 768;
+        const bottomRestY = isDesktop ? 186 : 156;
+        const topFlipY = isDesktop ? -176 : -154;
         const flipT = Math.max(0, Math.min(1, (p - 0.70) / 0.14));
         const easedFlip = flipT * flipT * (3 - 2 * flipT);
-        const orbY = 152 * (1 - easedFlip) + (-154) * easedFlip;
+        const orbY = bottomRestY * (1 - easedFlip) + topFlipY * easedFlip;
         const orbRotDeg = (p * 540).toFixed(1);
         orbWrap.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) rotate(${orbRotDeg}deg)`;
       }
@@ -1571,14 +1569,15 @@
           soundDock.classList.add('sound-active');
           iconPlay.classList.add('hidden');
           iconPause.classList.remove('hidden');
-          soundModeSubtitle.textContent = 'NOW PLAYING • F1 SOUNDTRACK';
+          soundModeSubtitle.textContent = 'NOW PLAYING • YOUTUBE AUDIO';
         } else {
           soundDock.classList.remove('sound-active');
           iconPlay.classList.remove('hidden');
           iconPause.classList.add('hidden');
-          soundModeSubtitle.textContent = 'F1 SOUNDTRACK • TAP PLAY';
+          soundModeSubtitle.textContent = 'YOUTUBE AUDIO • TAP PLAY';
         }
       }
+      window.__syncSoundDockUI = updateSoundDockUI;
 
       soundPlayToggle.addEventListener('click', () => {
         isSoundPlaying = !isSoundPlaying;
