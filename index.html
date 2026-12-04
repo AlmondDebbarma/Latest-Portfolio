@@ -151,7 +151,7 @@
       border-right: none;
     }
 
-    /* Atmospheric Lighting Layers (Directional Left-to-Right Void Sweep matching Reference) */
+    /* Atmospheric Lighting Layers */
     .hero-atmosphere {
       background:
         radial-gradient(68% 82% at 4% 48%, var(--glow-hero-1) 0%, var(--glow-hero-2) 48%, rgba(3, 7, 6, 0) 84%),
@@ -175,6 +175,45 @@
     }
     .banner-gradient:hover {
       box-shadow: 0 12px 34px -8px var(--glow-hero-1);
+    }
+
+    /* =====================================================================
+       HERO CTA: 02 ORBITAL CONIC BEAM
+    ===================================================================== */
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes spinBeam {
+      to { --beam-angle: 360deg; }
+    }
+    .cta-v2-beam-wrap {
+      padding: 1.5px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        rgba(52, 211, 153, 0.12) 0deg,
+        rgba(52, 211, 153, 0.15) 250deg,
+        #A7F3D0 315deg,
+        #34D399 345deg,
+        rgba(52, 211, 153, 0.12) 360deg
+      );
+      animation: spinBeam 3.2s linear infinite;
+      box-shadow: 0 18px 44px -10px rgba(16, 185, 129, 0.38);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+    .cta-v2-beam-wrap:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 24px 54px -8px rgba(52, 211, 153, 0.55);
+    }
+    .cta-v2-beam-wrap:active {
+      transform: translateY(0) scale(0.985);
+    }
+    .cta-v2-inner {
+      background: radial-gradient(100% 120% at 50% 0%, rgba(16, 75, 56, 0.82) 0%, rgba(5, 14, 11, 0.95) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     /* =====================================================================
@@ -220,20 +259,6 @@
     .sound-active .eq-bar:nth-child(2) { animation-delay: 0.22s; }
     .sound-active .eq-bar:nth-child(3) { animation-delay: 0.44s; }
 
-    /* Infinite Seamless Stack Marquee */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 24s linear infinite;
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
     /* Storytelling Chapter Smooth Focus Transitions */
     .story-chapter {
       position: absolute;
@@ -268,10 +293,26 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Highlighted Lyricist Release Card */
+    /* Highlighted Lyricist Release Card + Active Playback Glow Pulse */
     .lyric-showcase-card {
       background:
-        radial-gradient(92% 115% at 96% 12%, rgba(45, 212, 136, 0.28) 0%, rgba(13, 62, 43, 0.58) 46%, rgba(8, 22, 16, 0.96) 100%);
+        radial-gradient(92% 115% at 96% 12%, rgba(45, 212, 136, 0.26) 0%, rgba(13, 62, 43, 0.56) 46%, rgba(8, 22, 16, 0.96) 100%);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    @keyframes emeraldCardPulse {
+      0%, 100% {
+        border-color: rgba(52, 211, 153, 0.55);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(45, 212, 136, 0.16);
+      }
+      50% {
+        border-color: rgba(110, 231, 183, 0.92);
+        box-shadow: 0 20px 52px rgba(0, 0, 0, 0.60), 0 0 42px rgba(45, 212, 136, 0.34);
+      }
+    }
+
+    .lyric-showcase-card.is-playing {
+      animation: emeraldCardPulse 2.6s ease-in-out infinite;
     }
   </style>
 </head>
@@ -294,9 +335,9 @@
   </div>
 
   <!-- Reference-Aligned Pill-Shaped Frosted Glass Non-Sticky Top Navigation Bar -->
-  <header class="absolute top-5 sm:top-7 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[76px] sm:h-[88px] z-40 rounded-full border border-white/[0.14] bg-white/[0.035] backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.10)] px-7 sm:px-11 flex items-center justify-between transition-all">
+  <header class="absolute top-5 sm:top-7 left-1/2 -translate-x-1/2 w-[min(92vw,1140px)] h-[76px] sm:h-[88px] z-40 rounded-full border border-white/[0.14] bg-[#050D0B]/65 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.10)] px-7 sm:px-11 flex items-center justify-between transition-all">
     <a href="#hero" data-scroll-target="hero" class="flex items-center hover:opacity-90 transition-opacity shrink-0" aria-label="Edmand Designs Home">
-      <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="h-9 sm:h-12 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="edmandOrbitGrad" x1="12" y1="60" x2="195" y2="14" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#059669"/>
@@ -324,7 +365,7 @@
         <span>Let's create</span>
       </button>
 
-      <!-- Staggered 3-Line Menu Trigger matching Reference -->
+      <!-- Staggered 3-Line Menu Trigger -->
       <button type="button" id="menu-toggle-btn" class="w-11 h-11 flex items-center justify-center text-white hover:opacity-80 transition-opacity" aria-label="Open Menu">
         <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="11" y="6.5" width="13" height="2.8" rx="1.4" fill="currentColor"/>
@@ -346,7 +387,7 @@
       =================================================================== -->
       <section id="hero" class="relative w-full min-h-[100svh] hero-atmosphere flex flex-col justify-between pt-32 sm:pt-36 pb-8 px-4">
         <div class="my-auto max-w-3xl mx-auto text-center px-2">
-          <!-- Available for Work Pill with Perfectly Framed DP Avatar & Live Green Status Dot -->
+          <!-- Available for Work Pill with Framed DP Avatar & Live Green Status Dot -->
           <div class="inline-flex items-center gap-3 sm:gap-3.5 pl-1.5 pr-5 py-1.5 rounded-full border border-emerald-400/30 bg-[#071A13]/80 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] mb-5 sm:mb-6">
             <div class="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0">
               <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#D7F3E8] to-[#A7F3D0] border border-emerald-400/40 flex items-center justify-center">
@@ -363,7 +404,7 @@
               </span>
             </div>
             <span class="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.16em] uppercase text-[#A7F3D0]">
-              AVAILABLE FOR WORK NOW
+              AVAILABLE FOR WORK
             </span>
           </div>
 
@@ -376,151 +417,13 @@
             I design and build User Experience for clients Worldwide from Design to Deployment.
           </p>
 
-          <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button type="button" id="hero-start-btn" class="px-7 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-[13.5px] sm:text-[14.5px] font-medium text-white tracking-[0.01em] transition-all backdrop-blur-sm">
-              Start a project
-            </button>
-            <button type="button" data-scroll-target="work-section" class="px-6 py-3.5 rounded-full bg-[#0E241D]/90 hover:bg-[#143329] border border-emerald-400/25 text-[13.5px] sm:text-[14.5px] font-medium text-emerald-200 hover:text-white transition-all flex items-center gap-2">
-              <span>Explore proof of work</span>
-              <span class="text-xs opacity-80">↗</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Bottom AI & Execution Stack Marquee with Custom Logos -->
-        <div class="w-[min(92vw,1140px)] mx-auto pt-6 overflow-hidden opacity-90">
-          <div class="marquee-track flex items-center gap-10 sm:gap-14">
-            <div class="flex items-center gap-10 sm:gap-14">
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
-                </svg>
-                <span>Claude Code</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/>
-                </svg>
-                <span>Cursor</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-                <span>Lovable</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="8"/>
-                  <ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/>
-                </svg>
-                <span>Antigravity</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
-                </svg>
-                <span>Bolt</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
-                </svg>
-                <span>AI Studio</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M9 15V9l7.5 9.5M15 9v6"/>
-                </svg>
-                <span>Next.js</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/>
-                </svg>
-                <span>TypeScript</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="12" cy="12" r="2" fill="currentColor"/>
-                  <ellipse cx="12" cy="12" rx="10" ry="4"/>
-                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
-                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
-                </svg>
-                <span>React</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/>
-                </svg>
-                <span>Supabase</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/>
-                </svg>
-                <span>Tailwind CSS</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 17c3-9 6-9 8 0s5 9 8 0"/>
-                </svg>
-                <span>GSAP</span>
-              </span>
-            </div>
-
-            <!-- Seamless Duplicate Loop -->
-            <div class="flex items-center gap-10 sm:gap-14" aria-hidden="true">
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
-                <span>Claude Code</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l16 8.5-7 2.2-2.2 7L4 3z"/></svg>
-                <span>Cursor</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Lovable</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-24 12 12)"/></svg>
-                <span>Antigravity</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-                <span>Bolt</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/85">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>
-                <span>AI Studio</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l7.5 9.5M15 9v6"/></svg>
-                <span>Next.js</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10h6M10 10v7M14.5 16.5c.6.4 1.3.5 2 .5 1 0 1.5-.4 1.5-1.1 0-.8-.8-1-1.7-1.3-.9-.3-1.6-.6-1.6-1.4 0-.7.6-1.2 1.5-1.2.6 0 1.2.1 1.7.4"/></svg>
-                <span>TypeScript</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
-                <span>React</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4 14h8v8l9.5-12h-8V2z"/></svg>
-                <span>Supabase</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/></svg>
-                <span>Tailwind CSS</span>
-              </span>
-              <span class="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-semibold tracking-[0.06em] text-white/80">
-                <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17c3-9 6-9 8 0s5 9 8 0"/></svg>
-                <span>GSAP</span>
-              </span>
+          <!-- Final Hero CTA: 02 Orbital Conic Beam -->
+          <div class="mt-8 sm:mt-9 flex items-center justify-center">
+            <div class="cta-v2-beam-wrap inline-block">
+              <button type="button" id="hero-start-btn" class="cta-v2-inner group inline-flex items-center gap-3.5 px-9 sm:px-11 py-4 rounded-full text-[14.5px] sm:text-[15.5px] font-semibold text-white tracking-[0.02em]">
+                <span>Get Started</span>
+                <span class="text-emerald-300 text-[15px] transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </button>
             </div>
           </div>
         </div>
@@ -607,10 +510,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white text-[#05070A] transition-all">All (03)</button>
-              <button type="button" data-filter="flagship" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Flagship</button>
-              <button type="button" data-filter="client" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Client Launch</button>
-              <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-[5px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Campus Utility</button>
+              <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-[4px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white text-[#05070A] transition-all">All (03)</button>
+              <button type="button" data-filter="flagship" class="filter-btn px-3.5 py-1.5 rounded-[4px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Flagship</button>
+              <button type="button" data-filter="client" class="filter-btn px-3.5 py-1.5 rounded-[4px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Client Launch</button>
+              <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-[4px] text-[11px] uppercase tracking-[0.12em] font-semibold bg-white/[0.06] text-white/70 hover:text-white border border-white/[0.08] transition-all">Campus Utility</button>
             </div>
           </div>
 
@@ -619,14 +522,14 @@
 
             <!-- PROJECT 01: COURSIFY v2.1 (FLAGSHIP PRODUCT) -->
             <article class="work-card reveal-on-scroll md:col-span-2 group cursor-pointer" data-tags="flagship" data-project-id="coursify">
-              <div class="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-[6px] overflow-hidden bg-[#060E0C] border border-white/[0.1]">
+              <div class="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-[12px] overflow-hidden bg-[#060E0C] border border-white/[0.1]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-5">
                   <div class="flex flex-wrap gap-1.5">
-                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">FLAGSHIP PRODUCT</span>
-                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">COURSIFY v2.1</span>
-                    <span class="px-2.5 py-1 bg-emerald-400 text-[#030706] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">100+ COURSES CREATED</span>
+                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">FLAGSHIP PRODUCT</span>
+                    <span class="px-2.5 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">COURSIFY v2.1</span>
+                    <span class="px-2.5 py-1 bg-emerald-400 text-[#030706] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">100+ COURSES CREATED</span>
                   </div>
-                  <a href="https://hi-coursify.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-[2px] bg-black/50 hover:bg-emerald-500/30 backdrop-blur-md border border-white/15 hover:border-emerald-300/60 text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 transition-colors">LIVE • 25+ CREATORS ↗</a>
+                  <a href="https://hi-coursify.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-[4px] bg-black/50 hover:bg-emerald-500/30 backdrop-blur-md border border-white/15 hover:border-emerald-300/60 text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 transition-colors">LIVE • 25+ CREATORS ↗</a>
                 </div>
 
                 <div class="work-card-media w-full h-full flex flex-col md:flex-row items-center justify-between p-6 sm:p-10 pt-16 sm:pt-16 gap-6" style="background: radial-gradient(80% 90% at 82% 20%, rgba(16, 185, 129, 0.28) 0%, rgba(6, 22, 18, 0.96) 62%, #040908 100%);">
@@ -643,7 +546,7 @@
                   <!-- COURSIFY DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
                   <div class="w-full md:w-[440px] shrink-0 relative flex items-end justify-end pr-4 sm:pr-6">
                     <!-- Desktop Screenshot Frame -->
-                    <div class="w-[88%] aspect-[16/10] rounded-[6px] border border-white/25 bg-[#FAFAFA] overflow-hidden shadow-2xl relative">
+                    <div class="w-[88%] aspect-[16/10] rounded-[12px] border border-white/25 bg-[#FAFAFA] overflow-hidden shadow-2xl relative">
                       <img
                         src="./assets/coursify-hero.png"
                         alt="Coursify v2.1 Desktop Hero"
@@ -654,12 +557,12 @@
                       <div class="absolute inset-0 w-full h-full flex flex-col justify-between p-3 sm:p-3.5 bg-[#FAFAFA] text-[#111827] text-center select-none">
                         <div class="flex items-center justify-between border-b border-gray-200/80 pb-1.5">
                           <span class="inline-flex items-center gap-1.5 text-[9px] font-extrabold text-[#111827] tracking-tight">
-                            <span class="w-2.5 h-2.5 rounded-[3px] bg-[#22C55E] inline-flex items-center justify-center text-[6px] text-white">▶</span>
-                            Coursify <span class="text-[7px] font-mono text-emerald-600 bg-emerald-50 px-1 rounded">v2.1</span>
+                            <span class="w-2.5 h-2.5 rounded-[4px] bg-[#22C55E] inline-flex items-center justify-center text-[6px] text-white">▶</span>
+                            Coursify <span class="text-[7px] font-mono text-emerald-600 bg-emerald-50 px-1 rounded-[4px]">v2.1</span>
                           </span>
                           <div class="flex items-center gap-1.5">
                             <span class="text-[7px] text-gray-500 font-medium">Explore</span>
-                            <span class="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[7px] font-bold">Sign up</span>
+                            <span class="px-1.5 py-0.5 rounded-[4px] bg-[#16A34A] text-white text-[7px] font-bold">Sign up</span>
                           </div>
                         </div>
                         <div class="my-auto py-1">
@@ -667,23 +570,23 @@
                             Turn <span class="text-[#EF4444]">YouTube playlists</span><br/>into courses you <span class="text-[#16A34A]">actually finish.</span>
                           </div>
                           <div class="mt-2 mx-auto max-w-[215px] flex items-center gap-1">
-                            <div class="flex-1 h-4 rounded border border-gray-300 bg-white px-1.5 flex items-center text-[6.5px] text-gray-400 truncate">https://youtube.com/playlist?list=...</div>
-                            <span class="px-2 h-4 rounded bg-[#16A34A] text-white text-[7px] font-bold flex items-center shrink-0">Start ▷</span>
+                            <div class="flex-1 h-4 rounded-[4px] border border-gray-300 bg-white px-1.5 flex items-center text-[6.5px] text-gray-400 truncate">https://youtube.com/playlist?list=...</div>
+                            <span class="px-2 h-4 rounded-[4px] bg-[#16A34A] text-white text-[7px] font-bold flex items-center shrink-0">Start ▷</span>
                           </div>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5 text-left">
-                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
-                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-slate-900 to-emerald-950 mb-0.5 flex items-center justify-center text-[6px] text-emerald-300 font-mono">12 LECTURES</div>
+                          <div class="p-1 rounded-[4px] border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[4px] bg-gradient-to-r from-slate-900 to-emerald-950 mb-0.5 flex items-center justify-center text-[6px] text-emerald-300 font-mono">12 LECTURES</div>
                             <div class="text-[6.5px] font-bold truncate text-gray-900">Essence of Calculus</div>
                             <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-4/5 h-full bg-[#22C55E]"></div></div>
                           </div>
-                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
-                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-zinc-900 to-teal-950 mb-0.5 flex items-center justify-center text-[6px] text-teal-300 font-mono">8 LECTURES</div>
+                          <div class="p-1 rounded-[4px] border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[4px] bg-gradient-to-r from-zinc-900 to-teal-950 mb-0.5 flex items-center justify-center text-[6px] text-teal-300 font-mono">8 LECTURES</div>
                             <div class="text-[6.5px] font-bold truncate text-gray-900">Python Full Course</div>
                             <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-3/5 h-full bg-[#22C55E]"></div></div>
                           </div>
-                          <div class="p-1 rounded border border-gray-200 bg-white shadow-2xs">
-                            <div class="h-5 rounded-[2px] bg-gradient-to-r from-neutral-900 to-emerald-900 mb-0.5 flex items-center justify-center text-[6px] text-emerald-200 font-mono">16 LECTURES</div>
+                          <div class="p-1 rounded-[4px] border border-gray-200 bg-white shadow-2xs">
+                            <div class="h-5 rounded-[4px] bg-gradient-to-r from-neutral-900 to-emerald-900 mb-0.5 flex items-center justify-center text-[6px] text-emerald-200 font-mono">16 LECTURES</div>
                             <div class="text-[6.5px] font-bold truncate text-gray-900">Linear Algebra</div>
                             <div class="mt-0.5 w-full h-1 rounded-full bg-gray-100 overflow-hidden"><div class="w-full h-full bg-[#22C55E]"></div></div>
                           </div>
@@ -692,7 +595,7 @@
                     </div>
 
                     <!-- Overlapping Mobile Screenshot Frame -->
-                    <div class="w-[27%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-white overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.65)] absolute right-0 -bottom-2 z-20">
+                    <div class="w-[27%] aspect-[9/19] rounded-[12px] border-2 border-white/35 bg-white overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.65)] absolute right-0 -bottom-2 z-20">
                       <img
                         src="./assets/coursify-mobile.png"
                         alt="Coursify v2.1 Mobile View"
@@ -701,14 +604,14 @@
                       />
                       <div class="absolute inset-0 w-full h-full flex flex-col justify-between p-1.5 bg-white text-center select-none">
                         <div class="flex items-center justify-between border-b border-gray-100 pb-1">
-                          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#22C55E] inline-flex items-center justify-center text-[4.5px] text-white font-bold">▶</span>
-                          <span class="px-1 py-0.5 rounded bg-[#16A34A] text-white text-[5px] font-bold">Start</span>
+                          <span class="w-2.5 h-2.5 rounded-[4px] bg-[#22C55E] inline-flex items-center justify-center text-[4.5px] text-white font-bold">▶</span>
+                          <span class="px-1 py-0.5 rounded-[4px] bg-[#16A34A] text-white text-[5px] font-bold">Start</span>
                         </div>
                         <div class="my-auto">
                           <div class="text-[7px] font-extrabold leading-[1.1] text-black">Turn <span class="text-[#EF4444]">YouTube</span><br/>into <span class="text-[#16A34A]">courses.</span></div>
-                          <div class="mt-1 h-2.5 rounded border border-gray-200 bg-gray-50 flex items-center justify-center text-[4.5px] text-gray-400">Paste link...</div>
+                          <div class="mt-1 h-2.5 rounded-[4px] border border-gray-200 bg-gray-50 flex items-center justify-center text-[4.5px] text-gray-400">Paste link...</div>
                         </div>
-                        <div class="p-1 rounded bg-slate-950 text-left">
+                        <div class="p-1 rounded-[4px] bg-slate-950 text-left">
                           <div class="text-[5px] font-semibold text-white truncate">01. Introduction</div>
                           <div class="mt-0.5 w-full h-0.5 bg-white/20 rounded-full"><div class="w-2/3 h-full bg-[#22C55E]"></div></div>
                         </div>
@@ -731,17 +634,17 @@
 
             <!-- PROJECT 02: GAFFER ARENA (FEATURED CLIENT WORK) -->
             <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="client" data-project-id="gaffer">
-              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#060E0B] border border-white/[0.08]">
+              <div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#060E0B] border border-white/[0.08]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
-                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">CLIENT PROJECT</span>
-                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">2026 WORLD CUP</span>
-                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">NEXT.JS + SUPABASE</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">CLIENT PROJECT</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">2026 WORLD CUP</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">NEXT.JS + SUPABASE</span>
                 </div>
                 <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(85% 85% at 80% 18%, rgba(234, 179, 8, 0.22) 0%, rgba(10, 14, 18, 0.98) 66%, #06080B 100%);">
                   <!-- GAFFER ARENA DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
                   <div class="w-full h-full relative flex items-center justify-start pr-5 sm:pr-6">
                     <!-- Desktop Hero Frame -->
-                    <div class="w-[86%] h-[88%] rounded-[6px] border border-white/15 bg-[#0A0D12] overflow-hidden shadow-xl relative">
+                    <div class="w-[86%] h-[88%] rounded-[12px] border border-white/15 bg-[#0A0D12] overflow-hidden shadow-xl relative">
                       <img
                         src="./assets/gafferarena-hero.png"
                         alt="Gaffer Arena Desktop Hero"
@@ -752,26 +655,26 @@
                       <div class="hidden w-full h-full flex-col justify-between p-4 bg-[#0A0D12] text-center">
                         <div class="flex items-center justify-between text-[8px] font-extrabold tracking-wider text-white">
                           <span>GAFFER<span class="text-[#FACC15]">ARENA</span></span>
-                          <span class="px-1.5 py-0.5 rounded bg-[#FACC15] text-black text-[7px]">Get started</span>
+                          <span class="px-1.5 py-0.5 rounded-[4px] bg-[#FACC15] text-black text-[7px]">Get started</span>
                         </div>
                         <div class="my-auto">
                           <div class="text-[7px] font-bold tracking-[0.16em] text-[#FACC15] uppercase mb-1">THE LIVE FOOTBALL TACTICS GAME</div>
                           <div class="text-[14px] sm:text-[16px] font-black leading-[1.05] text-white uppercase">MAKE THE CALLS A REAL<br/>GAFFER MAKES</div>
                           <div class="mt-2.5 flex items-center justify-center gap-1.5">
-                            <span class="px-2.5 py-1 rounded bg-[#FACC15] text-black text-[7.5px] font-extrabold uppercase">PLAY FREE</span>
-                            <span class="px-2.5 py-1 rounded border border-white/15 text-white/80 text-[7.5px] font-bold uppercase">HOW IT WORKS</span>
+                            <span class="px-2.5 py-1 rounded-[4px] bg-[#FACC15] text-black text-[7.5px] font-extrabold uppercase">PLAY FREE</span>
+                            <span class="px-2.5 py-1 rounded-[4px] border border-white/15 text-white/80 text-[7.5px] font-bold uppercase">HOW IT WORKS</span>
                           </div>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5 text-center">
-                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">2026</div><div class="text-[6px] text-white/50">World Cup</div></div>
-                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">13 MIN</div><div class="text-[6px] text-white/50">Half-time</div></div>
-                          <div class="p-1.5 rounded bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">FREE</div><div class="text-[6px] text-white/50">No stakes</div></div>
+                          <div class="p-1.5 rounded-[4px] bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">2026</div><div class="text-[6px] text-white/50">World Cup</div></div>
+                          <div class="p-1.5 rounded-[4px] bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">13 MIN</div><div class="text-[6px] text-white/50">Half-time</div></div>
+                          <div class="p-1.5 rounded-[4px] bg-white/[0.04] border border-white/10"><div class="text-[9px] font-black text-[#FACC15]">FREE</div><div class="text-[6px] text-white/50">No stakes</div></div>
                         </div>
                       </div>
                     </div>
 
                     <!-- Overlapping Mobile App Frame -->
-                    <div class="w-[26%] aspect-[9/19] rounded-[10px] border-2 border-white/25 bg-[#0A0D12] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                    <div class="w-[26%] aspect-[9/19] rounded-[12px] border-2 border-white/25 bg-[#0A0D12] overflow-hidden shadow-2xl absolute right-0 bottom-1">
                       <img
                         src="./assets/gafferarena-mobile.png"
                         alt="Gaffer Arena Mobile Match Card"
@@ -780,11 +683,11 @@
                       />
                       <div class="hidden w-full h-full flex-col justify-between p-1.5 bg-[#0A0D12] text-white">
                         <div class="flex justify-between text-[5.5px] text-amber-400 font-bold"><span>LVL 5</span><span>20/100 XP</span></div>
-                        <div class="p-1 rounded bg-white/[0.05] border border-white/10 text-center">
+                        <div class="p-1 rounded-[4px] bg-white/[0.05] border border-white/10 text-center">
                           <div class="text-[6.5px] font-bold">Germany vs Curacao</div>
                           <div class="text-[8px] font-black text-[#A3E635] mt-0.5">4H 0M</div>
                         </div>
-                        <div class="py-1 rounded bg-[#FACC15] text-black text-[5.5px] font-black text-center">MAKE CALLS</div>
+                        <div class="py-1 rounded-[4px] bg-[#FACC15] text-black text-[5.5px] font-black text-center">MAKE CALLS</div>
                       </div>
                     </div>
                   </div>
@@ -804,16 +707,16 @@
 
             <!-- PROJECT 03: FREEDTIME (NIT AGARTALA) -->
             <article class="work-card reveal-on-scroll group cursor-pointer" data-tags="utility" data-project-id="freedtime">
-              <div class="relative w-full aspect-[4/3] rounded-[6px] overflow-hidden bg-[#070D0C] border border-white/[0.08]">
+              <div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#070D0C] border border-white/[0.08]">
                 <div class="absolute top-0 left-0 right-0 z-20 flex flex-wrap gap-1.5 p-3">
-                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">MADE FOR NIT AGARTALA</span>
-                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[2px]">TIME ANALYTICS</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">MADE FOR NIT AGARTALA</span>
+                  <span class="px-2 py-1 bg-white text-[#05070A] text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-[4px]">TIME ANALYTICS</span>
                 </div>
                 <div class="work-card-media w-full h-full flex flex-col items-center justify-center p-5 sm:p-6 pt-14" style="background: radial-gradient(circle at 28% 24%, rgba(56, 134, 185, 0.28) 0%, #061018 72%);">
                   <!-- FREEDTIME DESKTOP + MOBILE SCREENSHOT SHOWCASE -->
                   <div class="w-full h-full relative flex items-center justify-start pr-5 sm:pr-6">
                     <!-- Desktop Hero Frame -->
-                    <div class="w-[86%] h-[88%] rounded-[6px] border border-white/20 bg-[#F8FBFE] overflow-hidden shadow-xl relative">
+                    <div class="w-[86%] h-[88%] rounded-[12px] border border-white/20 bg-[#F8FBFE] overflow-hidden shadow-xl relative">
                       <img
                         src="./assets/freedtime-hero.png"
                         alt="Freedtime Desktop Hero"
@@ -828,12 +731,12 @@
                         <p class="mt-1.5 max-w-[200px] text-[7.5px] text-gray-600 leading-snug">
                           Identify, Analyse and Manage your Freetime out of your weekly busy routine. SEIZE YOUR FREEDOM!
                         </p>
-                        <span class="mt-2.5 px-3 py-1 rounded bg-[#3182CE] text-white text-[8px] font-semibold">Get Started →</span>
+                        <span class="mt-2.5 px-3 py-1 rounded-[4px] bg-[#3182CE] text-white text-[8px] font-semibold">Get Started →</span>
                       </div>
                     </div>
 
                     <!-- Overlapping Mobile App Frame -->
-                    <div class="w-[26%] aspect-[9/19] rounded-[10px] border-2 border-white/35 bg-[#F8FBFE] overflow-hidden shadow-2xl absolute right-0 bottom-1">
+                    <div class="w-[26%] aspect-[9/19] rounded-[12px] border-2 border-white/35 bg-[#F8FBFE] overflow-hidden shadow-2xl absolute right-0 bottom-1">
                       <img
                         src="./assets/freedtime-mobile.png"
                         alt="Freedtime Mobile View"
@@ -842,7 +745,7 @@
                       />
                       <div class="hidden w-full h-full flex-col items-center justify-center p-1.5 text-center bg-[#F8FBFE]">
                         <div class="text-[6.5px] font-extrabold text-[#2B6CB0] leading-tight">Take Charge of Your Free Time</div>
-                        <span class="mt-1.5 px-1.5 py-0.5 rounded bg-[#3182CE] text-white text-[5px] font-semibold">Get Started →</span>
+                        <span class="mt-1.5 px-1.5 py-0.5 rounded-[4px] bg-[#3182CE] text-white text-[5px] font-semibold">Get Started →</span>
                       </div>
                     </div>
                   </div>
@@ -870,7 +773,7 @@
       <section id="craft-section" class="relative w-full py-20 sm:py-28 px-4 border-t border-white/[0.07]">
         <div class="w-[min(92vw,1140px)] mx-auto space-y-24">
 
-          <!-- 06 — Behind The Craft (Execution Stack) -->
+          <!-- 02 — Behind The Craft (Execution Stack) -->
           <div class="reveal-on-scroll">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
@@ -883,34 +786,34 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">01 / PRODUCT</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">PRDs, Feature Ideation, MVP Planning, User Stories</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">02 / DESIGN</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">User Flows, Wireframes, Design Systems, Color &amp; Typography</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">03 / FRONTEND</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">React, Next.js, TypeScript, Tailwind CSS, GSAP</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">04 / BACKEND</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">Supabase, PostgreSQL, Authentication, REST APIs</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">05 / DEPLOYMENT</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">GitHub, Vercel, Analytics, Performance</p>
               </div>
-              <div class="p-5 rounded-[6px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
+              <div class="p-5 rounded-[12px] border border-white/[0.09] bg-[#060E0C]/75 backdrop-blur-sm">
                 <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-300 font-semibold mb-2">06 / AI WORKFLOW</div>
                 <p class="text-[14px] text-white/85 leading-relaxed">Claude Code, Cursor, Lovable, Bolt, AI Studio</p>
               </div>
             </div>
           </div>
 
-          <!-- 07 — Beyond Code (The Human Side) -->
+          <!-- 03 — Beyond Code (The Human Side) -->
           <div class="reveal-on-scroll">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
@@ -924,38 +827,39 @@
               </div>
             </div>
 
-            <!-- Dual Highlighted Release Audio Cards with Cover Art Previews -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
+            <!-- Dual Highlighted Release Audio Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
 
               <!-- Track 01: Local Audio File — "All the Time We Spend Together" -->
-              <div class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
-                <div class="flex items-center gap-4">
-                  <!-- Cover Art Asset -->
-                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-emerald-500/30 via-teal-900/60 to-[#04130D] shrink-0 relative shadow-lg flex items-center justify-center">
-                    <img
-                      src="./assets/song-all-the-time.png"
-                      alt="All the Time We Spend Together Cover Art"
-                      class="w-full h-full object-cover relative z-10"
-                      onerror="this.remove();"
-                    />
-                    <span class="font-editorial text-[22px] text-emerald-200/85 select-none">AT</span>
-                  </div>
-
-                  <div class="min-w-0 flex-1">
-                    <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-200/75 font-semibold">
-                      ORIGINAL AUDIO &nbsp;•&nbsp; LOCAL FILE
+              <div id="track1-card" class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
+                <div class="relative w-full aspect-[16/9] rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-emerald-500/25 via-teal-950/80 to-[#04130D] shadow-inner flex items-center justify-center">
+                  <img
+                    src="./assets/song-all-the-time.png"
+                    alt="All the Time We Spend Together Cover Art"
+                    class="w-full h-full object-cover relative z-10"
+                    onerror="this.remove();"
+                  />
+                  <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center select-none">
+                    <div class="w-14 h-14 rounded-full border border-emerald-300/35 bg-emerald-400/10 flex items-center justify-center mb-2">
+                      <span class="font-editorial text-[26px] text-emerald-200">AT</span>
                     </div>
-                    <h3 class="mt-1 font-editorial text-[28px] sm:text-[34px] leading-[1.06] text-white truncate">
-                      All the Time We Spend Together
-                    </h3>
-                    <p class="mt-1 text-[12.5px] sm:text-[13.5px] text-white/65 truncate">
-                      Songwriting &amp; lyric composition
-                    </p>
+                    <span class="font-mono text-[9.5px] uppercase tracking-[0.22em] text-emerald-200/75">COVER ART • ./assets/song-all-the-time.png</span>
                   </div>
+                  <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[4px] bg-black/55 backdrop-blur-md border border-white/15 font-mono text-[9.5px] uppercase tracking-[0.16em] text-emerald-200 font-semibold">
+                    ORIGINAL AUDIO • LOCAL FILE
+                  </span>
                 </div>
 
-                <!-- Interactive Waveform Audio Player -->
-                <div class="flex items-center gap-3.5 sm:gap-4">
+                <div>
+                  <h3 class="font-editorial text-[30px] sm:text-[36px] leading-[1.06] text-white">
+                    All the Time We Spend Together
+                  </h3>
+                  <p class="mt-1 text-[13px] sm:text-[14px] text-white/65">
+                    Songwriting &amp; lyric composition
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-3.5 pt-1">
                   <button
                     type="button"
                     id="track1-play-btn"
@@ -971,54 +875,63 @@
                     </svg>
                   </button>
 
-                  <div id="track1-waveform" class="flex-1 flex items-center justify-between gap-[2.5px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek All the Time We Spend Together" tabindex="0"></div>
+                  <div id="track1-waveform" class="flex-1 flex items-center justify-between gap-[2px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek All the Time We Spend Together" tabindex="0"></div>
+
+                  <span id="track1-time" class="font-mono text-[10.5px] sm:text-[11px] tracking-[0.04em] text-emerald-200/80 tabular-nums shrink-0">
+                    0:00 / 3:18
+                  </span>
                 </div>
 
-                <!-- Local Audio File (Place all-the-time-we-spend-together.mp3 in ./assets/) -->
                 <audio id="track1-audio" preload="metadata" src="./assets/all-the-time-we-spend-together.mp3"></audio>
               </div>
 
-              <!-- Track 02: YouTube Release — "Finding You" -->
-              <div class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-4 min-w-0">
-                    <!-- Cover Art Asset -->
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-teal-500/30 via-emerald-950/70 to-[#04130D] shrink-0 relative shadow-lg flex items-center justify-center">
-                      <img
-                        src="./assets/song-finding-you.png"
-                        alt="Finding You Cover Art"
-                        class="w-full h-full object-cover relative z-10"
-                        onerror="this.remove();"
-                      />
-                      <span class="font-editorial text-[22px] text-emerald-200/85 select-none">FY</span>
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                      <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-200/75 font-semibold">
-                        OFFICIAL RELEASE &nbsp;•&nbsp; YOUTUBE
-                      </div>
-                      <h3 class="mt-1 font-editorial text-[28px] sm:text-[34px] leading-[1.06] text-white truncate">
-                        Finding You
-                      </h3>
-                      <p class="mt-1 text-[12.5px] sm:text-[13.5px] text-white/65 truncate">
-                        Lyricist &amp; vocal release
-                      </p>
-                    </div>
+              <!-- Track 02: YouTube Release — "Finding You" (dJ7mu_ZNUKI) -->
+              <div id="track2-card" class="lyric-showcase-card rounded-[16px] border border-emerald-400/25 p-5 sm:p-6 shadow-[0_18px_46px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5">
+                <div class="relative w-full aspect-[16/9] rounded-[12px] overflow-hidden border border-white/15 bg-gradient-to-br from-teal-500/25 via-emerald-950/80 to-[#04130D] shadow-inner flex items-center justify-center">
+                  <!-- Hidden YouTube IFrame API Host for Reliable Background Audio Playback -->
+                  <div class="fixed -left-[9999px] -top-[9999px] w-[200px] h-[200px] opacity-0 pointer-events-none" aria-hidden="true">
+                    <div id="finding-you-yt-host"></div>
                   </div>
+
+                  <!-- Cover Image Asset (Local ./assets/song-finding-you.png first, with YouTube HD thumbnail fallback) -->
+                  <img
+                    src="./assets/song-finding-you.png"
+                    alt="Finding You Cover Art"
+                    class="w-full h-full object-cover relative z-10"
+                    onerror="if(!this.dataset.ytFallback){this.dataset.ytFallback='1';this.src='https://i.ytimg.com/vi/dJ7mu_ZNUKI/hqdefault.jpg';}else{this.remove();}"
+                  />
+                  <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center select-none">
+                    <div class="w-14 h-14 rounded-full border border-emerald-300/35 bg-emerald-400/10 flex items-center justify-center mb-2">
+                      <span class="font-editorial text-[26px] text-emerald-200">FY</span>
+                    </div>
+                    <span class="font-mono text-[9.5px] uppercase tracking-[0.22em] text-emerald-200/75">COVER ART • ./assets/song-finding-you.png</span>
+                  </div>
+
+                  <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[4px] bg-black/55 backdrop-blur-md border border-white/15 font-mono text-[9.5px] uppercase tracking-[0.16em] text-emerald-200 font-semibold">
+                    OFFICIAL RELEASE • YOUTUBE
+                  </span>
 
                   <a
                     id="finding-you-yt-link"
-                    href="https://www.youtube.com/results?search_query=Finding+You+Edmand+Debbarma"
+                    href="https://youtu.be/dJ7mu_ZNUKI?si=HQEwkOpyxoKgxdhh"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] text-[10.5px] font-mono uppercase tracking-[0.12em] text-emerald-200 shrink-0 transition-colors"
+                    class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-[4px] bg-black/65 hover:bg-emerald-500/30 backdrop-blur-md border border-white/20 text-[9.5px] font-mono uppercase tracking-[0.14em] text-white transition-colors"
                   >
                     YouTube ↗
                   </a>
                 </div>
 
-                <!-- Interactive Waveform Preview / YouTube Trigger -->
-                <div class="flex items-center gap-3.5 sm:gap-4">
+                <div>
+                  <h3 class="font-editorial text-[30px] sm:text-[36px] leading-[1.06] text-white">
+                    Finding You
+                  </h3>
+                  <p class="mt-1 text-[13px] sm:text-[14px] text-white/65">
+                    Lyricist &amp; vocal release
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-3.5 pt-1">
                   <button
                     type="button"
                     id="finding-you-play-btn"
@@ -1034,11 +947,12 @@
                     </svg>
                   </button>
 
-                  <div id="finding-you-waveform" class="flex-1 flex items-center justify-between gap-[2.5px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek Finding You audio" tabindex="0"></div>
-                </div>
+                  <div id="finding-you-waveform" class="flex-1 flex items-center justify-between gap-[2px] h-9 cursor-pointer select-none" role="slider" aria-label="Seek Finding You audio" tabindex="0"></div>
 
-                <!-- Optional Local Fallback Audio for Finding You (Place finding-you.mp3 in ./assets/) -->
-                <audio id="finding-you-audio" preload="metadata" src="./assets/finding-you.mp3"></audio>
+                  <span id="finding-you-time" class="font-mono text-[10.5px] sm:text-[11px] tracking-[0.04em] text-emerald-200/80 tabular-nums shrink-0">
+                    0:00 / 2:54
+                  </span>
+                </div>
               </div>
 
             </div>
@@ -1154,7 +1068,7 @@
   <div id="nav-drawer" data-lenis-prevent class="fixed inset-0 z-50 bg-[#030706]/95 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10">
     <div class="w-[min(92vw,1140px)] mx-auto flex items-center justify-between">
       <span class="font-editorial text-[26px] text-white">Edmand Debbarma.</span>
-      <button type="button" id="close-nav-btn" class="px-3.5 py-1.5 rounded-[5px] border border-white/15 bg-white/[0.05] text-xs uppercase tracking-[0.14em] text-white hover:bg-white/[0.12]">Close ✕</button>
+      <button type="button" id="close-nav-btn" class="px-3.5 py-1.5 rounded-[4px] border border-white/15 bg-white/[0.05] text-xs uppercase tracking-[0.14em] text-white hover:bg-white/[0.12]">Close ✕</button>
     </div>
     <nav class="w-[min(92vw,1140px)] mx-auto my-auto flex flex-col gap-4 sm:gap-6">
       <button type="button" data-drawer-target="hero" class="text-left text-[34px] sm:text-[56px] font-bold tracking-[-0.03em] text-white hover:text-emerald-300 transition-colors">01. Overview</button>
@@ -1173,7 +1087,7 @@
        OVERLAY 2: CASE STUDY DETAIL MODAL
   ===================================================================== -->
   <div id="case-study-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div data-lenis-prevent class="w-full max-w-lg rounded-[8px] border border-white/15 bg-[#07100D] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div data-lenis-prevent class="w-full max-w-lg rounded-[12px] border border-white/15 bg-[#07100D] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <span id="cs-year" class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300 font-semibold">2026</span>
         <button type="button" id="close-cs-btn" class="px-2.5 py-1 rounded-[4px] bg-white/[0.07] hover:bg-white/[0.15] text-xs text-white">✕</button>
@@ -1184,47 +1098,14 @@
       <ul id="cs-highlights" class="mt-4 space-y-1.5 text-[13px] text-white/70 list-disc pl-4"></ul>
       <p id="cs-deliverables" class="mt-4 pt-4 border-t border-white/10 text-[12px] font-mono text-emerald-300/85"></p>
       <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
-        <a id="cs-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-[5px] border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-center text-[13px] font-semibold text-white transition-colors">Visit Live Project ↗</a>
-        <button type="button" id="cs-inquire-btn" class="flex-1 py-3 px-4 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Build something similar ↗</button>
+        <a id="cs-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-[4px] border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-center text-[13px] font-semibold text-white transition-colors">Visit Live Project ↗</a>
+        <button type="button" id="cs-inquire-btn" class="flex-1 py-3 px-4 rounded-[4px] banner-gradient text-[13px] font-semibold text-white">Build something similar ↗</button>
       </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       OVERLAY 3: PROJECT BRIEF COMPOSER MODAL
-  ===================================================================== -->
-  <div id="brief-modal" data-lenis-prevent class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div data-lenis-prevent class="w-full max-w-md rounded-[8px] border border-white/15 bg-[#07100D] p-6 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-[22px] font-bold text-white">Let’s <span class="font-editorial font-normal">create.</span></h3>
-        <button type="button" id="close-brief-btn" class="px-2.5 py-1 rounded-[4px] bg-white/[0.07] hover:bg-white/[0.15] text-xs text-white">✕</button>
-      </div>
-      <p class="mt-1.5 text-[12.5px] text-white/60">Share your product idea, role, or timeline—Edmand responds within 24 hours.</p>
-      <div class="mt-4 flex flex-wrap gap-1.5">
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white bg-white text-[#05070A] text-[11px] font-semibold">0 → 1 Product Build</button>
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white/15 bg-white/[0.04] text-white/75 text-[11px]">Design &amp; Frontend</button>
-        <button type="button" class="scope-chip px-3 py-1.5 rounded-[4px] border border-white/15 bg-white/[0.04] text-white/75 text-[11px]">Full-Time / Internship</button>
-      </div>
-      <form id="brief-form" class="mt-4 space-y-3.5">
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Your Name</label>
-          <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50" />
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Your Email</label>
-          <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50" />
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">What are we building?</label>
-          <textarea rows="3" required placeholder="Tell me about the problem, timeline, and goals..." class="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-white/15 text-[13px] text-white placeholder-white/35 focus:outline-none focus:border-white/50"></textarea>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-[5px] banner-gradient text-[13px] font-semibold text-white">Send to Edmand ↗</button>
-      </form>
     </div>
   </div>
 
   <!-- Subtle Notification Toast -->
-  <div id="toast-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[5px] bg-white text-[#05070A] text-[12px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[4px] bg-white text-[#05070A] text-[12px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
     Action confirmed
   </div>
 
@@ -1236,7 +1117,7 @@
   ===================================================================== -->
   <script>
     /**
-     * 0. LENIS SMOOTH SCROLL (Initialized Once, Skipped on Reduced Motion)
+     * 0. LENIS SMOOTH SCROLL
      */
     let lenisInstance = null;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Lenis !== 'undefined') {
@@ -1246,7 +1127,6 @@
         wheelMultiplier: 0.7
       });
 
-      // Gently slow down scrolling speed specifically from 01 / Proof of Work to 03 / The Human Side
       lenisInstance.on('scroll', ({ scroll }) => {
         const workEl = document.getElementById('work-section');
         const craftEl = document.getElementById('craft-section');
@@ -1307,19 +1187,26 @@
     };
 
     /**
-     * 2. YOUTUBE AUDIO CONTROLLER (Video ID: RX52eLdmDhU)
+     * 2. YOUTUBE AUDIO CONTROLLERS (Background Soundtrack: RX52eLdmDhU + Track 02: dJ7mu_ZNUKI)
      */
     const YOUTUBE_VIDEO_ID = 'RX52eLdmDhU';
+    const FINDING_YOU_YT_ID = 'dJ7mu_ZNUKI';
     const TRACK_TITLE = 'Hans Zimmer - (F1 Soundtrack)';
+
     let ytPlayer = null;
     let ytApiReady = false;
     let pendingPlayRequest = false;
     let isSoundPlaying = false;
 
-    // Load YouTube IFrame Player API
+    let fyYtPlayer = null;
+    let fyYtReady = false;
+    let fyPendingPlay = false;
+    let isFindingYouPlaying = false;
+
     (function loadYouTubeIframeAPI() {
       if (window.YT && window.YT.Player) {
         initYouTubePlayer();
+        initFindingYouYouTubePlayer();
         return;
       }
       const tag = document.createElement('script');
@@ -1330,10 +1217,14 @@
 
     window.onYouTubeIframeAPIReady = function () {
       initYouTubePlayer();
+      initFindingYouYouTubePlayer();
     };
 
     function initYouTubePlayer() {
       if (ytPlayer) return;
+      const ytOrigin = (window.location.origin && window.location.origin.startsWith('http'))
+        ? window.location.origin
+        : undefined;
       ytPlayer = new YT.Player('yt-player-frame', {
         height: '200',
         width: '200',
@@ -1347,7 +1238,8 @@
           playlist: YOUTUBE_VIDEO_ID,
           modestbranding: 1,
           playsinline: 1,
-          rel: 0
+          rel: 0,
+          ...(ytOrigin ? { origin: ytOrigin } : {})
         },
         events: {
           onReady: (event) => {
@@ -1381,6 +1273,69 @@
               event.target.seekTo(0);
               event.target.playVideo();
             }
+          }
+        }
+      });
+    }
+
+    function initFindingYouYouTubePlayer() {
+      if (fyYtPlayer || !document.getElementById('finding-you-yt-host')) return;
+      const ytOrigin = (window.location.origin && window.location.origin.startsWith('http'))
+        ? window.location.origin
+        : undefined;
+      fyYtPlayer = new YT.Player('finding-you-yt-host', {
+        height: '200',
+        width: '200',
+        videoId: FINDING_YOU_YT_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          ...(ytOrigin ? { origin: ytOrigin } : {})
+        },
+        events: {
+          onReady: (event) => {
+            fyYtReady = true;
+            event.target.setVolume(95);
+            if (typeof window.__syncFindingYouUI === 'function') {
+              window.__syncFindingYouUI();
+            }
+            if (fyPendingPlay) {
+              fyPendingPlay = false;
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isFindingYouPlaying = true;
+              if (typeof window.__syncFindingYouUI === 'function') {
+                window.__syncFindingYouUI();
+              }
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isFindingYouPlaying = false;
+              if (typeof window.__syncFindingYouUI === 'function') {
+                window.__syncFindingYouUI();
+              }
+            } else if (event.data === YT.PlayerState.ENDED) {
+              isFindingYouPlaying = false;
+              event.target.seekTo(0, true);
+              event.target.pauseVideo();
+              if (typeof window.__syncFindingYouUI === 'function') {
+                window.__syncFindingYouUI();
+              }
+            }
+          },
+          onError: () => {
+            isFindingYouPlaying = false;
+            fyPendingPlay = false;
+            if (typeof window.__syncFindingYouUI === 'function') {
+              window.__syncFindingYouUI();
+            }
+            window.open('https://youtu.be/dJ7mu_ZNUKI?si=HQEwkOpyxoKgxdhh', '_blank', 'noopener,noreferrer');
           }
         }
       });
@@ -1668,13 +1623,22 @@
         updateSoundDockUI();
       });
 
-      // Dual Release Waveform Players ("All the Time We Spend Together" & "Finding You")
-      function setupWaveformTrack({ audioId, btnId, playIconId, pauseIconId, waveId, onBeforePlay, onFallbackAction }) {
+      function formatTrackTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+
+      // Track 01 Local Waveform Player ("All the Time We Spend Together")
+      function setupWaveformTrack({ cardId, audioId, btnId, playIconId, pauseIconId, waveId, timeId, defaultDurationLabel, onBeforePlay, onFallbackAction }) {
+        const card = document.getElementById(cardId);
         const audio = document.getElementById(audioId);
         const btn = document.getElementById(btnId);
         const iconP = document.getElementById(playIconId);
         const iconPause = document.getElementById(pauseIconId);
         const wave = document.getElementById(waveId);
+        const timeEl = document.getElementById(timeId);
         if (!audio || !btn || !wave) return null;
 
         const barHeights = [
@@ -1700,20 +1664,31 @@
           });
         }
 
-        function syncIcons(playing) {
+        function syncTimeReadout() {
+          if (!timeEl) return;
+          const total = isFinite(audio.duration) && audio.duration > 0 ? formatTrackTime(audio.duration) : defaultDurationLabel;
+          const cur = formatTrackTime(audio.currentTime || 0);
+          timeEl.textContent = `${cur} / ${total}`;
+        }
+
+        function syncPlaybackState(playing) {
           if (playing) {
             iconP.classList.add('hidden');
             iconPause.classList.remove('hidden');
+            if (card) card.classList.add('is-playing');
           } else {
             iconP.classList.remove('hidden');
             iconPause.classList.add('hidden');
+            if (card) card.classList.remove('is-playing');
           }
         }
 
         function pauseTrack() {
           if (!audio.paused) audio.pause();
-          syncIcons(false);
+          syncPlaybackState(false);
         }
+
+        audio.addEventListener('loadedmetadata', syncTimeReadout);
 
         btn.addEventListener('click', () => {
           if (audio.paused) {
@@ -1724,8 +1699,9 @@
             }
             if (typeof onBeforePlay === 'function') onBeforePlay();
             audio.play().then(() => {
-              syncIcons(true);
+              syncPlaybackState(true);
             }).catch(() => {
+              syncPlaybackState(false);
               if (typeof onFallbackAction === 'function') onFallbackAction();
             });
           } else {
@@ -1734,14 +1710,16 @@
         });
 
         audio.addEventListener('timeupdate', () => {
+          syncTimeReadout();
           if (audio.duration) {
             paintWave(audio.currentTime / audio.duration);
           }
         });
 
         audio.addEventListener('ended', () => {
-          syncIcons(false);
+          syncPlaybackState(false);
           paintWave(0.32);
+          syncTimeReadout();
         });
 
         wave.addEventListener('click', (e) => {
@@ -1750,6 +1728,7 @@
           const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
           audio.currentTime = ratio * audio.duration;
           paintWave(ratio);
+          syncTimeReadout();
         });
 
         return { pauseTrack };
@@ -1759,11 +1738,14 @@
       let track2Ctrl = null;
 
       track1Ctrl = setupWaveformTrack({
+        cardId: 'track1-card',
         audioId: 'track1-audio',
         btnId: 'track1-play-btn',
         playIconId: 't1-icon-play',
         pauseIconId: 't1-icon-pause',
         waveId: 'track1-waveform',
+        timeId: 'track1-time',
+        defaultDurationLabel: '3:18',
         onBeforePlay: () => {
           if (track2Ctrl) track2Ctrl.pauseTrack();
         },
@@ -1772,23 +1754,123 @@
         }
       });
 
-      track2Ctrl = setupWaveformTrack({
-        audioId: 'finding-you-audio',
-        btnId: 'finding-you-play-btn',
-        playIconId: 'fy-icon-play',
-        pauseIconId: 'fy-icon-pause',
-        waveId: 'finding-you-waveform',
-        onBeforePlay: () => {
-          if (track1Ctrl) track1Ctrl.pauseTrack();
-        },
-        onFallbackAction: () => {
-          const ytLink = document.getElementById('finding-you-yt-link');
-          if (ytLink && ytLink.href) {
-            window.open(ytLink.href, '_blank', 'noopener,noreferrer');
-          }
-          triggerToast('Opening "Finding You" on YouTube');
+      // Track 02 ("Finding You") Dedicated YouTube IFrame API Audio & Waveform Controller
+      track2Ctrl = (function setupFindingYouYouTubeController() {
+        const card = document.getElementById('track2-card');
+        const btn = document.getElementById('finding-you-play-btn');
+        const iconP = document.getElementById('fy-icon-play');
+        const iconPause = document.getElementById('fy-icon-pause');
+        const wave = document.getElementById('finding-you-waveform');
+        const timeEl = document.getElementById('finding-you-time');
+        if (!btn || !wave) return null;
+
+        const barHeights = [
+          10, 20, 14, 26, 18, 12, 16, 11, 22, 30, 24, 16,
+          13, 22, 15, 10, 14, 18, 13, 20, 26, 16, 12, 17,
+          24, 19, 13, 15, 20, 13, 10, 15, 23, 18
+        ];
+        const barEls = [];
+
+        barHeights.forEach((h, idx) => {
+          const bar = document.createElement('span');
+          bar.className = 'w-[2.5px] rounded-full transition-colors duration-150';
+          bar.style.height = `${h}px`;
+          bar.style.backgroundColor = idx < 11 ? '#2DD488' : 'rgba(148, 163, 155, 0.35)';
+          wave.appendChild(bar);
+          barEls.push(bar);
+        });
+
+        function paintWave(ratio) {
+          const activeCount = Math.round(ratio * barEls.length);
+          barEls.forEach((bar, i) => {
+            bar.style.backgroundColor = i < activeCount ? '#2DD488' : 'rgba(148, 163, 155, 0.35)';
+          });
         }
-      });
+
+        function syncFindingYouUI() {
+          if (isFindingYouPlaying) {
+            iconP.classList.add('hidden');
+            iconPause.classList.remove('hidden');
+            if (card) card.classList.add('is-playing');
+          } else {
+            iconP.classList.remove('hidden');
+            iconPause.classList.add('hidden');
+            if (card) card.classList.remove('is-playing');
+          }
+
+          if (fyYtReady && fyYtPlayer && typeof fyYtPlayer.getDuration === 'function') {
+            const dur = fyYtPlayer.getDuration() || 174;
+            const cur = fyYtPlayer.getCurrentTime() || 0;
+            if (timeEl) {
+              timeEl.textContent = `${formatTrackTime(cur)} / ${formatTrackTime(dur)}`;
+            }
+            if (dur > 0 && cur > 0) {
+              paintWave(cur / dur);
+            } else if (!isFindingYouPlaying) {
+              paintWave(0.32);
+            }
+          }
+        }
+        window.__syncFindingYouUI = syncFindingYouUI;
+
+        setInterval(() => {
+          if (isFindingYouPlaying) {
+            syncFindingYouUI();
+          }
+        }, 400);
+
+        function pauseTrack() {
+          fyPendingPlay = false;
+          isFindingYouPlaying = false;
+          if (fyYtReady && fyYtPlayer && typeof fyYtPlayer.pauseVideo === 'function') {
+            fyYtPlayer.pauseVideo();
+          }
+          syncFindingYouUI();
+        }
+
+        btn.addEventListener('click', () => {
+          if (!isFindingYouPlaying) {
+            if (isSoundPlaying) {
+              isSoundPlaying = false;
+              stopAmbientMeditationSound();
+              updateSoundDockUI();
+            }
+            if (track1Ctrl) track1Ctrl.pauseTrack();
+
+            if (fyYtReady && fyYtPlayer && typeof fyYtPlayer.playVideo === 'function') {
+              fyYtPlayer.unMute();
+              fyYtPlayer.setVolume(95);
+              fyYtPlayer.playVideo();
+              isFindingYouPlaying = true;
+              syncFindingYouUI();
+            } else {
+              fyPendingPlay = true;
+              isFindingYouPlaying = true;
+              syncFindingYouUI();
+              if (!window.YT || !window.YT.Player) {
+                window.open('https://youtu.be/dJ7mu_ZNUKI?si=HQEwkOpyxoKgxdhh', '_blank', 'noopener,noreferrer');
+              }
+            }
+          } else {
+            pauseTrack();
+          }
+        });
+
+        wave.addEventListener('click', (e) => {
+          if (!fyYtReady || !fyYtPlayer || typeof fyYtPlayer.getDuration !== 'function') return;
+          const dur = fyYtPlayer.getDuration();
+          if (!dur) return;
+          const rect = wave.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          fyYtPlayer.seekTo(ratio * dur, true);
+          paintWave(ratio);
+          if (timeEl) {
+            timeEl.textContent = `${formatTrackTime(ratio * dur)} / ${formatTrackTime(dur)}`;
+          }
+        });
+
+        return { pauseTrack };
+      })();
 
       window.__pauseShowcaseTracks = () => {
         if (track1Ctrl) track1Ctrl.pauseTrack();
@@ -1813,21 +1895,34 @@
       });
 
       const navDrawer = document.getElementById('nav-drawer');
+      const csModal = document.getElementById('case-study-modal');
+
+      function closeAllOverlays() {
+        let closedAny = false;
+        if (navDrawer && !navDrawer.classList.contains('hidden')) {
+          navDrawer.classList.add('hidden');
+          navDrawer.classList.remove('flex');
+          closedAny = true;
+        }
+        if (csModal && !csModal.classList.contains('hidden')) {
+          csModal.classList.add('hidden');
+          csModal.classList.remove('flex');
+          closedAny = true;
+        }
+        if (closedAny && lenisInstance) {
+          lenisInstance.start();
+        }
+      }
+
       document.getElementById('menu-toggle-btn').addEventListener('click', () => {
         navDrawer.classList.remove('hidden');
         navDrawer.classList.add('flex');
         if (lenisInstance) lenisInstance.stop();
       });
-      document.getElementById('close-nav-btn').addEventListener('click', () => {
-        navDrawer.classList.add('hidden');
-        navDrawer.classList.remove('flex');
-        if (lenisInstance) lenisInstance.start();
-      });
+      document.getElementById('close-nav-btn').addEventListener('click', closeAllOverlays);
       document.querySelectorAll('[data-drawer-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          navDrawer.classList.add('hidden');
-          navDrawer.classList.remove('flex');
-          if (lenisInstance) lenisInstance.start();
+          closeAllOverlays();
           scrollToTarget(btn.getAttribute('data-drawer-target'));
         });
       });
@@ -1853,7 +1948,6 @@
         });
       });
 
-      const csModal = document.getElementById('case-study-modal');
       workCards.forEach((card) => {
         card.addEventListener('click', () => {
           const id = card.getAttribute('data-project-id');
@@ -1872,7 +1966,7 @@
 
           const tagsEl = document.getElementById('cs-tags');
           tagsEl.innerHTML = data.tags
-            .map((t) => `<span class="px-2 py-0.5 rounded-[2px] bg-white/[0.08] text-[10px] font-mono uppercase tracking-[0.1em] text-emerald-300 font-semibold">${t}</span>`)
+            .map((t) => `<span class="px-2 py-0.5 rounded-[4px] bg-white/[0.08] text-[10px] font-mono uppercase tracking-[0.1em] text-emerald-300 font-semibold">${t}</span>`)
             .join('');
 
           const highlightsEl = document.getElementById('cs-highlights');
@@ -1884,10 +1978,20 @@
         });
       });
 
-      document.getElementById('close-cs-btn').addEventListener('click', () => {
-        csModal.classList.add('hidden');
-        csModal.classList.remove('flex');
-        if (lenisInstance) lenisInstance.start();
+      document.getElementById('close-cs-btn').addEventListener('click', closeAllOverlays);
+
+      if (csModal) {
+        csModal.addEventListener('click', (e) => {
+          if (e.target === csModal) {
+            closeAllOverlays();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllOverlays();
+        }
       });
 
       function copyTextFallback(text) {
@@ -1949,39 +2053,10 @@
       if (csInquireBtn) {
         csInquireBtn.addEventListener('click', () => {
           const activeTitle = document.getElementById('cs-title')?.textContent || '[Product Name]';
-          csModal.classList.add('hidden');
-          csModal.classList.remove('flex');
-          if (lenisInstance) lenisInstance.start();
+          closeAllOverlays();
           openDirectEmailTemplate(activeTitle);
         });
       }
-
-      const briefModal = document.getElementById('brief-modal');
-      document.getElementById('close-brief-btn').addEventListener('click', () => {
-        briefModal.classList.add('hidden');
-        briefModal.classList.remove('flex');
-        if (lenisInstance) lenisInstance.start();
-      });
-
-      document.querySelectorAll('.scope-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('.scope-chip').forEach((c) => {
-            c.classList.remove('border-white', 'bg-white', 'text-[#05070A]', 'font-semibold');
-            c.classList.add('border-white/15', 'bg-white/[0.04]', 'text-white/75');
-          });
-          chip.classList.add('border-white', 'bg-white', 'text-[#05070A]', 'font-semibold');
-          chip.classList.remove('border-white/15', 'bg-white/[0.04]', 'text-white/75');
-        });
-      });
-
-      document.getElementById('brief-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        briefModal.classList.add('hidden');
-        briefModal.classList.remove('flex');
-        if (lenisInstance) lenisInstance.start();
-        e.target.reset();
-        triggerToast('Message sent to Edmand — thank you!');
-      });
 
       function triggerToast(message) {
         const toast = document.getElementById('toast-banner');
